@@ -154,6 +154,10 @@ header .hb button,header .hb .btn{min-height:40px}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--band)}
 .tp{padding:14px;display:grid;gap:12px}
 .tp .hint{margin:0}
+.ath{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}.g2 .wide{grid-column:1/-1}input[type=date]{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.ph{font-size:22px;margin-top:6px}
+.tech{margin-top:16px;display:grid;gap:10px}.tech h3{font-size:24px}.tech ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tech li{border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:8px;padding:10px 12px}.tech li.no{border-left-color:var(--warn)}.tech li b{display:block}.tech li p{margin:4px 0 0;font-size:15px}.tech li .fix{color:var(--mut)}.tech li .fix strong{color:var(--ink)}
+:root{--ok:light-dark(#1d9a4b,#4fd17f);--warn:light-dark(#e08600,#ffb340)}
 details.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 details.more>div,details.more>.row{margin-top:8px}
 .res{border-top:1px solid var(--line);padding-block:24px 36px}
@@ -204,6 +208,7 @@ details.more>div,details.more>.row{margin-top:8px}
    <h2 id="r-title">Carica un video per vedere i risultati</h2>
    <div id="r-warn"></div>
    <div class="figs" id="figs"></div>
+   <div class="tech" id="tech"></div>
    <p class="sub" id="r-sub">Ogni valore riporta il metodo di calcolo. I valori dal baricentro richiedono punti e calibrazione; quelli dal tempo di volo solo stacco, atterraggio e fps.</p>
   </div>
  </section>
@@ -213,18 +218,33 @@ details.more>div,details.more>.row{margin-top:8px}
    <button role="tab" data-tab="prova">Atleta</button><button role="tab" data-tab="punti">Punti</button><button role="tab" data-tab="eventi">Eventi</button><button role="tab" data-tab="tar">Misura</button>
   </div>
   <div class="tp" id="tp-prova">
+   <div class="ath"><label>Atleta<select id="a-sel"></select></label><button id="a-new">+ Nuovo</button><button id="a-del" title="Elimina questo atleta">Elimina</button></div>
+   <div class="g2">
+    <label class="wide">Nome e cognome<input type="text" id="a-name" placeholder="Scrivi il nome"></label>
+    <label>Data di nascita<input type="date" id="a-birth"></label>
+    <label>Sesso<select id="s-sex"><option value="m">Maschio</option><option value="f">Femmina</option></select></label>
+    <label>Peso (kg)<input type="number" id="s-mass" min="20" max="200" step="0.1"></label>
+    <label>Statura (m)<input type="number" id="s-stat" min="1" max="2.4" step="0.01"></label>
+    <label>Lunghezza gamba (cm)<input type="number" id="a-leg" min="50" max="130" step="0.5" placeholder="facoltativa"></label>
+    <label>Gamba dominante<select id="a-dom"><option value="">—</option><option value="dx">Destra</option><option value="sx">Sinistra</option></select></label>
+    <label>Sport<input type="text" id="a-sport" placeholder="es. calcio"></label>
+    <label>Ruolo<input type="text" id="a-role" placeholder="es. attaccante"></label>
+    <label>Livello<select id="a-lvl"><option value="">—</option><option value="amat">Amatoriale</option><option value="giov">Giovanile</option><option value="agon">Agonista</option><option value="elite">Élite / professionista</option></select></label>
+    <label>Mesi di pliometria<input type="number" id="a-exp" min="0" max="600" step="1" placeholder="facoltativo"></label>
+    <label class="wide">Note (infortuni, dolori, periodo della stagione)<input type="text" id="a-note"></label>
+   </div>
+   <p class="hint">Lunghezza gamba: dalla sporgenza ossea dell'anca (grande trocantere) a terra, a piedi nudi. Rende più precisa la misura in centimetri.</p>
+   <h3 class="ph">La prova</h3>
    <div class="g2">
     <label>Tipo di salto<select id="s-type"><option value="cmj">Countermovement jump</option><option value="sj">Squat jump</option><option value="dj">Drop jump</option><option value="hop">Salti ripetuti</option><option value="long">Salto in lungo da fermo</option></select></label>
-    <label>Vista della camera<select id="s-view"><option value="sag">Laterale (sagittale)</option><option value="front">Frontale</option></select></label>
-    <label>Massa (kg)<input type="number" id="s-mass" min="20" max="200" step="0.1"></label>
-    <label>Statura (m)<input type="number" id="s-stat" min="1" max="2.4" step="0.01"></label>
-    <label>Sesso (modello segmentale)<select id="s-sex"><option value="m">Maschile</option><option value="f">Femminile</option></select></label>
+    <label>Braccia<select id="s-arms"><option value="free">Con slancio delle braccia</option><option value="hips">Mani sui fianchi</option></select></label>
+    <label>Vista della camera<select id="s-view"><option value="sag">Laterale</option><option value="front">Frontale</option></select></label>
     <label>Altezza box drop (m)<input type="number" id="s-box" min="0" max="1.5" step="0.01"></label>
     <label>Fps del file<input type="number" id="s-ffps" min="1" max="1000" step="0.01"></label>
     <label>Fps reali di ripresa<input type="number" id="s-fps" min="1" max="2000" step="0.01"></label>
     <label>Filtro passa-basso (Hz, 0 = off)<input type="number" id="s-fc" min="0" max="50" step="0.5"></label>
    </div>
-   <p class="hint">Video al rallentatore: in «Fps reali di ripresa» scrivi la frequenza con cui è stato girato (es. 120 o 240).</p>
+   <p class="hint">Vista e fps del rallentatore vengono riconosciuti da soli dopo il rilevamento; puoi sempre cambiarli qui.</p>
   </div>
   <div class="tp" id="tp-punti">
    <p class="hint">Scegli un punto e tocca il video per metterlo; trascinalo per correggerlo.</p>
@@ -300,7 +320,7 @@ const DL={m:{h:.0694,t:.4346,tc:.4486,ua:.0271,uac:.5772,fa:.0162,fac:.4574,ha:.
 const EVT=[['onset','Inizio movimento','Inizio contromovimento o spinta'],['contact','Inizio contatto','Primo contatto a terra (drop jump, salti ripetuti)'],['low','Punto più basso','Minima altezza del baricentro prima dello stacco'],['takeoff','Stacco','Primo fotogramma in volo'],['landing','Atterraggio','Primo fotogramma a terra dopo il volo']];
 const EVS={onset:'inizio',contact:'contatto',low:'basso',takeoff:'stacco',landing:'atterr.'};
 const JOINTS=[['knee','Ginocchio (flessione)','#e0442f'],['hip','Anca (flessione)','#1f5fff'],['ankle','Caviglia (angolo interno)','#d08a00'],['elbow','Gomito (flessione)','#7a4fd6'],['shoulder','Spalla (flessione)','#0b8f8f'],['trunk','Tronco (inclinazione)','#c4148f']];
-const defSet={type:'cmj',view:'sag',mass:70,stat:1.75,sex:'m',box:0.30,fps:30,fc:8};
+const defSet={type:'cmj',view:'sag',mass:70,stat:1.75,sex:'m',box:0.30,fps:30,fc:8,arms:'free'};
 const S={name:'',size:0,demo:false,W:1280,H:720,N:0,fileFps:30,cur:0,F:[],active:'h',mode:'place',calib:{p1:null,p2:null,len:1,scale:null,how:''},ev:{},set:{...defSet}};
 let R=null,playing=false,drag=null,placed=false,undo=[],lm=null,detecting=false,stopDet=false,tsG=0,compT=0;
 const angOn={knee:true,hip:true,ankle:false,elbow:false,shoulder:false,trunk:true};
@@ -348,9 +368,25 @@ function changed(){save();draw();renderPts();schedule()}
 function schedule(){clearTimeout(compT);compT=setTimeout(compute,60)}
 
 /* ---------- settings ---------- */
-const SETF=['type','view','mass','stat','sex','box','fps','fc'];
-function showSet(){for(const k of SETF)$('#s-'+k).value=S.set[k];$('#s-ffps').value=+(+S.fileFps).toFixed(3);$('#c-len').value=S.calib.len}
-for(const k of SETF)$('#s-'+k).addEventListener('change',e=>{snap();const v=e.target.value;S.set[k]=['type','view','sex'].includes(k)?v:(+v||0);if(['mass','stat','sex'].includes(k)){try{localStorage.setItem('biopl:athlete',JSON.stringify({mass:S.set.mass,stat:S.set.stat,sex:S.set.sex}))}catch(e){}}save();compute()});
+const SETF=['type','view','mass','stat','sex','box','fps','fc','arms'];
+/* ---------- athletes ---------- */
+const AF=['name','birth','leg','dom','sport','role','lvl','exp','note'];
+let ATH=[],athId=null;
+function athLoad(){try{ATH=JSON.parse(localStorage.getItem('biopl:athletes')||'[]')}catch(e){ATH=[]}try{athId=localStorage.getItem('biopl:athId')}catch(e){}
+ if(!Array.isArray(ATH)||!ATH.length){let p=null;try{p=JSON.parse(localStorage.getItem('biopl:athlete')||'null')}catch(e){}ATH=[{id:'a'+Date.now(),name:'',mass:p&&p.mass||70,stat:p&&p.stat||1.75,sex:p&&p.sex||'m'}]}
+ if(!ATH.find(a=>a.id===athId))athId=ATH[0].id}
+function athSave(){try{localStorage.setItem('biopl:athletes',JSON.stringify(ATH));localStorage.setItem('biopl:athId',athId)}catch(e){}}
+function athCur(){return ATH.find(a=>a.id===athId)}
+function athShow(){const sel=$('#a-sel');sel.innerHTML=ATH.map(a=>`<option value="${esc(a.id)}">${esc(a.name||'Atleta senza nome')}</option>`).join('');sel.value=athId;const a=athCur();for(const k of AF)$('#a-'+k).value=a[k]??''}
+function athApply(){const a=athCur();if(!a)return;S.set.mass=+a.mass||S.set.mass;S.set.stat=+a.stat||S.set.stat;S.set.sex=a.sex||S.set.sex;S.set.ath=a.id;showSet()}
+function athAge(){const a=athCur();if(!a||!a.birth)return null;const b=new Date(a.birth+'T12:00:00'),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y>=4&&y<100?y:null}
+athLoad();
+$('#a-sel').addEventListener('change',e=>{athId=e.target.value;athSave();athShow();athApply();save();compute()});
+$('#a-new').onclick=()=>{const a={id:'a'+Date.now(),name:'',mass:70,stat:1.75,sex:'m'};ATH.push(a);athId=a.id;athSave();athShow();athApply();compute();$('#a-name').focus();toast('Nuovo atleta: scrivi il nome e i dati')};
+$('#a-del').onclick=e=>{const b=e.currentTarget;if(ATH.length<2){toast('Serve almeno un atleta');return}if(!b._arm){b._arm=1;b.textContent='Conferma';setTimeout(()=>{b._arm=0;b.textContent='Elimina'},3000);return}b._arm=0;b.textContent='Elimina';ATH=ATH.filter(a=>a.id!==athId);athId=ATH[0].id;athSave();athShow();athApply();compute();toast('Atleta eliminato')};
+for(const k of AF)$('#a-'+k).addEventListener('change',e=>{const a=athCur();if(!a)return;a[k]=e.target.value;athSave();if(k==='name')athShow();compute()});
+function showSet(){for(const k of SETF)$('#s-'+k).value=S.set[k]??defSet[k];$('#s-ffps').value=+(+S.fileFps).toFixed(3);$('#c-len').value=S.calib.len}
+for(const k of SETF)$('#s-'+k).addEventListener('change',e=>{snap();const v=e.target.value;S.set[k]=['type','view','sex','arms'].includes(k)?v:(+v||0);if(['mass','stat','sex'].includes(k)){const a=athCur();if(a){a[k]=S.set[k];athSave()}}save();compute()});
 $('#s-ffps').addEventListener('change',e=>{const v=+e.target.value;if(v>0&&S.N&&!S.demo){const old=S.fileFps;S.fileFps=v;const N=Math.max(1,Math.round(vid.duration*v));if(N!==S.N){S.F=resample(S.F,old,v,N);S.N=N}setupFrames();save();goto(Math.round(S.cur*v/old));compute()}});
 function resample(F,o,n,N){const out=new Array(N).fill(null);F.forEach((f,i)=>{if(f){const j=Math.round(i*n/o);if(j<N)out[j]=f}});return out}
 $('#c-len').addEventListener('change',e=>{S.calib.len=+e.target.value||1;if(S.calib.p1&&S.calib.p2)setScaleFromRef();save();compute()});
@@ -379,6 +415,7 @@ function loadFile(f){
   if(!had){S.fileFps=det||30;S.set.fps=S.fileFps}
   S.N=Math.max(1,Math.round(vid.duration*S.fileFps));
   if(S.F.length!==S.N){const F=new Array(S.N).fill(null);S.F.forEach((x,i)=>{if(i<S.N)F[i]=x});S.F=F}
+  if(S.set.ath&&ATH.find(a=>a.id===S.set.ath)&&S.set.ath!==athId){athId=S.set.ath;athSave();athShow()}if(!had)athApply();S.set.ath=athId;
   setupFrames();showSet();goto(0);compute();
   if(!S.F.some(f=>f)&&!(/claudeusercontent|claude\.ai/.test(location.host)&&!(DK&&DK.fs)))setTimeout(()=>{if(!detecting)$('#b-det').click()},400);
   status(`<b>${esc(f.name)}</b> · ${S.W}×${S.H} px · ${fmt(vid.duration,2)} s · ${S.N} fotogrammi a ${fmt(S.fileFps,2)} fps${det?'':' (fps non rilevati: verifica il valore)'}${had?' · annotazioni precedenti ripristinate':''}`);
@@ -520,11 +557,12 @@ $('#b-det').onclick=async()=>{
  }
  detecting=false;btn.textContent='Rileva i punti';prog(null);
  status(nErr&&!ok?`<b>Il motore di riconoscimento non riesce a lavorare su questo dispositivo</b> (${esc(lastErr&&lastErr.message||lastErr).slice(0,160)}). Serve un browser con accelerazione grafica (WebGL) attiva: prova con Chrome o Edge aggiornati. Puoi comunque posizionare i punti a mano.`:`${stopDet?'Rilevamento interrotto':'Rilevamento completato'}: pose trovate in <b>${ok}</b> fotogrammi su ${b-a+1}${ok<(b-a+1)*.8?' (in molti fotogrammi l\u2019atleta non è stato riconosciuto: controlla luce e inquadratura)':''}. Controlla i punti e correggili trascinandoli.`);
- changed();compute();autoFps();autoCal();goto(S.cur)};
+ changed();autoView();compute();autoFps();autoCal();goto(S.cur)};
+function autoView(){const r=[];for(const f of S.F){if(!f||!f.ls||!f.rs||!f.lh||!f.rh)continue;const sm=mid(f.ls,f.rs),hm=mid(f.lh,f.rh),t=dist(sm,hm);if(t>5)r.push(Math.abs(f.ls[0]-f.rs[0])/t)}if(r.length<5)return;const q=median(r),v=q>0.45?'front':q<0.3?'sag':null;if(v&&v!==S.set.view){S.set.view=v;showSet();save();toast('Vista riconosciuta: '+(v==='front'?'frontale':'laterale'))}}
 function autoFps(){if(!R||!R.fpsEst)return;const fe=R.fpsEst,fs=+S.set.fps||S.fileFps;if(Math.abs(fe-fs)/fs<=0.25)return;if(fe<fs)return;const c=[60,120,240,480,960].filter(x=>x>fs*1.2).sort((x,y)=>Math.abs(Math.log(x/fe))-Math.abs(Math.log(y/fe)))[0];if(!c)return;S.set.fps=c;S.set.fpsAuto=1;showSet();save();compute();toast('Video al rallentatore: fps reali impostati a '+c)}
 function autoCal(){if(S.calib.scale||!R||R.to==null)return;const st=+S.set.stat||1.75,v=[];
  for(let i=0;i<R.to-3&&v.length<15;i++){const f=S.F[i]||{};const a=mid(f.la,f.ra);if(f.h&&a)v.push(Math.abs(a[1]-f.h[1]))}
- if(v.length<4)return;S.calib.scale=median(v)/(0.897*st);S.calib.how='auto';S.calib.p1=null;S.calib.p2=null;calInfo();save();compute();draw()}
+ if(v.length<4)return;let sc=median(v)/(0.897*st);const a=athCur(),L=a&&+a.leg;if(L>40){const w=[];for(let i=0;i<R.to-3&&w.length<15;i++){const f=S.F[i]||{};for(const q of 'lr')if(f[q+'h']&&f[q+'a'])w.push(Math.abs(f[q+'a'][1]-f[q+'h'][1]))}if(w.length>3){const s2=median(w)/(L/100-0.039*st);if(s2>0)sc=(sc+s2)/2}}S.calib.scale=sc;S.calib.how='auto';S.calib.p1=null;S.calib.p2=null;calInfo();save();compute();draw()}
 
 /* ---------- events panel ---------- */
 function renderEvs(){const A=(R&&R.ev)||{};$('#evs').innerHTML=EVT.map(([k,n,d])=>{const man=S.ev[k]!=null,v=man?S.ev[k]:A[k];const fps=+S.set.fps||S.fileFps;
@@ -563,12 +601,12 @@ function compute(){
  const vy=deriv(comY,dt),vx=deriv(comX,dt),ay=deriv(vy,dt);
  const Fz=ay.map(a=>a==null?null:m*(a+g));
  // flight phases from feet
- const flights=[];let thr=null;
+ const flights=[];let thr=null,Gl=null;
  const valid=fy.map((v,i)=>v!=null?i:-1).filter(i=>i>=0);
  if(valid.length>=5&&leg){thr=Math.max(4,0.04*leg);const i0=valid[0],i1=valid[valid.length-1];const air=[];let prev=false;
   const wg=Math.max(6,Math.round(1.0*fps)),gl=[],gr=[];
   for(let i=i0;i<=i1;i++){let m=-1e9;for(let j=Math.max(i0,i-wg);j<=i;j++)if(fys[j]!=null&&fys[j]>m)m=fys[j];gl[i]=m;m=-1e9;for(let j=i;j<=Math.min(i1,i+wg);j++)if(fys[j]!=null&&fys[j]>m)m=fys[j];gr[i]=m}
-  const gloc=i=>Math.min(gl[i],gr[i]);
+  const gloc=i=>Math.min(gl[i],gr[i]);Gl=[];for(let i=i0;i<=i1;i++)Gl[i]=gloc(i);
   for(let i=i0;i<=i1;i++){air[i]=fys[i]!=null?fys[i]<gloc(i)-thr:prev;prev=air[i]}
   const minRun=Math.max(2,Math.round(0.03*fps)),minAir=Math.max(3,Math.round(0.10*fps));
   // remove very short runs
@@ -597,6 +635,14 @@ function compute(){
  const A={};if(prim){A.takeoff=prim.to;A.landing=prim.ld;if((typ==='dj'||typ==='hop')&&prim.cs!=null)A.contact=prim.cs}
  const E=k=>S.ev[k]!=null?S.ev[k]:A[k];
  let to=E('takeoff'),ld=E('landing'),cs=E('contact');
+ // sub-frame takeoff / landing: where the foot height crosses a small level between two frames
+ const Hf=i=>Gl&&Gl[i]!=null&&fy[i]!=null?Gl[i]-fy[i]:null,Lc=leg?Math.max(2,0.015*leg):2;
+ const cross=(a,b)=>{const u=Hf(a),v=Hf(b);if(u==null||v==null||u===v)return null;const f=(Lc-u)/(v-u);return f>=0&&f<=1?a+f:null};
+ let toF=to!=null?(S.ev.takeoff==null&&cross(to-1,to))||to-.5:null,ldF=ld!=null?(S.ev.landing==null&&cross(ld-1,ld))||ld-.5:null;
+ // foot-by-foot takeoff/landing (to spot one foot leaving or landing first)
+ const sideEv={},Ls=thr?thr*0.6:Lc;for(const s of 'lr'){const g0=[];for(let i=0;i<(to??0);i++){const q=P(s+'a',i,raw);if(q)g0.push(q[1])}const gs=pct(g0,.9);const H=i=>{const q=P(s+'a',i,raw);return gs!=null&&q?gs-q[1]:null};
+  if(to!=null){for(let i=to-4;i<=to+4;i++)if(i>0&&H(i)!=null&&H(i)>Ls&&H(i-1)!=null&&H(i-1)<=Ls){sideEv[s+'to']=i;break}}
+  if(ld!=null){for(let i=ld-4;i<=ld+4;i++)if(i>0&&H(i)!=null&&H(i)<=Ls&&H(i-1)!=null&&H(i-1)>Ls){sideEv[s+'ld']=i;break}}}
  // CoM-based events
  const cy=comPx.map(p=>p?p[1]:null);// px, y down
  const tolPx=sc?0.01*sc:(leg?0.02*leg:4);
@@ -620,7 +666,7 @@ function compute(){
    AN.shoulder[s][i]=ang(p('h'),p('s'),p('e'))}
   const sm=mid(PF('ls',i),PF('rs',i)),hm=mid(PF('lh',i),PF('rh',i));const tr=sm&&hm?Math.atan2(Math.abs(sm[0]-hm[0]),hm[1]-sm[1])*180/Math.PI:null;AN.trunk.l[i]=AN.trunk.r[i]=tr}
  const AV={};for(const [j] of JOINTS)AV[j]={l:deriv(AN[j].l,dt),r:deriv(AN[j].r,dt)};
- R={fpsEst,fps,dt,m,sc,comPx,comY,comX,vy,vx,ay,Fz,AN,AV,flights,prim,ev:{...A},to,ld,cs,on,lo,ground,thr,leg,raw,flt,fy,fx,typ,base:R0.base};
+ R={toF,ldF,sideEv,fpsEst,fps,dt,m,sc,comPx,comY,comX,vy,vx,ay,Fz,AN,AV,flights,prim,ev:{...A},to,ld,cs,on,lo,ground,thr,leg,raw,flt,fy,fx,typ,base:R0.base};
  R0.base=null;
  R.M=metrics(R);
  renderAll()}
@@ -629,13 +675,13 @@ const R0={base:null};
 function metrics(r){
  const out=[];const M=(grp,lab,v,u,d,note,key)=>{out.push({grp,lab,v,u,d,note,key})};
  const {dt,m,to,ld,cs,on,lo,comY,vy,vx,Fz,AN,AV,typ,fps}=r;const box=+S.set.box||0;
- const tf=to!=null&&ld!=null&&ld>to?(ld-to)*dt:null;
- const tc=cs!=null&&to!=null&&to>cs?(to-cs)*dt:null;
+ const tf=to!=null&&ld!=null&&ld>to?(r.toF!=null&&r.ldF!=null&&r.ldF>r.toF?r.ldF-r.toF:ld-to)*dt:null;
+ const tc=cs!=null&&to!=null&&to>cs?(r.toF!=null?r.toF-(cs-.5):to-cs)*dt:null;
  const hT=tf!=null?g*tf*tf/8:null;
  const tMov=on!=null&&to!=null&&to>on?(to-on)*dt:null;
  r.hT=hT;r.tf=tf;r.tc=tc;
  // Phases
- M('Tempi e fasi','Tempo di volo',tf!=null?tf*1000:null,'ms',0,'Stacco → atterraggio','tf');
+ M('Tempi e fasi','Tempo di volo',tf!=null?tf*1000:null,'ms',0,'Stacco → atterraggio, al di sotto del fotogramma','tf');
  if(typ==='dj'||typ==='hop')M('Tempi e fasi','Tempo di contatto',tc!=null?tc*1000:null,'ms',0,'Contatto → stacco','tc');
  if(on!=null&&lo!=null&&lo>on)M('Tempi e fasi',typ==='dj'||typ==='hop'?'Fase di frenata':'Fase eccentrica',(lo-on)*dt*1000,'ms',0,'Inizio → punto più basso');
  if(lo!=null&&to!=null&&to>lo)M('Tempi e fasi',typ==='sj'?'Fase di spinta':'Fase concentrica',(to-lo)*dt*1000,'ms',0,'Punto più basso → stacco');
@@ -689,8 +735,8 @@ function metrics(r){
   const pts=[['punto più basso',lo],['atterraggio',ld]];if(ld!=null){const e=Math.min(r.N||comY.length-1,ld+Math.round(.6*fps));const i=argExt(AN.knee.l,ld,e,true);if(i!=null)pts.push(['massima flessione all\'atterraggio',i])}
   for(const [n,i] of pts){if(i==null)continue;const k=at(i);if(k!=null)M('Vista frontale','KASR – '+n,k,'',2,k<0.8?'Ginocchia più strette delle caviglie (valgo)':'');for(const s of 'lr'){const v=AN.knee[s][i];if(v!=null)M('Vista frontale','FPPA ginocchio '+(s==='l'?'sx':'dx')+' – '+n,v,'°',1,'Angolo di proiezione frontale')}}}
  // symmetry
- if(lo!=null){const a=AN.knee.l[lo],b=AN.knee.r[lo];if(a!=null&&b!=null&&Math.max(a,b)>5)M('Simmetria','Asimmetria flessione ginocchia al punto più basso',Math.abs(a-b)/Math.max(a,b)*100,'%',1,'sx '+fmt(a,0)+'° · dx '+fmt(b,0)+'°')}
- if(ld!=null){const a=AN.knee.l,b=AN.knee.r,e=ld+Math.round(.5*fps);const ia=argExt(a,ld,e,true),ib=argExt(b,ld,e,true);if(ia!=null&&ib!=null){const x=a[ia],y=b[ib];if(Math.max(x,y)>5)M('Simmetria','Asimmetria flessione ginocchia all\'atterraggio',Math.abs(x-y)/Math.max(x,y)*100,'%',1,'sx '+fmt(x,0)+'° · dx '+fmt(y,0)+'°')}}
+ if(lo!=null&&S.set.view!=='front'){const a=AN.knee.l[lo],b=AN.knee.r[lo];if(a!=null&&b!=null&&Math.max(a,b)>5)M('Simmetria','Asimmetria flessione ginocchia al punto più basso',Math.abs(a-b)/Math.max(a,b)*100,'%',1,'sx '+fmt(a,0)+'° · dx '+fmt(b,0)+'°')}
+ if(ld!=null&&S.set.view!=='front'){const a=AN.knee.l,b=AN.knee.r,e=ld+Math.round(.5*fps);const ia=argExt(a,ld,e,true),ib=argExt(b,ld,e,true);if(ia!=null&&ib!=null){const x=a[ia],y=b[ib];if(Math.max(x,y)>5)M('Simmetria','Asimmetria flessione ginocchia all\'atterraggio',Math.abs(x-y)/Math.max(x,y)*100,'%',1,'sx '+fmt(x,0)+'° · dx '+fmt(y,0)+'°')}}
  // reps
  r.reps=r.flights.filter(f=>f.to!=null&&f.ld!=null).map(f=>{const tf=(f.ld-f.to)*dt,tc=f.cs!=null?(f.to-f.cs)*dt:null,h=g*tf*tf/8;const o={to:f.to,ld:f.ld,cs:f.cs,tf,tc,h,rsi:tc?h/tc:null,kd:null,kv:null};if(tc){o.kd=m*Math.PI*(tf+tc)/(tc*tc*((tf+tc)/Math.PI-tc/4))/1000;const Fm=m*g*Math.PI/2*(tf/tc+1),dy=Fm*tc*tc/(m*Math.PI**2)-g*tc*tc/8;o.kv=dy>0?Fm/dy/1000:null}return o});
  if(typ==='hop'&&r.reps.length>1){const rs=r.reps.filter(x=>x.tc);M('Salti ripetuti','Numero di salti',r.reps.length,'',0,'');M('Salti ripetuti','Altezza media',mean(r.reps.map(x=>x.h))*100,'cm',1,'± '+fmt((sd(r.reps.map(x=>x.h))||0)*100,1)+' cm');if(rs.length){M('Salti ripetuti','Contatto medio',mean(rs.map(x=>x.tc))*1000,'ms',0,'± '+fmt((sd(rs.map(x=>x.tc))||0)*1000,0)+' ms');M('Salti ripetuti','RSI medio',mean(rs.map(x=>x.rsi)),'m/s',2,'');const best=Math.max(...rs.map(x=>x.rsi)),last=rs[rs.length-1].rsi;M('Salti ripetuti','Calo di RSI (ultimo vs migliore)',(1-last/best)*100,'%',1,'Indice di affaticamento')}}
@@ -701,7 +747,7 @@ function renderAll(){renderEvs();renderResults();drawTL();drawCharts();draw();re
 function renderResults(){
  const M=R?R.M:[];const get=k=>M.find(x=>x.key===k);
  const typN={cmj:'Countermovement jump',sj:'Squat jump',dj:'Drop jump',hop:'Salti ripetuti',long:'Salto in lungo'}[S.set.type];
- if(!R||!S.N){$('#r-title').textContent='Carica un video per vedere i risultati';$('#figs').innerHTML='';$('#tables').innerHTML='';return}
+ if(!R||!S.N){$('#r-title').textContent='Carica un video per vedere i risultati';$('#figs').innerHTML='';$('#tech').innerHTML='';$('#tables').innerHTML='';return}
  const ok=x=>x&&x.v!=null&&isFinite(x.v)?x:null;const h=ok(get('hT')),hc=ok(get('hC')),rsi=ok(get('rsi'))||ok(get('rsimod')),lg=ok(get('long'));
  let t;if(lg)t=`${typN}: ${fmt(lg.v,0)} cm`;else if(h)t=`${typN}: ${fmt(h.v,1)} cm${rsi?' · '+(rsi.key==='rsi'?'RSI ':'RSI mod. ')+fmt(rsi.v,2):''}`;else if(hc)t=`${typN}: ${fmt(hc.v,1)} cm dal baricentro`;else t=`${typN}: segna stacco e atterraggio o rileva i punti`;
  $('#r-title').textContent=t;
@@ -715,7 +761,54 @@ function renderResults(){
  const groups=[...new Set(M.map(x=>x.grp))];
  let html=groups.map(gname=>`<div><h3>${esc(gname)}</h3><table><tbody>${M.filter(x=>x.grp===gname).map(x=>`<tr><td>${esc(x.lab)}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="n">${fmt(x.v,x.d)}</td><td class="u">${esc(x.u)}</td></tr>`).join('')}</tbody></table></div>`).join('');
  html+=angTable()+repsTable()+segTable();
- $('#tables').innerHTML=html}
+ $('#tables').innerHTML=html;renderTech()}
+/* ---------- technique analysis ---------- */
+function analysis(){if(!R||R.to==null)return [];const O=[];const add=(ok,t,d,fix)=>O.push({ok,t,d,fix});
+ const {AN,to,ld,lo,on,dt,typ}=R,fr=S.set.view==='front',arms=S.set.arms!=='hips';
+ const mk=(a,i)=>i==null?null:mean([a.l[i],a.r[i]]);
+ const rngMax=(a,i0,i1)=>{const v=[];for(let i=Math.max(0,i0);i<=Math.min(a.length-1,i1);i++)if(a[i]!=null)v.push(a[i]);return v.length?Math.max(...v):null};
+ const rngMin=(a,i0,i1)=>{const v=[];for(let i=Math.max(0,i0);i<=Math.min(a.length-1,i1);i++)if(a[i]!=null)v.push(a[i]);return v.length?Math.min(...v):null};
+ const get=k=>(R.M||[]).find(x=>x.key===k);const ms=v=>fmt(v*1000,0)+' ms';
+ if(!fr){
+  if(lo!=null&&typ!=='dj'&&typ!=='hop'){const k=mk(AN.knee,lo);if(k!=null){
+   if(k<60)add(0,'Contromovimento poco profondo',`Al punto più basso le ginocchia sono piegate di ${fmt(k,0)}°.`,'Scendi di più prima di spingere, fino a circa 80–100° di ginocchio: la spinta diventa più lunga e il salto più alto. Esercizi: squat jump da 90°, CMJ con fermo di un secondo in basso.');
+   else if(k>115)add(0,'Contromovimento troppo profondo',`Al punto più basso le ginocchia sono piegate di ${fmt(k,0)}°.`,'Scendi un po\u2019 meno (80–100°): troppo in basso la spinta diventa lenta e perdi l\u2019effetto elastico. Esercizi: CMJ rapidi con discesa corta, salti dalla mezza accosciata.');
+   else add(1,'Profondità giusta',`Ginocchia a ${fmt(k,0)}° nel punto più basso: nella zona ideale (60–115°).`)}}
+  if(typ==='cmj'&&on!=null&&lo!=null&&to!=null){const tm=(to-on)*dt,ecc=(lo-on)*dt;
+   if(tm>1.0)add(0,'Movimento lento',`Dall\u2019inizio della discesa allo stacco passano ${ms(tm)}.`,'Rendi il passaggio discesa–spinta un unico gesto rapido, senza fermarti in basso. Esercizi: CMJ veloci, pogo jump, salti sul posto a ritmo.');
+   else if(tm<0.45)add(0,'Contromovimento molto breve',`Il movimento dura solo ${ms(tm)}: forse non scendi abbastanza.`,'Prova una discesa un po\u2019 più ampia: più spazio di spinta, salto più alto.');
+   else add(1,'Ritmo del contromovimento buono',`Discesa ${ms(ecc)}, spinta ${ms((to-lo)*dt)}.`)}
+  if(to!=null){const k=rngMin(AN.knee.l,to-1,to)!=null?mean([rngMin(AN.knee.l,to-1,to),rngMin(AN.knee.r,to-1,to)]):null,h=rngMin(AN.hip.l,to-1,to)!=null?mean([rngMin(AN.hip.l,to-1,to),rngMin(AN.hip.r,to-1,to)]):null;
+   if(k!=null&&k>22)add(0,'Ginocchia non distese allo stacco',`Allo stacco le ginocchia sono ancora piegate di ${fmt(k,0)}°.`,'Spingi fino in fondo: gambe completamente distese e punte dei piedi giù quando lasci il terreno. Esercizi: salti con la corda, calf raise esplosivi, squat jump con estensione completa.');
+   else if(k!=null)add(1,'Gambe distese allo stacco',`Ginocchia a ${fmt(k,0)}° allo stacco: estensione completa.`);
+   if(h!=null&&h>28)add(0,'Anche non distese allo stacco',`Allo stacco le anche sono piegate di ${fmt(h,0)}°: il busto resta in avanti.`,'Porta il bacino avanti e il busto dritto alla fine della spinta. Esercizi: hip thrust, kettlebell swing, salti con le mani sui fianchi.');
+   const an=mk(AN.ankle,to);if(an!=null&&an<125)add(0,'Caviglie poco estese allo stacco',`Angolo gamba–piede ${fmt(an,0)}°.`,'Finisci la spinta sulle punte dei piedi. Esercizi: calf raise esplosivi, pogo jump, saltelli con la corda.')}
+  if(lo!=null){const t=AN.trunk.l[lo];if(t!=null&&t>50)add(0,'Busto troppo piegato in avanti',`Nel punto più basso il busto è inclinato di ${fmt(t,0)}° dalla verticale.`,'Tieni il petto più alto mentre scendi: spingi di più con le gambe e meno con la schiena. Esercizi: goblet squat, front squat, CMJ con un bastone dietro la schiena.')}
+  if(arms&&on!=null&&to!=null&&typ!=='dj'){const a=[];for(const s of 'lr'){const mx=rngMax(AN.shoulder[s],on,to),mn=rngMin(AN.shoulder[s],on,to);if(mx!=null)a.push(mx-mn)}const sw=a.length?Math.max(...a):null;
+   if(sw!=null&&sw<70)add(0,'Usi poco le braccia',`Le braccia si muovono solo di ${fmt(sw,0)}° durante il salto.`,'Porta le braccia indietro mentre scendi e lanciale in alto mentre spingi: lo slancio vale fino al 10% di altezza. Esercizi: CMJ con slancio coordinato, salti verso un oggetto da toccare.');
+   else if(sw!=null)add(1,'Buon uso delle braccia',`Escursione delle braccia di ${fmt(sw,0)}°.`)}
+  if(ld!=null){const e=ld+Math.round(.6/dt),k=mean([rngMax(AN.knee.l,ld,e),rngMax(AN.knee.r,ld,e)]);
+   if(k!=null&&k<40)add(0,'Atterraggio rigido',`All\u2019atterraggio le ginocchia si piegano solo fino a ${fmt(k,0)}°.`,'Atterra sugli avampiedi e piega anche e ginocchia per ammortizzare: carichi meno ginocchia e schiena. Esercizi: drop landing da 30–40 cm tenendo la posizione 2 secondi, squat con discesa lenta.');
+   else if(k!=null)add(1,'Atterraggio ammortizzato',`Ginocchia piegate fino a ${fmt(k,0)}° dopo l\u2019atterraggio.`)}}
+ else{
+  const kasr=i=>{if(i==null)return null;const f=S.F[i]||{};return f.lk&&f.rk&&f.la&&f.ra&&Math.abs(f.la[0]-f.ra[0])>4?Math.abs(f.lk[0]-f.rk[0])/Math.abs(f.la[0]-f.ra[0]):null};
+  let worst=null,wn='';for(const [n,i] of [['nel punto più basso',lo],['all\u2019atterraggio',ld],['subito dopo l\u2019atterraggio',ld!=null?ld+Math.round(.15/dt):null]]){const v=kasr(i);if(v!=null&&(worst==null||v<worst)){worst=v;wn=n}}
+  if(worst!=null&&worst<0.8)add(0,'Ginocchia che vanno verso l\u2019interno',`${wn[0].toUpperCase()+wn.slice(1)} la distanza tra le ginocchia è il ${fmt(worst*100,0)}% di quella tra le caviglie.`,'Tieni le ginocchia in linea con le punte dei piedi, spingendole leggermente in fuori: questo difetto (valgo) aumenta lo stress sul ginocchio. Esercizi: squat con elastico sopra le ginocchia, camminate laterali con elastico, atterraggi lenti davanti allo specchio.');
+  else if(worst!=null)add(1,'Ginocchia allineate',`Rapporto ginocchia/caviglie ${fmt(worst,2)}: nessun valgo evidente.`);
+  if(lo!=null){const t=AN.trunk.l[lo];if(t!=null&&t>10)add(0,'Busto inclinato di lato',`Nel punto più basso il busto pende di ${fmt(t,0)}° da un lato.`,'Distribuisci il peso in modo uguale sulle due gambe. Esercizi: squat davanti allo specchio, lavoro sulla gamba più debole (affondi, squat bulgaro).')}
+  if(lo!=null){const f=S.F[lo]||{};if(f.lh&&f.rh){const w=Math.abs(f.lh[0]-f.rh[0]);if(w>4){const tilt=Math.abs(f.lh[1]-f.rh[1])/w;if(tilt>0.2)add(0,'Bacino storto',`Nel punto più basso un\u2019anca è più bassa dell\u2019altra.`,'Lavora sulla stabilità del bacino: ponte monopodalico, plank laterale, squat su una gamba.')}}}}
+ const E=R.sideEv||{};
+ if(E.lto!=null&&E.rto!=null){const d=Math.abs(E.lto-E.rto)*dt;if(d>=0.04)add(0,'I piedi non staccano insieme',`Il piede ${E.lto<E.rto?'sinistro':'destro'} lascia il terreno ${ms(d)} prima dell\u2019altro.`,'Spingi con tutte e due le gambe nello stesso momento. Se succede sempre dallo stesso lato, rinforza la gamba che stacca per ultima.')}
+ if(E.lld!=null&&E.rld!=null){const d=Math.abs(E.lld-E.rld)*dt;if(d>=0.04)add(0,'Atterri prima con un piede',`Il piede ${E.lld<E.rld?'sinistro':'destro'} tocca terra ${ms(d)} prima dell\u2019altro.`,'Cerca di atterrare con entrambi i piedi insieme: un piede solo riceve tutto il carico. Esercizi: atterraggi a due piedi controllati, salti su tappetino.');else add(1,'Atterraggio simmetrico','I due piedi toccano terra insieme.')}
+ if(!fr)for(const x of R.M||[]){if(/^Asimmetria/.test(x.lab)&&x.v>15)add(0,'Differenza tra le due gambe',`${x.lab}: ${fmt(x.v,0)}% (${x.note}).`,'Allena di più la gamba che si piega meno: squat bulgaro, step-up, salti su una gamba. Se c\u2019è stato un infortunio, verifica con il fisioterapista.')}
+ if(R.sc&&ld!=null&&typ!=='long'){const a=R.comX[to],b=R.comX[ld];if(a!=null&&b!=null&&Math.abs(b-a)>0.12)add(0,'Salto non verticale',`Tra stacco e atterraggio ti sposti di ${fmt(Math.abs(b-a)*100,0)} cm in orizzontale.`,'Spingi verso l\u2019alto, non in avanti: guarda un punto davanti a te all\u2019altezza degli occhi e atterra dove sei partito.')}
+ if(typ==='dj'||typ==='hop'){const tc=R.tc;if(tc!=null){if(tc>0.25)add(0,'Contatto a terra lungo',`Resti a terra ${ms(tc)}: oltre 250 ms il salto non sfrutta più bene l\u2019elasticità.`,'Tocca e rimbalza subito, come su un pavimento che scotta. Se non ci riesci, usa un box più basso. Esercizi: pogo jump, salti ripetuti a caviglie rigide, drop jump da 20–30 cm.');else add(1,'Contatto rapido',`Contatto di ${ms(tc)}: salto reattivo.`)}
+  const rs=get('rsi');if(rs&&rs.v!=null){if(rs.v<1)add(0,'Indice di reattività basso',`RSI ${fmt(rs.v,2)}: sotto 1,0 la reattività è da migliorare.`,'Lavora su contatti brevi e rigidità di caviglia: pogo jump, hurdle hop bassi, drop jump da box basso.');else if(rs.v>=2)add(1,'Ottima reattività',`RSI ${fmt(rs.v,2)}.`)}}
+ if(typ==='hop'){const f=(R.M||[]).find(x=>/Calo di RSI/.test(x.lab));if(f&&f.v>15)add(0,'Calo nelle ripetizioni',`Tra il salto migliore e l\u2019ultimo l\u2019RSI cala del ${fmt(f.v,0)}%.`,'Fai serie più corte con più recupero, poi allunga gradualmente.')}
+ return O}
+function renderTech(){const O=analysis();if(!O.length){$('#tech').innerHTML='';return}const bad=O.filter(o=>!o.ok),good=O.filter(o=>o.ok);
+ const a=athCur(),age=athAge();const who=[a&&a.name,age!=null?age+' anni':'',a&&a.sport,a&&a.role].filter(Boolean).map(esc).join(' · ');
+ $('#tech').innerHTML=`<h3>Analisi del salto${who?' – '+who:''}</h3><p class="hint" style="margin:0">${bad.length?`${bad.length} ${bad.length>1?'cose':'cosa'} da migliorare, ${good.length} ${good.length===1?'fatta':'fatte'} bene. Ricavate dal video in 2D: usale come indicazione, non come diagnosi.`:'Nessun errore evidente nel video. Ricavata dal video in 2D: usala come indicazione, non come diagnosi.'}</p><ul>${bad.map(o=>`<li class="no"><b>${esc(o.t)}</b><p>${esc(o.d)}</p><p class="fix"><strong>Come migliorare:</strong> ${esc(o.fix)}</p></li>`).join('')}${good.map(o=>`<li><b>${esc(o.t)}</b><p>${esc(o.d)}</p></li>`).join('')}</ul>`}
 function angTable(){if(!R)return '';const ev=[['Inizio',R.on],['Punto basso',R.lo],['Stacco',R.to],['Atterraggio',R.ld]].filter(e=>e[1]!=null);
  const s0=R.on??R.cs??(R.to!=null?Math.max(0,R.to-Math.round(1.2*R.fps)):0),s1=R.ld!=null?Math.min(S.N-1,R.ld+Math.round(.6*R.fps)):S.N-1;
  const rows=[];for(const [j,n] of JOINTS){for(const s of j==='trunk'?['l']:['l','r']){const a=R.AN[j][s];if(!a.some(v=>v!=null))continue;const w=rng(a,s0,s1).filter(v=>v!=null);if(!w.length)continue;const mn=Math.min(...w),mx=Math.max(...w);
@@ -828,6 +921,7 @@ $('#b-demo').onclick=demo;$('#b-demo2').onclick=demo;
 {const tabs=[...document.querySelectorAll('.tabs [data-tab]')];const show=t=>{for(const b of tabs){const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);$('#tp-'+b.dataset.tab).hidden=!on}try{localStorage.setItem('biopl:tab',t)}catch(e){}};
  for(const b of tabs)b.onclick=()=>show(b.dataset.tab);let t0='prova';try{t0=localStorage.getItem('biopl:tab')||'prova'}catch(e){}if(!$('#tp-'+t0))t0='prova';show(t0);window.__tab=show}
 $('#b-undo').onclick=doUndo;
+athShow();if(!S.N)athApply();
 window.__bio={S,compute,get R(){return R}};
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claudeusercontent|claude\.ai/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 if(/claudeusercontent|claude\.ai/.test(location.host))$('#b-csvd').hidden=true;
