@@ -139,7 +139,7 @@ header .hb button,header .hb .btn{min-height:40px}
 .stage{max-height:var(--sh);min-height:260px}
 .bar{margin-top:8px;gap:6px}
 .bar .info{margin-left:auto}
-.bar .det{margin-left:6px}
+.bar .det{margin-left:6px}.bar .undo{padding:0 12px 0 10px}
 #tl{height:40px}
 .status:empty{display:none}
 .vtop{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-start}.vtop .stage{flex:1 1 auto;margin:0}.sum{flex:1 1 300px}.sum .figs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -192,6 +192,7 @@ details.more>div,details.more>.row{margin-top:8px}
   </div>
   <input type="file" id="file" accept="video/*" hidden>
   <div class="bar">
+   <button id="b-undo" class="undo" title="Annulla l'ultima azione (Ctrl+Z)" aria-label="Annulla l'ultima azione" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Annulla</button>
    <button id="b-p10" title="Indietro 10 fotogrammi (Maiusc + ←)">−10</button>
    <button id="b-p1" title="Fotogramma precedente (←)">◀</button>
    <button id="b-play" style="min-width:72px">Play</button>
@@ -340,15 +341,16 @@ const keyLS=()=>'biopl:'+S.name+':'+S.size;
 function save(){if(S.demo||!S.N)return;try{localStorage.setItem(keyLS(),JSON.stringify({F:S.F,ev:S.ev,set:S.set,calib:S.calib,fileFps:S.fileFps}))}catch(e){}}
 function restore(){try{const d=JSON.parse(localStorage.getItem(keyLS())||'null');if(d&&Array.isArray(d.F)){S.F=d.F;S.ev=d.ev||{};S.set={...defSet,...d.set};S.calib={...S.calib,...d.calib};if(d.fileFps)S.fileFps=d.fileFps;return true}}catch(e){}return false}
 try{const p=JSON.parse(localStorage.getItem('biopl:athlete')||'null');if(p){S.set.mass=p.mass??S.set.mass;S.set.stat=p.stat??S.set.stat;S.set.sex=p.sex??S.set.sex}}catch(e){}
-function snap(){undo.push(JSON.stringify({F:S.F,ev:S.ev}));if(undo.length>40)undo.shift()}
-function doUndo(){const u=undo.pop();if(!u){toast('Niente da annullare');return}const d=JSON.parse(u);S.F=d.F;S.ev=d.ev;changed();toast('Modifica annullata')}
+function snap(){undo.push(JSON.stringify({F:S.F,ev:S.ev,set:S.set,calib:S.calib}));if(undo.length>40)undo.shift();updUndo()}
+function updUndo(){const b=$('#b-undo');if(b)b.disabled=!undo.length}
+function doUndo(){const u=undo.pop();updUndo();if(!u){toast('Niente da annullare');return}const d=JSON.parse(u);S.F=d.F;S.ev=d.ev;if(d.set)S.set=d.set;if(d.calib)S.calib=d.calib;showSet();calInfo();changed();compute();toast('Ultima azione annullata')}
 function changed(){save();draw();renderPts();schedule()}
 function schedule(){clearTimeout(compT);compT=setTimeout(compute,60)}
 
 /* ---------- settings ---------- */
 const SETF=['type','view','mass','stat','sex','box','fps','fc'];
 function showSet(){for(const k of SETF)$('#s-'+k).value=S.set[k];$('#s-ffps').value=+(+S.fileFps).toFixed(3);$('#c-len').value=S.calib.len}
-for(const k of SETF)$('#s-'+k).addEventListener('change',e=>{const v=e.target.value;S.set[k]=['type','view','sex'].includes(k)?v:(+v||0);if(['mass','stat','sex'].includes(k)){try{localStorage.setItem('biopl:athlete',JSON.stringify({mass:S.set.mass,stat:S.set.stat,sex:S.set.sex}))}catch(e){}}save();compute()});
+for(const k of SETF)$('#s-'+k).addEventListener('change',e=>{snap();const v=e.target.value;S.set[k]=['type','view','sex'].includes(k)?v:(+v||0);if(['mass','stat','sex'].includes(k)){try{localStorage.setItem('biopl:athlete',JSON.stringify({mass:S.set.mass,stat:S.set.stat,sex:S.set.sex}))}catch(e){}}save();compute()});
 $('#s-ffps').addEventListener('change',e=>{const v=+e.target.value;if(v>0&&S.N&&!S.demo){const old=S.fileFps;S.fileFps=v;const N=Math.max(1,Math.round(vid.duration*v));if(N!==S.N){S.F=resample(S.F,old,v,N);S.N=N}setupFrames();save();goto(Math.round(S.cur*v/old));compute()}});
 function resample(F,o,n,N){const out=new Array(N).fill(null);F.forEach((f,i)=>{if(f){const j=Math.round(i*n/o);if(j<N)out[j]=f}});return out}
 $('#c-len').addEventListener('change',e=>{S.calib.len=+e.target.value||1;if(S.calib.p1&&S.calib.p2)setScaleFromRef();save();compute()});
@@ -372,7 +374,7 @@ function loadFile(f){
  vid.onloadedmetadata=async()=>{
   S.W=vid.videoWidth||1280;S.H=vid.videoHeight||720;layoutStage();
   const det=await detectFps();
-  S.calib={p1:null,p2:null,len:1,scale:null,how:''};S.ev={};S.F=[];undo=[];
+  S.calib={p1:null,p2:null,len:1,scale:null,how:''};S.ev={};S.F=[];undo=[];updUndo();
   const had=restore();
   if(!had){S.fileFps=det||30;S.set.fps=S.fileFps}
   S.N=Math.max(1,Math.round(vid.duration*S.fileFps));
@@ -450,7 +452,7 @@ ov.addEventListener('pointerup',()=>{if(!drag)return;if(placed&&drag!=='com'&&!P
 function setScaleFromRef(){const c=S.calib;const d=dist(c.p1,c.p2);if(d>2&&c.len>0){c.scale=d/c.len;c.how='ref';toast(`Scala: ${fmt(c.scale,1)} px/m`)}calInfo()}
 function calInfo(){const c=S.calib;$('#cal-info').innerHTML=c.scale?`Scala attuale: <b>${fmt(c.scale,1)} px/m</b> (${c.how==='ref'?'oggetto di riferimento':c.how==='auto'?'calcolata in automatico dalla statura: per più precisione scrivi la statura vera nella scheda Atleta':'statura dell’atleta'}).`:'Serve per convertire i pixel in metri. Traccia un oggetto di lunghezza nota sul piano del salto, oppure usa la statura con l’atleta in piedi.'}
 $('#b-cal').onclick=()=>{if(!S.N){toast('Carica prima un video');return}if(S.mode==='calib'){S.mode='place';$('#b-cal').textContent='Traccia riferimento'}else{S.mode='calib';S.calib.p1=null;S.calib.p2=null;$('#b-cal').textContent='Annulla tracciatura'}draw()};
-$('#b-calh').onclick=()=>{const f=S.F[S.cur]||{};const a=mid(f.la,f.ra)||f.la||f.ra;if(!f.h||!a){toast('Servono testa e caviglie sul fotogramma corrente');return}
+$('#b-calh').onclick=()=>{const f=S.F[S.cur]||{};const a=mid(f.la,f.ra)||f.la||f.ra;if(!f.h||!a){toast('Servono testa e caviglie sul fotogramma corrente');return}snap();
  const st=+S.set.stat||1.75;const px=Math.abs(a[1]-f.h[1]);S.calib.scale=px/(0.897*st);S.calib.how='stat';S.calib.p1=null;S.calib.p2=null;calInfo();save();compute();draw();toast(`Scala: ${fmt(S.calib.scale,1)} px/m`)};
 
 /* ---------- point tools ---------- */
@@ -730,7 +732,7 @@ function segTable(){if(!R||!R.sc)return '';const segs=[['Testa – spalle','HD',
   return `<tr><td>${n}</td><td class="n">${fmt(L!=null?L/R.sc*100:null,1)}</td><td class="n">${one?'':fmt(Rr!=null?Rr/R.sc*100:null,1)}</td></tr>`}).join('');
  return `<div><h3>Lunghezze dei segmenti (cm)</h3><p class="hint" style="margin:0 0 8px">Mediana su tutti i fotogrammi; differenze marcate tra i fotogrammi indicano errori di prospettiva o di posizionamento.</p><table><thead><tr><th>Segmento</th><th style="text-align:right">sx / unico</th><th style="text-align:right">dx</th></tr></thead><tbody>${rows}</tbody></table></div>`}
 function pt(k,i){const a=R.flt[k];return a&&a[0][i]!=null?[a[0][i],a[1][i]]:null}
-$('#r-warn').addEventListener('click',e=>{const b=e.target.closest('[data-fps]');if(!b)return;S.set.fps=+b.dataset.fps;showSet();save();compute();toast('Fps reali impostati a '+fmt(S.set.fps,0))});
+$('#r-warn').addEventListener('click',e=>{const b=e.target.closest('[data-fps]');if(!b)return;snap();S.set.fps=+b.dataset.fps;showSet();save();compute();toast('Fps reali impostati a '+fmt(S.set.fps,0))});
 $('#tables').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();goto(+t.dataset.go);stage.scrollIntoView({behavior:'smooth',block:'center'})}});
 
 /* ---------- timeline & charts ---------- */
@@ -816,7 +818,7 @@ function demo(){
   for(const s of 'lr'){const o=s==='r'?.018:0,ph=phi+(s==='r'?.1:0);const el=[p.sh[0]+Ls.ua*Math.sin(ph),p.sh[1]-Ls.ua*Math.cos(ph)],ph2=ph+.35,wr=[el[0]+Ls.fa*Math.sin(ph2),el[1]-Ls.fa*Math.cos(ph2)];
    f[s+'s']=px(p.sh,o);f[s+'e']=px(el,o);f[s+'w']=px(wr,o);f[s+'h']=px(p.hip,o);f[s+'k']=px(p.knee,o);f[s+'a']=px(p.ank,o);f[s+'t']=px(p.toe,o)}
   f.h=px(p.head);F.push(f)}
- S.demo=true;S.name='esempio';S.size=0;S.W=W;S.H=H;S.N=N;S.fileFps=fps;S.F=F;S.ev={};undo=[];
+ S.demo=true;S.name='esempio';S.size=0;S.W=W;S.H=H;S.N=N;S.fileFps=fps;S.F=F;S.ev={};undo=[];updUndo();
  S.set={...S.set,type:'cmj',view:'sag',fps,fc:10};S.calib={p1:[gx-200,gy+50],p2:[gx+200,gy+50],len:1,scale:sc,how:'ref'};S.active='h';
  layoutStage();setupFrames();showSet();goto(Math.round(.75*fps));compute();
  status('Dati di esempio: countermovement jump sintetico a 120 fps, già annotato e calibrato. Sposta i punti o cambia i parametri per vedere come cambiano i risultati.')}
@@ -825,6 +827,7 @@ $('#b-demo').onclick=demo;$('#b-demo2').onclick=demo;
 
 {const tabs=[...document.querySelectorAll('.tabs [data-tab]')];const show=t=>{for(const b of tabs){const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);$('#tp-'+b.dataset.tab).hidden=!on}try{localStorage.setItem('biopl:tab',t)}catch(e){}};
  for(const b of tabs)b.onclick=()=>show(b.dataset.tab);let t0='prova';try{t0=localStorage.getItem('biopl:tab')||'prova'}catch(e){}if(!$('#tp-'+t0))t0='prova';show(t0);window.__tab=show}
+$('#b-undo').onclick=doUndo;
 window.__bio={S,compute,get R(){return R}};
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claudeusercontent|claude\.ai/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 if(/claudeusercontent|claude\.ai/.test(location.host))$('#b-csvd').hidden=true;
