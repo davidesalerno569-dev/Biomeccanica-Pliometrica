@@ -149,13 +149,15 @@ header .hb button,header .hb .btn{min-height:40px}
 .fig{padding:10px 12px 12px}
 .fig b{font-size:clamp(26px,2.6vw,36px)}
 .panel{position:sticky;top:12px;border:1px solid var(--line);border-radius:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--bg)}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
 .tabs button{border:0;border-radius:0;background:none;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;min-height:48px;padding:0 4px}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--band)}
 .tp{padding:14px;display:grid;gap:12px}
 .tp .hint{margin:0}
 .ath{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}.g2 .wide{grid-column:1/-1}input[type=date]{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 .ph{font-size:22px;margin-top:6px}
+.hcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px}.hcard h4{margin:0;font:700 20px 'Barlow Condensed'}.hrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.hrow span{display:block;font-size:13px;color:var(--mut)}.hrow b,.hcard .big{font:700 26px/1.1 'Barlow Condensed';display:block}.hrow em{font-style:normal;font-size:13px;color:var(--mut)}.spark{width:100%;height:auto;color:var(--mut)}button.mini{min-height:36px;padding:0 10px}
+.qual{margin-top:10px}.qual summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}.qual ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.qual li{border-left:5px solid var(--ok);padding:6px 10px;background:var(--soft);border-radius:6px;font-size:15px}.qual li.no{border-left-color:var(--warn)}
 .tech{margin-top:16px;display:grid;gap:10px}.tech h3{font-size:24px}.tech ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tech li{border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:8px;padding:10px 12px}.tech li.no{border-left-color:var(--warn)}.tech li b{display:block}.tech li p{margin:4px 0 0;font-size:15px}.tech li .fix{color:var(--mut)}.tech li .fix strong{color:var(--ink)}
 :root{--ok:light-dark(#1d9a4b,#4fd17f);--warn:light-dark(#e08600,#ffb340)}
 details.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -207,6 +209,7 @@ details.more>div,details.more>.row{margin-top:8px}
   <div class="sum">
    <h2 id="r-title">Carica un video per vedere i risultati</h2>
    <div id="r-warn"></div>
+   <div class="qual" id="qual"></div>
    <div class="figs" id="figs"></div>
    <div class="tech" id="tech"></div>
    <p class="sub" id="r-sub">Ogni valore riporta il metodo di calcolo. I valori dal baricentro richiedono punti e calibrazione; quelli dal tempo di volo solo stacco, atterraggio e fps.</p>
@@ -215,7 +218,7 @@ details.more>div,details.more>.row{margin-top:8px}
 
  <aside class="panel">
   <div class="tabs" role="tablist">
-   <button role="tab" data-tab="prova">Atleta</button><button role="tab" data-tab="punti">Punti</button><button role="tab" data-tab="eventi">Eventi</button><button role="tab" data-tab="tar">Misura</button>
+   <button role="tab" data-tab="prova">Atleta</button><button role="tab" data-tab="punti">Punti</button><button role="tab" data-tab="eventi">Eventi</button><button role="tab" data-tab="tar">Misura</button><button role="tab" data-tab="hist">Storico</button>
   </div>
   <div class="tp" id="tp-prova">
    <div class="ath"><label>Atleta<select id="a-sel"></select></label><button id="a-new">+ Nuovo</button><button id="a-del" title="Elimina questo atleta">Elimina</button></div>
@@ -248,6 +251,7 @@ details.more>div,details.more>.row{margin-top:8px}
   </div>
   <div class="tp" id="tp-punti">
    <p class="hint">Scegli un punto e tocca il video per metterlo; trascinalo per correggerlo.</p>
+   <button id="b-nextq">Prossimo fotogramma da controllare</button>
    <div class="pts" id="pts"></div>
    <div class="row"><button id="b-copy">Copia dal precedente</button><button id="b-interp">Interpola mancanti</button></div>
    <div class="row"><button id="b-clrf">Cancella fotogramma</button><button id="b-clra">Azzera tutto</button></div>
@@ -266,6 +270,7 @@ details.more>div,details.more>.row{margin-top:8px}
    <button id="b-cal" style="align-self:end">Traccia riferimento</button></div>
    <button id="b-calh">Usa la statura sul fotogramma corrente</button>
   </div>
+  <div class="tp" id="tp-hist"><div id="hist"></div></div>
  </aside>
 </main>
 
@@ -358,8 +363,8 @@ function rng(a,i0,i1){return a.slice(Math.max(0,i0),Math.min(a.length,i1+1))}
 
 /* ---------- state persistence & undo ---------- */
 const keyLS=()=>'biopl:'+S.name+':'+S.size;
-function save(){if(S.demo||!S.N)return;try{localStorage.setItem(keyLS(),JSON.stringify({F:S.F,ev:S.ev,set:S.set,calib:S.calib,fileFps:S.fileFps}))}catch(e){}}
-function restore(){try{const d=JSON.parse(localStorage.getItem(keyLS())||'null');if(d&&Array.isArray(d.F)){S.F=d.F;S.ev=d.ev||{};S.set={...defSet,...d.set};S.calib={...S.calib,...d.calib};if(d.fileFps)S.fileFps=d.fileFps;return true}}catch(e){}return false}
+function save(){if(S.demo||!S.N)return;try{localStorage.setItem(keyLS(),JSON.stringify({F:S.F,ev:S.ev,set:S.set,calib:S.calib,fileFps:S.fileFps,Q:S.Q,qual:S.qual}))}catch(e){}}
+function restore(){try{const d=JSON.parse(localStorage.getItem(keyLS())||'null');if(d&&Array.isArray(d.F)){S.F=d.F;S.ev=d.ev||{};S.set={...defSet,...d.set};S.calib={...S.calib,...d.calib};if(d.fileFps)S.fileFps=d.fileFps;S.Q=Array.isArray(d.Q)?d.Q:[];S.qual=d.qual||null;return true}}catch(e){}return false}
 try{const p=JSON.parse(localStorage.getItem('biopl:athlete')||'null');if(p){S.set.mass=p.mass??S.set.mass;S.set.stat=p.stat??S.set.stat;S.set.sex=p.sex??S.set.sex}}catch(e){}
 function snap(){undo.push(JSON.stringify({F:S.F,ev:S.ev,set:S.set,calib:S.calib}));if(undo.length>40)undo.shift();updUndo()}
 function updUndo(){const b=$('#b-undo');if(b)b.disabled=!undo.length}
@@ -381,7 +386,7 @@ function athShow(){const sel=$('#a-sel');sel.innerHTML=ATH.map(a=>`<option value
 function athApply(){const a=athCur();if(!a)return;S.set.mass=+a.mass||S.set.mass;S.set.stat=+a.stat||S.set.stat;S.set.sex=a.sex||S.set.sex;S.set.ath=a.id;showSet()}
 function athAge(){const a=athCur();if(!a||!a.birth)return null;const b=new Date(a.birth+'T12:00:00'),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y>=4&&y<100?y:null}
 athLoad();
-$('#a-sel').addEventListener('change',e=>{athId=e.target.value;athSave();athShow();athApply();save();compute()});
+$('#a-sel').addEventListener('change',e=>{athId=e.target.value;athSave();athShow();athApply();S.set.ath=athId;save();compute();renderHist()});
 $('#a-new').onclick=()=>{const a={id:'a'+Date.now(),name:'',mass:70,stat:1.75,sex:'m'};ATH.push(a);athId=a.id;athSave();athShow();athApply();compute();$('#a-name').focus();toast('Nuovo atleta: scrivi il nome e i dati')};
 $('#a-del').onclick=e=>{const b=e.currentTarget;if(ATH.length<2){toast('Serve almeno un atleta');return}if(!b._arm){b._arm=1;b.textContent='Conferma';setTimeout(()=>{b._arm=0;b.textContent='Elimina'},3000);return}b._arm=0;b.textContent='Elimina';ATH=ATH.filter(a=>a.id!==athId);athId=ATH[0].id;athSave();athShow();athApply();compute();toast('Atleta eliminato')};
 for(const k of AF)$('#a-'+k).addEventListener('change',e=>{const a=athCur();if(!a)return;a[k]=e.target.value;athSave();if(k==='name')athShow();compute()});
@@ -404,7 +409,7 @@ document.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.file
 function layoutStage(){stage.style.aspectRatio=S.W+' / '+S.H;stage.style.maxWidth=`calc(var(--sh) * ${(S.W/S.H).toFixed(4)})`;$('#empty').hidden=true;ov.hidden=false;requestAnimationFrame(()=>{draw();drawTL()})}
 function loadFile(f){
  if(!/^video\//.test(f.type)&&!/\.(mp4|mov|m4v|webm|mkv|avi)$/i.test(f.name)){toast('Il file non sembra un video');return}
- stopPlay();S.demo=false;S.name=f.name;S.size=f.size;vid.hidden=false;status('Apro il video…');
+ stopPlay();S.demo=false;S.name=f.name;S.size=f.size;S.vdate=f.lastModified||Date.now();S.Q=[];S.qual=null;vid.hidden=false;status('Apro il video…');
  if(vid.src)URL.revokeObjectURL(vid.src);vid.src=URL.createObjectURL(f);
  vid.onerror=()=>status('Questo formato video non è leggibile dal browser. Prova a convertirlo in MP4 (H.264).');
  vid.onloadedmetadata=async()=>{
@@ -545,11 +550,13 @@ $('#b-det').onclick=async()=>{
  if(!S.N||S.demo){toast(S.demo?'I dati di esempio hanno già tutti i punti':'Carica prima un video');return}
  stopPlay();const btn=$('#b-det');detecting=true;stopDet=false;btn.textContent='Interrompi';
  try{await loadModel()}catch(err){detecting=false;btn.textContent='Rileva i punti';prog(null);status('<b>Il rilevamento automatico non si è avviato</b>: '+esc(err&&err.message||err)+'. Intanto puoi posizionare i punti a mano: tutti i calcoli funzionano lo stesso.');return}
- const a=clamp(+$('#d-a').value|0,0,S.N-1),b=clamp(+$('#d-b').value|0,a,S.N-1);snap();let ok=0,nErr=0,lastErr=null;const t0=performance.now();
+ const a=clamp(+$('#d-a').value|0,0,S.N-1),b=clamp(+$('#d-b').value|0,a,S.N-1);snap();let ok=0,nErr=0,lastErr=null;const t0=performance.now();if(!Array.isArray(S.Q))S.Q=[];const thumbs=[];const tw=48,th=Math.max(8,Math.round(48*S.H/S.W));const tcv=document.createElement('canvas');tcv.width=tw;tcv.height=th;const tcx=tcv.getContext('2d',{willReadFrequently:true});
  for(let i=a;i<=b&&!stopDet;i++){
   await seekAwait(i);S.cur=i;tsG+=1000/S.fileFps;
   let res;try{res=lm.detectForVideo(vid,tsG)}catch(e){res=null;nErr++;lastErr=e}
   const L=res&&res.landmarks&&res.landmarks[0];
+  S.Q[i]=L?(Math.min(...[23,24,25,26,27,28].map(j=>L[j].visibility??1))<0.5?'gambe poco visibili':null):'atleta non riconosciuto';
+  if((i-a)%8===0){try{tcx.drawImage(vid,0,0,tw,th);const d=tcx.getImageData(0,0,tw,th).data,gy=new Uint8Array(tw*th);for(let q=0;q<tw*th;q++)gy[q]=(d[q*4]*299+d[q*4+1]*587+d[q*4+2]*114)/1000;let bb=null;if(L){let x0=1,y0=1,x1=0,y1=0;for(const l of L){x0=Math.min(x0,l.x);y0=Math.min(y0,l.y);x1=Math.max(x1,l.x);y1=Math.max(y1,l.y)}const mx=(x1-x0)*.25+.04,my=(y1-y0)*.12+.04;bb=[x0-mx,y0-my,x1+mx,y1+my]}thumbs.push({gy,bb})}catch(e){}}
   if(L){ok++;const f=S.F[i]||(S.F[i]={});const W=S.W,H=S.H;const P=j=>[L[j].x*W,L[j].y*H,'a'];const set=(k,p)=>{if(!f[k]||f[k][2]!=='m')f[k]=p};
    const e7=L[7],e8=L[8];set('h',[(e7.x+e8.x)/2*W,(e7.y+e8.y)/2*H,'a']);
    const map={ls:11,rs:12,le:13,re:14,lw:15,rw:16,lh:23,rh:24,lk:25,rk:26,la:27,ra:28,lt:31,rt:32};for(const k in map)set(k,P(map[k]))}
@@ -557,7 +564,30 @@ $('#b-det').onclick=async()=>{
  }
  detecting=false;btn.textContent='Rileva i punti';prog(null);
  status(nErr&&!ok?`<b>Il motore di riconoscimento non riesce a lavorare su questo dispositivo</b> (${esc(lastErr&&lastErr.message||lastErr).slice(0,160)}). Serve un browser con accelerazione grafica (WebGL) attiva: prova con Chrome o Edge aggiornati. Puoi comunque posizionare i punti a mano.`:`${stopDet?'Rilevamento interrotto':'Rilevamento completato'}: pose trovate in <b>${ok}</b> fotogrammi su ${b-a+1}${ok<(b-a+1)*.8?' (in molti fotogrammi l\u2019atleta non è stato riconosciuto: controlla luce e inquadratura)':''}. Controlla i punti e correggili trascinandoli.`);
- changed();autoView();compute();autoFps();autoCal();goto(S.cur)};
+ const cl=cleanPts(a,b);changed();autoView();compute();autoFps();autoCal();S.qual=qualCheck(a,b,thumbs);save();compute();goto(S.cur);
+ if(ok&&(cl.sw||cl.sp||S.Q.some(Boolean)))status($('#status').innerHTML+` Correzioni automatiche: ${cl.sw} scambi destra/sinistra, ${cl.sp} punti che saltavano. Fotogrammi da controllare: ${S.Q.filter(Boolean).length}, in giallo sulla linea del tempo (scheda Punti → «Prossimo da controllare»).`)};
+function cleanPts(a,b){const legs=[];for(let i=a;i<=b;i++){const f=S.F[i];if(f)for(const s of 'lr')if(f[s+'h']&&f[s+'a'])legs.push(dist(f[s+'h'],f[s+'a']))}const leg=median(legs);let sw=0,sp=0;if(!leg)return {sw,sp};
+ const groups=[['k','a','t'],['e','w']];
+ for(let i=a+1;i<=b;i++){const f=S.F[i],p=S.F[i-1];if(!f||!p)continue;
+  for(const G of groups){let same=0,cross=0,n=0;for(const k of G){const l=f['l'+k],r=f['r'+k],pl=p['l'+k],pr=p['r'+k];if(!l||!r||!pl||!pr)continue;if(l[2]==='m'||r[2]==='m'){n=-99;break}same+=dist(l,pl)+dist(r,pr);cross+=dist(l,pr)+dist(r,pl);n++}
+   if(n>0&&cross<0.5*same&&same>0.08*leg*n){for(const k of G){const t=f['l'+k];f['l'+k]=f['r'+k];f['r'+k]=t}sw++;S.Q[i]=S.Q[i]||'destra e sinistra scambiate, corrette'}}}
+ for(const [k] of PTS){if(k==='com')continue;for(let i=a+1;i<b;i++){const f=S.F[i],p=S.F[i-1],q=S.F[i+1];if(!f||!p||!q||!f[k]||!p[k]||!q[k]||f[k][2]==='m')continue;const m=mid(p[k],q[k]);if(dist(f[k],m)>0.15*leg&&dist(p[k],q[k])<0.1*leg){f[k]=[m[0],m[1],'a'];sp++;S.Q[i]=S.Q[i]||'punto che saltava, corretto'}}}
+ return {sw,sp}}
+function qualCheck(a,b,thumbs){const out=[],W=S.W,H=S.H,mg=0.012;let cut=0,n=0;const hs=[];
+ for(let i=a;i<=b;i++){const f=S.F[i];if(!f)continue;n++;const pts=['h','la','ra','lw','rw'].map(k=>f[k]).filter(Boolean);if(pts.some(p=>p[0]<W*mg||p[0]>W*(1-mg)||p[1]<H*mg||p[1]>H*(1-mg))||!f.h||!f.la||!f.ra)cut++;const an=mid(f.la,f.ra);if(f.h&&an)hs.push(Math.abs(an[1]-f.h[1]))}
+ if(n&&cut/n>0.05)out.push({w:1,t:'L\u2019atleta esce dall\u2019inquadratura',d:`In ${cut} fotogrammi su ${n} la testa, le mani o i piedi sono tagliati o sul bordo. Allontana la camera in modo che l\u2019atleta resti intero anche in volo.`});
+ const hm=median(hs);if(hm!=null&&hm/H<0.35)out.push({w:1,t:'Atleta piccolo nell\u2019immagine',d:`L\u2019atleta occupa il ${fmt(hm/H*100,0)}% dell\u2019altezza del video. Avvicina la camera: tra il 50 e l\u201980% i punti sono più precisi.`});
+ if(thumbs.length){let lum=0;for(const t of thumbs){let sm=0;for(const v of t.gy)sm+=v;lum+=sm/t.gy.length}lum/=thumbs.length;S._lum=lum;if(lum<55)out.push({w:1,t:'Video buio',d:'Con poca luce i punti sono meno precisi. Accendi più luci o riprendi vicino a una finestra, con la luce alle spalle della camera.'});
+  const t0=thumbs[0],tw=48,th=t0.gy.length/48;let worst=0;const inB=(bb,u,v)=>bb&&u>bb[0]&&u<bb[2]&&v>bb[1]&&v<bb[3]+.08;
+  for(const t of thumbs.slice(1)){const D=(dx,dy)=>{let sm=0,c=0;for(let y=3;y<th-3;y++)for(let x=3;x<tw-3;x++){const u=(x+.5)/tw,v=(y+.5)/th;if(inB(t0.bb,u,v)||inB(t.bb,u,v))continue;sm+=Math.abs(t.gy[y*tw+x]-t0.gy[(y+dy)*tw+x+dx]);c++}return c>40?sm/c:null};
+   const d0=D(0,0);if(d0==null)continue;let bd=d0,bs=0;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){if(!dx&&!dy)continue;const d=D(dx,dy);if(d!=null&&d<bd){bd=d;bs=Math.hypot(dx,dy)}}
+   if(bs>=1.5&&bd<0.75*d0)worst=Math.max(worst,bs)}S._mot=worst;
+  if(worst>=1.5)out.push({w:1,t:'La camera si è mossa',d:'Lo sfondo cambia durante il video: se la camera si muove, altezze e velocità vengono sbagliate. Usa un treppiede o appoggia il telefono su un supporto fermo.'})}
+ const fps=+S.set.fps||S.fileFps;if(fps<100){const tf=R&&R.tf||0.5;out.push({w:fps<50,t:fps<50?'Pochi fotogrammi al secondo':'Fotogrammi al secondo sufficienti',d:`Video a ${fmt(fps,0)} fps reali: l\u2019altezza può variare di circa ±${fmt(g*tf/4/fps*100/2,1)} cm. Per più precisione registra al rallentatore a 120 o 240 fps.`})}
+ if(S.set.view==='front')out.push({w:0,t:'Ripresa frontale',d:'Va bene per altezza, ginocchia verso l\u2019interno e differenze tra le gambe. Per valutare profondità, estensione allo stacco e busto serve anche una ripresa laterale.'});
+ if(!out.some(o=>o.w))out.unshift({w:0,t:'Video di buona qualità',d:'Atleta intero, camera ferma e luce sufficiente.'});
+ return out}
+function nextQ(){if(!S.Q)return;for(let j=1;j<=S.N;j++){const i=(S.cur+j)%S.N;if(S.Q[i]){goto(i);toast('Da controllare: '+S.Q[i]);return}}toast('Nessun fotogramma da controllare')}
 function autoView(){const r=[];for(const f of S.F){if(!f||!f.ls||!f.rs||!f.lh||!f.rh)continue;const sm=mid(f.ls,f.rs),hm=mid(f.lh,f.rh),t=dist(sm,hm);if(t>5)r.push(Math.abs(f.ls[0]-f.rs[0])/t)}if(r.length<5)return;const q=median(r),v=q>0.45?'front':q<0.3?'sag':null;if(v&&v!==S.set.view){S.set.view=v;showSet();save();toast('Vista riconosciuta: '+(v==='front'?'frontale':'laterale'))}}
 function autoFps(){if(!R||!R.fpsEst)return;const fe=R.fpsEst,fs=+S.set.fps||S.fileFps;if(Math.abs(fe-fs)/fs<=0.25)return;if(fe<fs)return;const c=[60,120,240,480,960].filter(x=>x>fs*1.2).sort((x,y)=>Math.abs(Math.log(x/fe))-Math.abs(Math.log(y/fe)))[0];if(!c)return;S.set.fps=c;S.set.fpsAuto=1;showSet();save();compute();toast('Video al rallentatore: fps reali impostati a '+c)}
 function autoCal(){if(S.calib.scale||!R||R.to==null)return;const st=+S.set.stat||1.75,v=[];
@@ -747,7 +777,7 @@ function renderAll(){renderEvs();renderResults();drawTL();drawCharts();draw();re
 function renderResults(){
  const M=R?R.M:[];const get=k=>M.find(x=>x.key===k);
  const typN={cmj:'Countermovement jump',sj:'Squat jump',dj:'Drop jump',hop:'Salti ripetuti',long:'Salto in lungo'}[S.set.type];
- if(!R||!S.N){$('#r-title').textContent='Carica un video per vedere i risultati';$('#figs').innerHTML='';$('#tech').innerHTML='';$('#tables').innerHTML='';return}
+ if(!R||!S.N){$('#r-title').textContent='Carica un video per vedere i risultati';$('#figs').innerHTML='';$('#tech').innerHTML='';$('#qual').innerHTML='';$('#tables').innerHTML='';return}
  const ok=x=>x&&x.v!=null&&isFinite(x.v)?x:null;const h=ok(get('hT')),hc=ok(get('hC')),rsi=ok(get('rsi'))||ok(get('rsimod')),lg=ok(get('long'));
  let t;if(lg)t=`${typN}: ${fmt(lg.v,0)} cm`;else if(h)t=`${typN}: ${fmt(h.v,1)} cm${rsi?' · '+(rsi.key==='rsi'?'RSI ':'RSI mod. ')+fmt(rsi.v,2):''}`;else if(hc)t=`${typN}: ${fmt(hc.v,1)} cm dal baricentro`;else t=`${typN}: segna stacco e atterraggio o rileva i punti`;
  $('#r-title').textContent=t;
@@ -761,7 +791,32 @@ function renderResults(){
  const groups=[...new Set(M.map(x=>x.grp))];
  let html=groups.map(gname=>`<div><h3>${esc(gname)}</h3><table><tbody>${M.filter(x=>x.grp===gname).map(x=>`<tr><td>${esc(x.lab)}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="n">${fmt(x.v,x.d)}</td><td class="u">${esc(x.u)}</td></tr>`).join('')}</tbody></table></div>`).join('');
  html+=angTable()+repsTable()+segTable();
- $('#tables').innerHTML=html;renderTech()}
+ $('#tables').innerHTML=html;renderTech();renderQual();histUpsert()}
+/* ---------- history ---------- */
+let HIST=[];try{HIST=JSON.parse(localStorage.getItem('biopl:hist')||'[]');if(!Array.isArray(HIST))HIST=[]}catch(e){HIST=[]}
+function histSave(){try{localStorage.setItem('biopl:hist',JSON.stringify(HIST))}catch(e){}}
+const TYPN={cmj:'CMJ',sj:'Squat jump',dj:'Drop jump',hop:'Salti ripetuti',long:'Salto in lungo'};
+function histUpsert(){if(S.demo||!R||!S.N||R.hT==null)return;const M=R.M,v=k=>{const x=M.find(y=>y.key===k);return x&&x.v!=null&&isFinite(x.v)?+x.v.toFixed(3):null};
+ const rec={k:keyLS(),ath:S.set.ath||athId,date:S.vdate||Date.now(),name:S.name,type:S.set.type,h:v('hT'),long:v('long'),tf:v('tf'),tc:v('tc'),rsi:v('rsi'),rsimod:v('rsimod'),v0:v('v0'),pmed:v('pmed'),psay:v('psay'),mass:+S.set.mass,box:S.set.type==='dj'?+S.set.box:null,arms:S.set.arms,todo:analysis().filter(o=>!o.ok).length};
+ const i=HIST.findIndex(x=>x.k===rec.k);if(i>=0)HIST[i]=rec;else HIST.push(rec);histSave();renderHist()}
+function renderHist(){const box=$('#hist');const L=HIST.filter(x=>x.ath===athId).sort((a,b)=>a.date-b.date);const a=athCur();
+ if(!L.length){box.innerHTML=`<p class="hint">Qui trovi tutte le prove di ${esc(a&&a.name||'questo atleta')}. Ogni video analizzato viene salvato da solo.</p>`;return}
+ const df=t=>new Date(t).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'2-digit'});
+ const types=[...new Set(L.map(x=>x.type))];let html=`<p class="hint">${L.length} ${L.length===1?'prova':'prove'} di <b>${esc(a&&a.name||'questo atleta')}</b>, salvate da sole.</p>`;
+ for(const t of types){const T=L.filter(x=>x.type===t&&(x.h!=null||x.long!=null));if(!T.length)continue;const val=x=>t==='long'?x.long:x.h;const best=T.reduce((p,c)=>val(c)>val(p)?c:p),last=T[T.length-1],prev=T[T.length-2];
+  const ch=prev&&val(prev)?((val(last)-val(prev))/val(prev)*100):null;
+  html+=`<div class="hcard"><h4>${TYPN[t]||t}</h4><div class="hrow"><div><span>Migliore</span><b>${fmt(val(best),1)} cm</b><em>${df(best.date)}</em></div><div><span>Ultima</span><b>${fmt(val(last),1)} cm</b><em>${ch!=null?(ch>=0?'+':'')+fmt(ch,1)+'% dalla precedente':df(last.date)}</em></div>${(t==='dj'||t==='hop')&&last.rsi!=null?`<div><span>RSI ultima</span><b>${fmt(last.rsi,2)}</b></div>`:''}</div>${T.length>1?sparkSVG(T.map(val),T.map(x=>df(x.date))):''}</div>`}
+ const bc=L.filter(x=>x.type==='cmj'&&x.h!=null),bs=L.filter(x=>x.type==='sj'&&x.h!=null);
+ if(bc.length&&bs.length){const c=Math.max(...bc.map(x=>x.h)),q=Math.max(...bs.map(x=>x.h)),e=c/q;html+=`<div class="hcard"><h4>Utilizzo dell\u2019elasticità (CMJ / SJ)</h4><b class="big">${fmt(e,2)}</b><p class="hint">${e<1.05?'Basso: il contromovimento aiuta poco. Lavora su pliometria rapida (pogo, CMJ veloci).':e<=1.2?'Nella norma (1,05–1,20).':'Alto: sfrutti bene l\u2019elasticità; puoi spingere di più sulla forza (squat, squat jump con carico).'}</p></div>`}
+ html+=`<div class="scroll"><table><thead><tr><th>Data</th><th>Prova</th><th style="text-align:right">cm</th><th style="text-align:right">RSI</th><th></th></tr></thead><tbody>${L.slice().reverse().map(x=>`<tr><td>${df(x.date)}<small>${esc(x.name||'')}</small></td><td>${TYPN[x.type]||''}</td><td class="n">${fmt(x.type==='long'?x.long:x.h,1)}</td><td class="n">${fmt(x.rsi??x.rsimod,2)}</td><td><button class="mini" data-hdel="${esc(x.k)}" aria-label="Elimina prova">✕</button></td></tr>`).join('')}</tbody></table></div>
+ <div class="row"><button id="b-hcopy">Copia storico (CSV)</button></div>`;
+ box.innerHTML=html}
+function sparkSVG(v,lab){const w=300,h=90,p=8,mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;const X=i=>p+i*(w-2*p)/(v.length-1),Y=y=>h-p-14-(y-mn)/r*(h-2*p-14);
+ return `<svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Andamento"><polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${v.map((y,i)=>X(i)+','+Y(y)).join(' ')}"/>${v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="3.5" fill="var(--acc)"/>`).join('')}<text x="${p}" y="${h-2}" font-size="11" fill="currentColor">${esc(lab[0])}</text><text x="${w-p}" y="${h-2}" font-size="11" text-anchor="end" fill="currentColor">${esc(lab[lab.length-1])}</text></svg>`}
+$('#hist').addEventListener('click',e=>{const d=e.target.closest('[data-hdel]');if(d){const b=d;if(!b._arm){b._arm=1;b.textContent='Sicuro?';setTimeout(()=>{b._arm=0;b.textContent='✕'},3000);return}HIST=HIST.filter(x=>x.k!==b.dataset.hdel);histSave();renderHist();toast('Prova eliminata dallo storico');return}
+ if(e.target.id==='b-hcopy'){const L=HIST.filter(x=>x.ath===athId).sort((a,b)=>a.date-b.date);const a=athCur();const head='atleta;data;video;prova;altezza_cm;lunghezza_cm;volo_ms;contatto_ms;rsi;rsi_mod;vel_stacco;potenza_media_W;potenza_picco_W;peso_kg;braccia';
+  copy([head,...L.map(x=>[a&&a.name||'',new Date(x.date).toLocaleDateString('it-IT'),x.name,TYPN[x.type],x.h,x.long,x.tf,x.tc,x.rsi,x.rsimod,x.v0,x.pmed,x.psay,x.mass,x.arms==='hips'?'mani sui fianchi':'con slancio'].map(v=>v==null?'':String(v).replace('.',',')).join(';'))].join('\n'),'Storico')}});
+function renderQual(){const q=S.qual;if(!q||!q.length||S.demo){$('#qual').innerHTML='';return}$('#qual').innerHTML=`<details${q.some(o=>o.w)?' open':''}><summary>Qualità del video: ${q.some(o=>o.w)?q.filter(o=>o.w).length+' avvisi':'buona'}</summary><ul>${q.map(o=>`<li class="${o.w?'no':''}"><b>${esc(o.t)}</b> ${esc(o.d)}</li>`).join('')}</ul></details>`}
 /* ---------- technique analysis ---------- */
 function analysis(){if(!R||R.to==null)return [];const O=[];const add=(ok,t,d,fix)=>O.push({ok,t,d,fix});
  const {AN,to,ld,lo,on,dt,typ}=R,fr=S.set.view==='front',arms=S.set.arms!=='hips';
@@ -833,6 +888,7 @@ function drawTL(){if(!tl.clientWidth)return;const [x,w,h]=sizeCv(tl);x.clearRect
  if(R)for(const f of R.flights){const a=f.to??0,b=f.ld??S.N;x.fillStyle=css('--air')||'#1f5fff33';x.fillRect(a/S.N*w,0,(b-a)/S.N*w,h)}
  x.fillStyle=css('--mut')||'#888';const bw_=Math.max(1,w/S.N);
  for(let i=0;i<S.N;i++){const f=S.F[i];if(!f)continue;const n=MAIN.filter(k=>f[k]).length;if(!n)continue;const hh=n/13*(h-18);x.globalAlpha=MAIN.some(k=>f[k]&&f[k][2]==='m')?1:.5;x.fillRect(i/S.N*w,h-hh,bw_,hh)}x.globalAlpha=1;
+ if(S.Q&&S.Q.length){x.fillStyle=css('--warn')||'#e08600';for(let i=0;i<S.N;i++)if(S.Q[i])x.fillRect(i/S.N*w,16,Math.max(2,bw_),6)}
  if(R){x.font='600 11px Barlow';for(const [k] of EVT){const v=S.ev[k]??R.ev[k];if(v==null)continue;x.fillStyle=css('--ink');x.fillRect(X(v)-1,0,2,14);x.fillText(EVS[k],Math.min(X(v)+3,w-40),11)}}
  x.fillStyle=css('--R')||'#e0442f';x.fillRect(X(S.cur)-1.5,0,3,h)}
 let tlDrag=false;
@@ -911,7 +967,7 @@ function demo(){
   for(const s of 'lr'){const o=s==='r'?.018:0,ph=phi+(s==='r'?.1:0);const el=[p.sh[0]+Ls.ua*Math.sin(ph),p.sh[1]-Ls.ua*Math.cos(ph)],ph2=ph+.35,wr=[el[0]+Ls.fa*Math.sin(ph2),el[1]-Ls.fa*Math.cos(ph2)];
    f[s+'s']=px(p.sh,o);f[s+'e']=px(el,o);f[s+'w']=px(wr,o);f[s+'h']=px(p.hip,o);f[s+'k']=px(p.knee,o);f[s+'a']=px(p.ank,o);f[s+'t']=px(p.toe,o)}
   f.h=px(p.head);F.push(f)}
- S.demo=true;S.name='esempio';S.size=0;S.W=W;S.H=H;S.N=N;S.fileFps=fps;S.F=F;S.ev={};undo=[];updUndo();
+ S.demo=true;S.Q=[];S.qual=null;S.name='esempio';S.size=0;S.W=W;S.H=H;S.N=N;S.fileFps=fps;S.F=F;S.ev={};undo=[];updUndo();
  S.set={...S.set,type:'cmj',view:'sag',fps,fc:10};S.calib={p1:[gx-200,gy+50],p2:[gx+200,gy+50],len:1,scale:sc,how:'ref'};S.active='h';
  layoutStage();setupFrames();showSet();goto(Math.round(.75*fps));compute();
  status('Dati di esempio: countermovement jump sintetico a 120 fps, già annotato e calibrato. Sposta i punti o cambia i parametri per vedere come cambiano i risultati.')}
@@ -920,8 +976,8 @@ $('#b-demo').onclick=demo;$('#b-demo2').onclick=demo;
 
 {const tabs=[...document.querySelectorAll('.tabs [data-tab]')];const show=t=>{for(const b of tabs){const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);$('#tp-'+b.dataset.tab).hidden=!on}try{localStorage.setItem('biopl:tab',t)}catch(e){}};
  for(const b of tabs)b.onclick=()=>show(b.dataset.tab);let t0='prova';try{t0=localStorage.getItem('biopl:tab')||'prova'}catch(e){}if(!$('#tp-'+t0))t0='prova';show(t0);window.__tab=show}
-$('#b-undo').onclick=doUndo;
-athShow();if(!S.N)athApply();
+$('#b-undo').onclick=doUndo;$('#b-nextq').onclick=nextQ;
+athShow();if(!S.N)athApply();renderHist();
 window.__bio={S,compute,get R(){return R}};
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claudeusercontent|claude\.ai/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 if(/claudeusercontent|claude\.ai/.test(location.host))$('#b-csvd').hidden=true;
