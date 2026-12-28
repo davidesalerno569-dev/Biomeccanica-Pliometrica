@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c63f28">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pliometria">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
+<title>Biomeccanica pliometrica</title>
+<meta name="claude:search" content="Laboratorio di analisi video per salti pliometrici: carichi un video, i punti del corpo (testa, spalle, gomiti, polsi, anche, ginocchia, caviglie) vengono rilevati in automatico o posizionati a mano e il baricentro è calcolato con il modello segmentale. Calcola altezza del salto, tempi di volo e contatto, RSI, velocità, forze, potenze, rigidità e angoli articolari con grafici. Simile a un software di video-analisi sportiva tipo cinematica 2D per CMJ, squat jump e drop jump.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111316);--ink:light-dark(#15171a,#eceef0);--mut:light-dark(#596069,#9ea5ad);
+--soft:light-dark(#f2f3f5,#1a1d21);--line:light-dark(#d6d9de,#2c3036);
+--band:light-dark(#c63f28,#8a2a1a);--acc:light-dark(#1f5fff,#7b9eff);--accInk:#fff;
+--L:light-dark(#1f5fff,#7b9eff);--R:light-dark(#e0442f,#ff7d66);--com:light-dark(#c4148f,#ff62cb);--air:light-dark(#1f5fff33,#7b9eff40)}
+:root{--sh:74vh}@media(max-width:700px){:root{--sh:58vh}header p{display:none}header .wrap{padding-block:14px}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:700}
+.wrap{max-width:1360px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff}
+header{padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;padding-block:24px 20px}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{margin:6px 0 0;max-width:64ch;opacity:.93}
+.hb{display:flex;flex-wrap:wrap;gap:10px}
+button,.btn,select,input{font:inherit;font-size:16px}
+button,.btn{font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--mut)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri,.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+header .btn,header button{border-color:#fff}
+header .btn.pri,header button.pri{background:#fff;color:#a4311e;border-color:#fff}
+header button{background:transparent;color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=number],input[type=text],select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:22px;padding-block:22px}
+@media(max-width:1040px){.work{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;margin:0 auto;width:100%;aspect-ratio:16/9;background:#0e1013;border-radius:10px;overflow:hidden;touch-action:none}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage canvas{cursor:crosshair}
+.empty{position:absolute;inset:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:24px;padding:24px 32px;color:#e9ecef;background:#0e1013}
+.empty svg{height:min(78%,330px);width:auto}
+.empty h2{font-size:clamp(26px,3vw,38px);margin-bottom:8px}
+.empty p{margin:0 0 16px;color:#b6bcc4;max-width:46ch}
+.empty .hb button{background:#1b1f25;color:#fff;border-color:#3a4049}
+.empty .hb .pri{background:var(--acc);border-color:var(--acc)}
+@media(max-width:620px){.empty{grid-template-columns:1fr;text-align:center;padding:16px}.empty svg{display:none}.empty .hb{justify-content:center}}
+.stage.drag::after{content:"Rilascia il video";position:absolute;inset:0;display:grid;place-items:center;background:#1f5fffcc;color:#fff;font:700 30px "Barlow Condensed"}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.bar .info{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px}
+.bar button{padding:0 12px}
+#tl{width:100%;height:46px;display:block;margin-top:8px;border-radius:6px;cursor:pointer;background:var(--soft)}
+.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
+.status{font-size:15px;margin-top:10px;min-height:22px}
+.status b{color:var(--acc)}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+aside{display:grid;gap:12px;align-content:start}
+details.box{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+details.box>summary{cursor:pointer;list-style:none;padding:12px 14px;font:700 21px "Barlow Condensed";display:flex;justify-content:space-between;align-items:center;min-height:44px}
+details.box>summary::after{content:"+";font-size:22px;color:var(--mut)}
+details.box[open]>summary::after{content:"–"}
+details.box>div{padding:0 14px 14px;display:grid;gap:12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pts button{justify-content:flex-start;padding:0 10px;font-weight:500;font-size:15px;min-height:40px;text-align:left}
+.pts button i{width:11px;height:11px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px #0004}
+.pts button.on{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.pts button.ok::after{content:"✓";margin-left:auto;color:var(--acc);font-weight:700}
+.pts button.opt{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>*{flex:1 1 auto}
+.evs{display:grid;gap:6px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;font-size:15px}
+.ev b{font-weight:600}
+.ev small{display:block;color:var(--mut);font-size:13px}
+.ev button{min-height:40px;padding:0 10px;font-size:14px}
+.res{border-top:6px solid var(--band);padding-block:26px 40px}
+.res h2{font-size:clamp(30px,4.4vw,50px);max-width:32ch}
+.warnbox{background:#ffd84a;color:#1a1817;border-radius:10px;padding:14px 16px;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;max-width:900px}.warnbox p{margin:0;flex:1 1 320px}.warnbox button{background:#1a1817;color:#fff;border-color:#1a1817}
+.res .sub{color:var(--mut);margin:8px 0 22px;max-width:75ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.fig{padding:14px 16px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig span{display:block;font-size:14px;color:var(--mut)}
+.fig b{display:block;font:700 clamp(32px,3.6vw,44px)/1.05 "Barlow Condensed";font-variant-numeric:tabular-nums;margin-top:4px}
+.fig b small{font-size:.5em;font-weight:600;margin-left:3px;color:var(--mut)}
+.fig em{font-style:normal;font-size:13px;color:var(--mut)}
+.fig.key{background:var(--acc);color:var(--accInk)}
+.fig.key span,.fig.key em,.fig.key b small{color:#ffffffd0}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px;margin-top:30px}
+.ch h3{font-size:22px;margin-bottom:6px}
+.ch canvas{width:100%;height:230px;display:block;background:var(--soft);border-radius:8px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:0 12px;min-height:36px;color:var(--ink);font-size:14px;cursor:pointer}
+.chips input{accent-color:var(--acc);width:16px;height:16px}
+.chips i{width:14px;height:4px;border-radius:2px;display:inline-block}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:26px;margin-top:34px}
+.tables h3{font-size:24px;margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+td.u{color:var(--mut);white-space:nowrap}
+td small{display:block;color:var(--mut);font-size:13px}
+.wide{grid-column:1/-1}
+.exp{margin-top:34px;display:grid;gap:10px}
+.exp textarea{width:100%;height:160px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);padding:10px}
+.tips{columns:2 300px;gap:28px;margin:0;padding-left:18px;font-size:15px}
+.tips li{margin-bottom:6px;break-inside:avoid}
+footer{border-top:1px solid var(--line);padding-block:18px 30px;color:var(--mut);font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:0 14px}.bar .info{margin-left:0;width:100%}}
+
+/* layout v2 */
+:root{--hd:56px}
+header .wrap{align-items:center;padding-block:8px;min-height:var(--hd)}
+header h1{font-size:clamp(24px,3vw,32px)}
+header .hb button,header .hb .btn{min-height:40px}
+.work{grid-template-columns:minmax(0,1fr) 360px;gap:20px;padding-block:16px;align-items:start}
+:root{--sh:calc(100vh - var(--hd) - 200px)}
+.stage{max-height:var(--sh);min-height:260px}
+.bar{margin-top:8px;gap:6px}
+.bar .info{margin-left:auto}
+.bar .det{margin-left:6px}
+#tl{height:40px}
+.status:empty{display:none}
+.vtop{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-start}.vtop .stage{flex:1 1 auto;margin:0}.sum{flex:1 1 300px}.sum .figs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.sum h2{font-size:clamp(24px,2.6vw,32px)}
+.sum .figs{margin-top:12px}.sum #r-warn .warnbox{margin-top:10px}
+.sum .sub{color:var(--mut);font-size:14px;margin:10px 0 0}
+.fig{padding:10px 12px 12px}
+.fig b{font-size:clamp(26px,2.6vw,36px)}
+.panel{position:sticky;top:12px;border:1px solid var(--line);border-radius:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--bg)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
+.tabs button{border:0;border-radius:0;background:none;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;min-height:48px;padding:0 4px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--band)}
+.tp{padding:14px;display:grid;gap:12px}
+.tp .hint{margin:0}
+details.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.more>div,details.more>.row{margin-top:8px}
+.res{border-top:1px solid var(--line);padding-block:24px 36px}
+.res>.wrap>h2{font-size:clamp(26px,3vw,36px)}
+.charts{margin-top:16px}
+.exp h3{font-size:22px}
+@media(max-width:1040px){.work{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}:root{--sh:62vh}}
+@media(max-width:700px){:root{--sh:52vh}header h1{font-size:22px}.bar .info{order:9;width:100%;margin:0}.bar .det{margin-left:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <h1>Biomeccanica pliometrica</h1>
+ <div class="hb"><button id="b-inst" class="pri" hidden>Installa come app</button><label class="btn pri" for="file">Carica video</label><button id="b-demo">Esempio</button></div>
+</div></header>
+
+<main class="wrap work">
+ <section class="vcol">
+  <div class="vtop">
+  <div class="stage" id="stage">
+   <video id="vid" playsinline muted preload="auto" hidden></video>
+   <canvas id="ov" hidden></canvas>
+   <div class="empty" id="empty">
+    <svg viewBox="0 0 160 260" aria-hidden="true"><g stroke="#e9ecef" stroke-width="5" stroke-linecap="round" fill="none"><path d="M80 52 L80 120 M58 58 L102 58 M58 58 L40 92 L30 124 M102 58 L124 30 L132 6 M66 122 L94 122 M66 122 L54 172 L60 224 M94 122 L112 166 L104 214"/></g><g stroke="#0e1013" stroke-width="3"><circle cx="80" cy="30" r="9" fill="#e9ecef"/><circle cx="58" cy="58" r="7" fill="#1f5fff"/><circle cx="102" cy="58" r="7" fill="#e0442f"/><circle cx="40" cy="92" r="7" fill="#1f5fff"/><circle cx="124" cy="30" r="7" fill="#e0442f"/><circle cx="30" cy="124" r="7" fill="#1f5fff"/><circle cx="132" cy="6" r="6" fill="#e0442f"/><circle cx="66" cy="122" r="7" fill="#1f5fff"/><circle cx="94" cy="122" r="7" fill="#e0442f"/><circle cx="54" cy="172" r="7" fill="#1f5fff"/><circle cx="112" cy="166" r="7" fill="#e0442f"/><circle cx="60" cy="224" r="7" fill="#1f5fff"/><circle cx="104" cy="214" r="7" fill="#e0442f"/><circle cx="80" cy="100" r="9" fill="#ff62cb"/></g><path d="M10 252 H150" stroke="#596069" stroke-width="3"/></svg>
+    <div><h2>Trascina qui il video del salto</h2><p>Countermovement jump, squat jump, drop jump, salti ripetuti o salto in lungo. Ripresa laterale, camera ferma, atleta intero nell'inquadratura.</p>
+    <div class="hb"><label class="btn pri" for="file">Scegli un video</label><button id="b-demo2">Prova con dati di esempio</button></div></div>
+   </div>
+  </div>
+  <div class="sum">
+   <h2 id="r-title">Carica un video per vedere i risultati</h2>
+   <div id="r-warn"></div>
+   <div class="figs" id="figs"></div>
+   <p class="sub" id="r-sub">Ogni valore riporta il metodo di calcolo. I valori dal baricentro richiedono punti e calibrazione; quelli dal tempo di volo solo stacco, atterraggio e fps.</p>
+  </div>
+  </div>
+  <input type="file" id="file" accept="video/*" hidden>
+  <div class="bar">
+   <button id="b-p10" title="Indietro 10 fotogrammi (Maiusc + ←)">−10</button>
+   <button id="b-p1" title="Fotogramma precedente (←)">◀</button>
+   <button id="b-play" style="min-width:72px">Play</button>
+   <button id="b-n1" title="Fotogramma successivo (→)">▶</button>
+   <button id="b-n10" title="Avanti 10 fotogrammi (Maiusc + →)">+10</button>
+   <select id="rate" style="width:auto" aria-label="Velocità di riproduzione"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25" selected>0,25×</option><option value="0.1">0,1×</option></select>
+   <span class="info" id="finfo">Nessun video</span>
+   <button id="b-det" class="pri det">Rileva i punti</button>
+  </div>
+  <input type="range" id="slider" min="0" max="0" value="0" aria-label="Fotogramma">
+  <canvas id="tl" aria-label="Linea del tempo: fasi di volo, eventi e fotogrammi annotati"></canvas>
+  <div class="status" id="status"></div>
+  <div class="prog" id="prog"><i></i></div>
+ </section>
+
+ <aside class="panel">
+  <div class="tabs" role="tablist">
+   <button role="tab" data-tab="prova">Atleta</button><button role="tab" data-tab="punti">Punti</button><button role="tab" data-tab="eventi">Eventi</button><button role="tab" data-tab="tar">Misura</button>
+  </div>
+  <div class="tp" id="tp-prova">
+   <div class="g2">
+    <label>Tipo di salto<select id="s-type"><option value="cmj">Countermovement jump</option><option value="sj">Squat jump</option><option value="dj">Drop jump</option><option value="hop">Salti ripetuti</option><option value="long">Salto in lungo da fermo</option></select></label>
+    <label>Vista della camera<select id="s-view"><option value="sag">Laterale (sagittale)</option><option value="front">Frontale</option></select></label>
+    <label>Massa (kg)<input type="number" id="s-mass" min="20" max="200" step="0.1"></label>
+    <label>Statura (m)<input type="number" id="s-stat" min="1" max="2.4" step="0.01"></label>
+    <label>Sesso (modello segmentale)<select id="s-sex"><option value="m">Maschile</option><option value="f">Femminile</option></select></label>
+    <label>Altezza box drop (m)<input type="number" id="s-box" min="0" max="1.5" step="0.01"></label>
+    <label>Fps del file<input type="number" id="s-ffps" min="1" max="1000" step="0.01"></label>
+    <label>Fps reali di ripresa<input type="number" id="s-fps" min="1" max="2000" step="0.01"></label>
+    <label>Filtro passa-basso (Hz, 0 = off)<input type="number" id="s-fc" min="0" max="50" step="0.5"></label>
+   </div>
+   <p class="hint">Video al rallentatore: in «Fps reali di ripresa» scrivi la frequenza con cui è stato girato (es. 120 o 240).</p>
+  </div>
+  <div class="tp" id="tp-punti">
+   <p class="hint">Scegli un punto e tocca il video per metterlo; trascinalo per correggerlo.</p>
+   <div class="pts" id="pts"></div>
+   <div class="row"><button id="b-copy">Copia dal precedente</button><button id="b-interp">Interpola mancanti</button></div>
+   <div class="row"><button id="b-clrf">Cancella fotogramma</button><button id="b-clra">Azzera tutto</button></div>
+   <details class="more"><summary>Rileva solo un tratto del video</summary>
+    <div class="g2"><label>Dal fotogramma<input type="number" id="d-a" min="0" value="0"></label><label>Al fotogramma<input type="number" id="d-b" min="0" value="0"></label></div>
+    <div class="row"><button id="b-da">Inizio = corrente</button><button id="b-db">Fine = corrente</button></div>
+   </details>
+  </div>
+  <div class="tp" id="tp-eventi">
+   <p class="hint">Trovati da soli. Se uno è sbagliato, vai sul fotogramma giusto e premi «Qui».</p>
+   <div class="evs" id="evs"></div>
+  </div>
+  <div class="tp" id="tp-tar">
+   <p class="hint" id="cal-info">Serve per convertire i pixel in metri. Traccia un oggetto di lunghezza nota sul piano del salto, oppure usa la statura con l'atleta in piedi.</p>
+   <div class="g2"><label>Lunghezza riferimento (m)<input type="number" id="c-len" min="0.05" step="0.01" value="1"></label>
+   <button id="b-cal" style="align-self:end">Traccia riferimento</button></div>
+   <button id="b-calh">Usa la statura sul fotogramma corrente</button>
+  </div>
+ </aside>
+</main>
+
+<section class="res"><div class="wrap">
+ <h2>Grafici e dati completi</h2>
+ <div class="charts">
+  <div class="ch"><h3>Altezza del baricentro</h3><canvas id="c-com"></canvas></div>
+  <div class="ch"><h3>Velocità verticale del baricentro</h3><canvas id="c-vel"></canvas></div>
+  <div class="ch"><h3>Forza di reazione stimata (peso corporeo)</h3><canvas id="c-for"></canvas></div>
+  <div class="ch"><h3>Angoli articolari</h3>
+   <div class="chips" id="ang-chips"></div>
+   <canvas id="c-ang"></canvas></div>
+ </div>
+ <div class="tables" id="tables"></div>
+ <div class="exp">
+  <h3>Esporta</h3>
+  <div class="row"><button id="b-csvd" class="pri">Salva file CSV</button><button id="b-csv">Copia dati per fotogramma (CSV)</button><button id="b-sum">Copia riepilogo</button></div>
+  <textarea id="out" readonly aria-label="Testo esportato"></textarea>
+ </div>
+ <details class="more" style="margin-top:28px"><summary>Come riprendere il salto e come sono calcolati i dati</summary>
+ <ul class="tips">
+  <li>Camera fissa su treppiede, perpendicolare al piano del salto, all'altezza delle anche, a 3–5 m dall'atleta.</li>
+  <li>Usa la frequenza più alta disponibile (120–240 fps): a 30 fps il tempo di volo ha un errore fino a ±33 ms.</li>
+  <li>Posa a terra, sul piano del salto, un oggetto di lunghezza nota per la calibrazione.</li>
+  <li>Altezza dal tempo di volo: h = g·t²/8. Velocità di stacco: v = g·t/2.</li>
+  <li>Baricentro: somma pesata dei centri di massa di 14 segmenti (De Leva 1996, tabelle maschili o femminili). Puoi sostituirlo posizionando a mano il punto “Baricentro manuale”.</li>
+  <li>Forza stimata: F = m·(a + g) con a = accelerazione verticale del baricentro, derivata due volte dopo il filtro Butterworth del 2° ordine a fase zero.</li>
+  <li>Potenza: Sayers (1999) P = 60,7·h(cm) + 45,3·m − 2055; Harman (1991). Metodo di Samozino (2008): F = m·g·(h/hpo + 1), v = √(g·h/2).</li>
+  <li>RSI = altezza / tempo di contatto; RSI modificato = altezza / tempo di movimento fino allo stacco.</li>
+  <li>Rigidità verticale (Morin 2005, modello sinusoidale) e rigidità di Dalleau (2004) da tempo di volo e contatto.</li>
+  <li>Angoli: flessione di ginocchio, anca e gomito = 180° − angolo interno; spalla = angolo tra tronco e braccio; caviglia = angolo interno gamba-piede (serve la punta del piede); tronco = inclinazione dalla verticale.</li>
+  <li>Vista frontale: angolo di proiezione frontale del ginocchio (FPPA) e rapporto distanza ginocchia/caviglie (KASR).</li>
+  <li>Tutti i valori sono stime 2D da video: prospettiva, abbigliamento e risoluzione influiscono sulla precisione.</li>
+ </ul></details>
+</div></section>
+<footer><div class="wrap">I dati restano nel tuo browser. Le annotazioni di ogni video vengono salvate su questo dispositivo e ricaricate quando riapri lo stesso file.</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const vid=$('#vid'),ov=$('#ov'),stage=$('#stage'),tl=$('#tl'),slider=$('#slider');
+const g=9.81;
+const PTS=[['h','Testa','C'],['ls','Spalla sx','L'],['rs','Spalla dx','R'],['le','Gomito sx','L'],['re','Gomito dx','R'],['lw','Polso sx','L'],['rw','Polso dx','R'],['lh','Anca sx','L'],['rh','Anca dx','R'],['lk','Ginocchio sx','L'],['rk','Ginocchio dx','R'],['la','Caviglia sx','L'],['ra','Caviglia dx','R'],['lt','Punta piede sx','L',1],['rt','Punta piede dx','R',1],['com','Baricentro manuale','M',1]];
+const MAIN=PTS.filter(p=>!p[3]).map(p=>p[0]);
+const NAME=Object.fromEntries(PTS.map(p=>[p[0],p[1]]));
+const SIDE=Object.fromEntries(PTS.map(p=>[p[0],p[2]]));
+const PAIR={ls:'rs',rs:'ls',le:'re',re:'le',lw:'rw',rw:'lw',lh:'rh',rh:'lh',lk:'rk',rk:'lk',la:'ra',ra:'la',lt:'rt',rt:'lt'};
+const BONES=[['h','sm'],['ls','rs'],['ls','le'],['le','lw'],['rs','re'],['re','rw'],['ls','lh'],['rs','rh'],['lh','rh'],['lh','lk'],['lk','la'],['rh','rk'],['rk','ra'],['la','lt'],['ra','rt']];
+const DL={m:{h:.0694,t:.4346,tc:.4486,ua:.0271,uac:.5772,fa:.0162,fac:.4574,ha:.0061,th:.1416,thc:.4095,sh:.0433,shc:.4459,ft:.0137,ftc:.4415},
+          f:{h:.0668,t:.4257,tc:.4964,ua:.0255,uac:.5754,fa:.0138,fac:.4559,ha:.0056,th:.1478,thc:.3612,sh:.0481,shc:.4416,ft:.0129,ftc:.4014}};
+const EVT=[['onset','Inizio movimento','Inizio contromovimento o spinta'],['contact','Inizio contatto','Primo contatto a terra (drop jump, salti ripetuti)'],['low','Punto più basso','Minima altezza del baricentro prima dello stacco'],['takeoff','Stacco','Primo fotogramma in volo'],['landing','Atterraggio','Primo fotogramma a terra dopo il volo']];
+const EVS={onset:'inizio',contact:'contatto',low:'basso',takeoff:'stacco',landing:'atterr.'};
+const JOINTS=[['knee','Ginocchio (flessione)','#e0442f'],['hip','Anca (flessione)','#1f5fff'],['ankle','Caviglia (angolo interno)','#d08a00'],['elbow','Gomito (flessione)','#7a4fd6'],['shoulder','Spalla (flessione)','#0b8f8f'],['trunk','Tronco (inclinazione)','#c4148f']];
+const defSet={type:'cmj',view:'sag',mass:70,stat:1.75,sex:'m',box:0.30,fps:30,fc:8};
+const S={name:'',size:0,demo:false,W:1280,H:720,N:0,fileFps:30,cur:0,F:[],active:'h',mode:'place',calib:{p1:null,p2:null,len:1,scale:null,how:''},ev:{},set:{...defSet}};
+let R=null,playing=false,drag=null,placed=false,undo=[],lm=null,detecting=false,stopDet=false,tsG=0,compT=0;
+const angOn={knee:true,hip:true,ankle:false,elbow:false,shoulder:false,trunk:true};
+let angSide='l';
+
+/* ---------- utilities ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const mid=(a,b)=>a&&b?[(a[0]+b[0])/2,(a[1]+b[1])/2]:null;
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const along=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+function ang(a,b,c){if(!a||!b||!c)return null;const v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]];const n=Math.hypot(...v1)*Math.hypot(...v2);if(!n)return null;return Math.acos(clamp((v1[0]*v2[0]+v1[1]*v2[1])/n,-1,1))*180/Math.PI}
+const fmt=(v,d=1)=>v==null||!isFinite(v)?'—':(Math.abs(v)<.5*10**-d?0:v).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pct(arr,p){const a=arr.filter(v=>v!=null).sort((x,y)=>x-y);if(!a.length)return null;return a[Math.min(a.length-1,Math.floor(p*(a.length-1)))]}
+const median=a=>pct(a,.5);
+function mean(a){const b=a.filter(v=>v!=null&&isFinite(v));return b.length?b.reduce((s,v)=>s+v,0)/b.length:null}
+function sd(a){const m=mean(a);const b=a.filter(v=>v!=null&&isFinite(v));return b.length>1?Math.sqrt(b.reduce((s,v)=>s+(v-m)**2,0)/(b.length-1)):null}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function status(html){$('#status').innerHTML=html}
+function prog(f){const p=$('#prog');if(f==null){p.style.display='none';return}p.style.display='block';p.firstElementChild.style.width=(f*100).toFixed(1)+'%'}
+function fillGaps(a,maxGap){let last=-1;for(let i=0;i<a.length;i++){if(a[i]!=null){if(last>=0&&i-last>1&&i-last-1<=maxGap){for(let j=last+1;j<i;j++)a[j]=a[last]+(a[i]-a[last])*(j-last)/(i-last)}last=i}}return a}
+function pass(x,c){const y=x.slice();for(let i=2;i<x.length;i++)y[i]=c[0]*x[i]+c[1]*x[i-1]+c[2]*x[i-2]+c[3]*y[i-1]+c[4]*y[i-2];return y}
+function filtfilt(x,fc,fs){
+ const fa=fc/0.802;if(!fa||fa>=fs*0.45||x.length<6)return x.slice();
+ const wc=Math.tan(Math.PI*fa/fs),k1=Math.SQRT2*wc,k2=wc*wc,a0=k2/(1+k1+k2),k3=2*a0/k2;
+ const c=[a0,2*a0,a0,-2*a0+k3,1-2*a0-k3];
+ const n=Math.min(20,x.length-1),N=x.length;
+ const pre=[],post=[];for(let i=n;i>=1;i--)pre.push(2*x[0]-x[i]);for(let i=N-2;i>=N-1-n;i--)post.push(2*x[N-1]-x[i]);
+ let e=pre.concat(x,post);e=pass(e,c).reverse();e=pass(e,c).reverse();e=pass(e,c).reverse();e=pass(e,c).reverse();
+ return e.slice(n,n+N)}
+function bw(a,fc,fs){const out=a.slice();if(!fc)return out;let i=0;while(i<a.length){if(a[i]==null){i++;continue}let j=i;while(j<a.length&&a[j]!=null)j++;const f=filtfilt(a.slice(i,j),fc,fs);for(let k=i;k<j;k++)out[k]=f[k-i];i=j}return out}
+function deriv(a,dt){const o=new Array(a.length).fill(null);for(let i=1;i<a.length-1;i++)if(a[i-1]!=null&&a[i+1]!=null)o[i]=(a[i+1]-a[i-1])/(2*dt);return o}
+function argExt(a,i0,i1,max){let b=null;for(let i=Math.max(0,i0);i<=Math.min(a.length-1,i1);i++)if(a[i]!=null&&(b==null||(max?a[i]>a[b]:a[i]<a[b])))b=i;return b}
+function rng(a,i0,i1){return a.slice(Math.max(0,i0),Math.min(a.length,i1+1))}
+
+/* ---------- state persistence & undo ---------- */
+const keyLS=()=>'biopl:'+S.name+':'+S.size;
+function save(){if(S.demo||!S.N)return;try{localStorage.setItem(keyLS(),JSON.stringify({F:S.F,ev:S.ev,set:S.set,calib:S.calib,fileFps:S.fileFps}))}catch(e){}}
+function restore(){try{const d=JSON.parse(localStorage.getItem(keyLS())||'null');if(d&&Array.isArray(d.F)){S.F=d.F;S.ev=d.ev||{};S.set={...defSet,...d.set};S.calib={...S.calib,...d.calib};if(d.fileFps)S.fileFps=d.fileFps;return true}}catch(e){}return false}
+try{const p=JSON.parse(localStorage.getItem('biopl:athlete')||'null');if(p){S.set.mass=p.mass??S.set.mass;S.set.stat=p.stat??S.set.stat;S.set.sex=p.sex??S.set.sex}}catch(e){}
+function snap(){undo.push(JSON.stringify({F:S.F,ev:S.ev}));if(undo.length>40)undo.shift()}
+function doUndo(){const u=undo.pop();if(!u){toast('Niente da annullare');return}const d=JSON.parse(u);S.F=d.F;S.ev=d.ev;changed();toast('Modifica annullata')}
+function changed(){save();draw();renderPts();schedule()}
+function schedule(){clearTimeout(compT);compT=setTimeout(compute,60)}
+
+/* ---------- settings ---------- */
+const SETF=['type','view','mass','stat','sex','box','fps','fc'];
+function showSet(){for(const k of SETF)$('#s-'+k).value=S.set[k];$('#s-ffps').value=+(+S.fileFps).toFixed(3);$('#c-len').value=S.calib.len}
+for(const k of SETF)$('#s-'+k).addEventListener('change',e=>{const v=e.target.value;S.set[k]=['type','view','sex'].includes(k)?v:(+v||0);if(['mass','stat','sex'].includes(k)){try{localStorage.setItem('biopl:athlete',JSON.stringify({mass:S.set.mass,stat:S.set.stat,sex:S.set.sex}))}catch(e){}}save();compute()});
+$('#s-ffps').addEventListener('change',e=>{const v=+e.target.value;if(v>0&&S.N&&!S.demo){const old=S.fileFps;S.fileFps=v;const N=Math.max(1,Math.round(vid.duration*v));if(N!==S.N){S.F=resample(S.F,old,v,N);S.N=N}setupFrames();save();goto(Math.round(S.cur*v/old));compute()}});
+function resample(F,o,n,N){const out=new Array(N).fill(null);F.forEach((f,i)=>{if(f){const j=Math.round(i*n/o);if(j<N)out[j]=f}});return out}
+$('#c-len').addEventListener('change',e=>{S.calib.len=+e.target.value||1;if(S.calib.p1&&S.calib.p2)setScaleFromRef();save();compute()});
+
+/* ---------- points panel ---------- */
+function renderPts(){const f=S.F[S.cur]||{};$('#pts').innerHTML=PTS.map(([k,n,s,o])=>`<button data-k="${k}" class="${k===S.active?'on ':''}${f[k]?'ok ':''}${o?'opt':''}"><i style="background:${s==='L'?'var(--L)':s==='R'?'var(--R)':s==='M'?'var(--com)':'#e9ecef'}"></i>${n}</button>`).join('')}
+$('#pts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.active=b.dataset.k;S.mode='place';$('#b-cal').textContent='Traccia riferimento';renderPts();draw()});
+function nextMissing(){const f=S.F[S.cur]||{};const i=MAIN.indexOf(S.active);for(let j=1;j<=MAIN.length;j++){const k=MAIN[(i+j)%MAIN.length];if(!f[k])return k}return S.active}
+
+/* ---------- loading ---------- */
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadFile(f);e.target.value=''});
+['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();stage.classList.add('drag')}));
+['dragleave','drop'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();if(t==='drop'||e.target===document.documentElement)stage.classList.remove('drag')}));
+document.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)loadFile(f)});
+function layoutStage(){stage.style.aspectRatio=S.W+' / '+S.H;stage.style.maxWidth=`calc(var(--sh) * ${(S.W/S.H).toFixed(4)})`;$('#empty').hidden=true;ov.hidden=false;requestAnimationFrame(()=>{draw();drawTL()})}
+function loadFile(f){
+ if(!/^video\//.test(f.type)&&!/\.(mp4|mov|m4v|webm|mkv|avi)$/i.test(f.name)){toast('Il file non sembra un video');return}
+ stopPlay();S.demo=false;S.name=f.name;S.size=f.size;vid.hidden=false;status('Apro il video…');
+ if(vid.src)URL.revokeObjectURL(vid.src);vid.src=URL.createObjectURL(f);
+ vid.onerror=()=>status('Questo formato video non è leggibile dal browser. Prova a convertirlo in MP4 (H.264).');
+ vid.onloadedmetadata=async()=>{
+  S.W=vid.videoWidth||1280;S.H=vid.videoHeight||720;layoutStage();
+  const det=await detectFps();
+  S.calib={p1:null,p2:null,len:1,scale:null,how:''};S.ev={};S.F=[];undo=[];
+  const had=restore();
+  if(!had){S.fileFps=det||30;S.set.fps=S.fileFps}
+  S.N=Math.max(1,Math.round(vid.duration*S.fileFps));
+  if(S.F.length!==S.N){const F=new Array(S.N).fill(null);S.F.forEach((x,i)=>{if(i<S.N)F[i]=x});S.F=F}
+  setupFrames();showSet();goto(0);compute();
+  if(!S.F.some(f=>f)&&!(/claudeusercontent|claude\.ai/.test(location.host)&&!(DK&&DK.fs)))setTimeout(()=>{if(!detecting)$('#b-det').click()},400);
+  status(`<b>${esc(f.name)}</b> · ${S.W}×${S.H} px · ${fmt(vid.duration,2)} s · ${S.N} fotogrammi a ${fmt(S.fileFps,2)} fps${det?'':' (fps non rilevati: verifica il valore)'}${had?' · annotazioni precedenti ripristinate':''}`);
+ };
+}
+function setupFrames(){slider.max=S.N-1;$('#d-a').value=0;$('#d-b').value=S.N-1;$('#d-a').max=$('#d-b').max=S.N-1}
+function detectFps(){
+ if(!('requestVideoFrameCallback' in HTMLVideoElement.prototype))return Promise.resolve(null);
+ return new Promise(res=>{const ts=[];let done=false;
+  const fin=()=>{if(done)return;done=true;vid.pause();vid.currentTime=0;const d=[];for(let i=1;i<ts.length;i++){const x=ts[i]-ts[i-1];if(x>1e-4)d.push(x)}if(d.length<4)return res(null);const base=[...d].sort((a,b)=>a-b)[Math.floor(d.length/2)];let nf=0,sum=0;for(const x of d){const n=Math.round(x/base);if(n>=1&&n<=4){nf+=n;sum+=x}}if(!sum)return res(null);let f=nf/sum;const std=[23.976,24,25,29.97,30,48,50,59.94,60,90,100,119.88,120,240];const best=std.reduce((a,b)=>Math.abs(b-f)<Math.abs(a-f)?b:a);if(Math.abs(f-best)/best<0.03)f=best;res(f)};
+  const cb=(now,m)=>{ts.push(m.mediaTime);if(ts.length<30&&!done)vid.requestVideoFrameCallback(cb);else fin()};
+  vid.muted=true;vid.playbackRate=1;vid.requestVideoFrameCallback(cb);
+  vid.play().catch(()=>fin());setTimeout(fin,3000)})}
+
+/* ---------- navigation ---------- */
+function goto(i){if(!S.N)return;i=clamp(Math.round(i),0,S.N-1);S.cur=i;if(!S.demo&&!playing&&vid.readyState>0){const t=(i+.5)/S.fileFps;if(Math.abs(vid.currentTime-t)>.2/S.fileFps)vid.currentTime=Math.min(t,vid.duration-1e-3)}updFrame();draw()}
+function seekAwait(i){return new Promise(r=>{const t=Math.min((i+.5)/S.fileFps,vid.duration-1e-3);if(Math.abs(vid.currentTime-t)<1e-5)return r();const done=()=>{if('requestVideoFrameCallback' in vid)vid.requestVideoFrameCallback(()=>r());else r()};vid.addEventListener('seeked',()=>setTimeout(r,0),{once:true});vid.currentTime=t})}
+function updFrame(){slider.value=S.cur;const fps=+S.set.fps||S.fileFps;const t=S.cur/fps;const f=S.F[S.cur];const n=f?MAIN.filter(k=>f[k]).length:0;$('#finfo').textContent=S.N?`Fotogramma ${S.cur} / ${S.N-1} · ${fmt(t,3)} s · ${n}/13 punti`:'Nessun video';renderPts();drawTL();drawCharts(true)}
+slider.addEventListener('input',()=>goto(+slider.value));
+$('#b-p1').onclick=()=>goto(S.cur-1);$('#b-n1').onclick=()=>goto(S.cur+1);$('#b-p10').onclick=()=>goto(S.cur-10);$('#b-n10').onclick=()=>goto(S.cur+10);
+$('#b-play').onclick=()=>playing?stopPlay():startPlay();
+function startPlay(){if(!S.N||detecting)return;playing=true;$('#b-play').textContent='Pausa';const rate=+$('#rate').value;
+ if(S.demo){let last=performance.now();const step=now=>{if(!playing)return;const fr=(now-last)/1000*S.fileFps*rate;if(fr>=1){last=now;S.cur=(S.cur+Math.floor(fr))%S.N;updFrame();draw()}requestAnimationFrame(step)};requestAnimationFrame(step);return}
+ if(S.cur>=S.N-1)vid.currentTime=0;vid.playbackRate=rate;vid.play().catch(()=>stopPlay());
+ const tick=(n,m)=>{if(!playing)return;S.cur=clamp(Math.floor((m?m.mediaTime:vid.currentTime)*S.fileFps),0,S.N-1);updFrame();draw();if(vid.ended){stopPlay();return}if('requestVideoFrameCallback' in vid)vid.requestVideoFrameCallback(tick);else requestAnimationFrame(()=>tick())};
+ if('requestVideoFrameCallback' in vid)vid.requestVideoFrameCallback(tick);else requestAnimationFrame(()=>tick())}
+function stopPlay(){if(!playing)return;playing=false;$('#b-play').textContent='Play';if(!S.demo){vid.pause();goto(S.cur)}}
+vid.addEventListener('ended',stopPlay);
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(!S.N)return;
+ if(e.key==='ArrowRight'){goto(S.cur+(e.shiftKey?10:1));e.preventDefault()}
+ else if(e.key==='ArrowLeft'){goto(S.cur-(e.shiftKey?10:1));e.preventDefault()}
+ else if(e.key===' '&&!e.target.matches('button')){playing?stopPlay():startPlay();e.preventDefault()}
+ else if((e.key==='z'||e.key==='Z')&&(e.ctrlKey||e.metaKey)){doUndo();e.preventDefault()}
+ else if(e.key==='Delete'||e.key==='Backspace'){const f=S.F[S.cur];if(f&&f[S.active]){snap();delete f[S.active];changed()}e.preventDefault()}});
+
+/* ---------- overlay drawing ---------- */
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+function css(v){probe.style.color=`var(${v})`;return getComputedStyle(probe).color}
+function sizeCv(c){const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return [x,w,h]}
+function draw(){
+ if(ov.hidden)return;const [x,w,h]=sizeCv(ov);const k=w/S.W;x.clearRect(0,0,w,h);
+ if(S.demo){x.fillStyle='#e9ecef';x.fillRect(0,0,w,h);x.fillStyle='#cfd4da';x.fillRect(0,1200*k,w,h-1200*k);x.strokeStyle='#d9dde2';x.lineWidth=1;for(let gy=1200;gy>0;gy-=100){x.beginPath();x.moveTo(0,gy*k);x.lineTo(w,gy*k);x.stroke()}}
+ const cL=css('--L')||'#1f5fff',cR=css('--R')||'#e0442f',cM=css('--com')||'#c4148f';
+ const col=s=>s==='L'?cL:s==='R'?cR:s==='M'?cM:'#ffffff';
+ if(R&&R.comPx){x.strokeStyle=cM;x.globalAlpha=.55;x.lineWidth=2;x.beginPath();let on=false;R.comPx.forEach(p=>{if(p){on?x.lineTo(p[0]*k,p[1]*k):x.moveTo(p[0]*k,p[1]*k);on=true}else on=false});x.stroke();x.globalAlpha=1}
+ const f=S.F[S.cur]||{};const P=q=>q==='sm'?mid(f.ls,f.rs):f[q];
+ x.lineCap='round';
+ for(const [a,b] of BONES){const p=P(a),q=P(b);if(!p||!q)continue;x.strokeStyle='#0008';x.lineWidth=5;x.beginPath();x.moveTo(p[0]*k,p[1]*k);x.lineTo(q[0]*k,q[1]*k);x.stroke();const s=SIDE[a]===SIDE[b]?SIDE[a]:'C';x.strokeStyle=s==='C'?'#ffffffd0':col(s);x.lineWidth=2.5;x.stroke()}
+ for(const [kk] of PTS){const p=f[kk];if(!p)continue;const r=kk==='com'?7:5;x.beginPath();x.arc(p[0]*k,p[1]*k,r,0,7);x.fillStyle=col(SIDE[kk]);x.fill();x.lineWidth=p[2]==='m'?2.5:1.5;x.strokeStyle=p[2]==='m'?'#ffd400':'#fff';x.stroke();if(kk===S.active){x.beginPath();x.arc(p[0]*k,p[1]*k,r+6,0,7);x.strokeStyle='#fff';x.lineWidth=2;x.stroke()}}
+ const cp=R&&R.comPx&&R.comPx[S.cur];
+ if(cp&&!f.com){const X=cp[0]*k,Y=cp[1]*k;x.beginPath();x.arc(X,Y,8,0,7);x.fillStyle=cM;x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();x.beginPath();x.moveTo(X-14,Y);x.lineTo(X+14,Y);x.moveTo(X,Y-14);x.lineTo(X,Y+14);x.stroke()}
+ const c=S.calib;if(c.p1){x.strokeStyle='#ffd400';x.lineWidth=3;x.setLineDash([8,5]);x.beginPath();x.moveTo(c.p1[0]*k,c.p1[1]*k);if(c.p2)x.lineTo(c.p2[0]*k,c.p2[1]*k);x.stroke();x.setLineDash([]);for(const p of [c.p1,c.p2])if(p){x.beginPath();x.arc(p[0]*k,p[1]*k,5,0,7);x.fillStyle='#ffd400';x.fill()}if(c.p2){x.font='600 14px Barlow';x.fillStyle='#ffd400';x.fillText(fmt(c.len,2)+' m',(c.p1[0]+c.p2[0])/2*k+8,(c.p1[1]+c.p2[1])/2*k-8)}}
+ if(S.mode==='calib'){x.fillStyle='#000a';x.fillRect(0,0,w,34);x.fillStyle='#ffd400';x.font='600 15px Barlow';x.fillText(c.p1&&!c.p2?'Clicca il secondo estremo del riferimento':'Clicca il primo estremo del riferimento',12,22)}
+ else if(!f[S.active]){x.fillStyle='#000a';x.fillRect(0,0,w,34);x.fillStyle='#fff';x.font='600 15px Barlow';x.fillText('Clicca per posizionare: '+NAME[S.active],12,22)}
+}
+new ResizeObserver(()=>{draw();drawTL();drawCharts()}).observe(document.body);
+
+/* ---------- pointer editing ---------- */
+function toV(e){const r=ov.getBoundingClientRect();return [(e.clientX-r.left)/r.width*S.W,(e.clientY-r.top)/r.height*S.H]}
+ov.addEventListener('pointerdown',e=>{if(!S.N||detecting)return;if(playing)stopPlay();const p=toV(e);
+ if(S.mode==='calib'){const c=S.calib;if(!c.p1||c.p2){c.p1=p;c.p2=null}else{c.p2=p;S.mode='place';$('#b-cal').textContent='Traccia riferimento';setScaleFromRef();save();compute()}draw();return}
+ const f=S.F[S.cur]||(S.F[S.cur]={});const k=ov.clientWidth/S.W;let best=null,bd=16/k;
+ for(const kk in f){const d=dist(f[kk],p);if(d<bd){bd=d;best=kk}}
+ snap();
+ if(best){drag=best;placed=false;S.active=best}else{f[S.active]=[p[0],p[1],'m'];drag=S.active;placed=true}
+ ov.setPointerCapture(e.pointerId);draw();renderPts()});
+ov.addEventListener('pointermove',e=>{if(!drag)return;const p=toV(e);S.F[S.cur][drag]=[p[0],p[1],'m'];draw()});
+ov.addEventListener('pointerup',()=>{if(!drag)return;if(placed&&drag!=='com'&&!PTS.find(q=>q[0]===drag)[3])S.active=nextMissing();drag=null;placed=false;changed();updFrame()});
+
+/* ---------- calibration ---------- */
+function setScaleFromRef(){const c=S.calib;const d=dist(c.p1,c.p2);if(d>2&&c.len>0){c.scale=d/c.len;c.how='ref';toast(`Scala: ${fmt(c.scale,1)} px/m`)}calInfo()}
+function calInfo(){const c=S.calib;$('#cal-info').innerHTML=c.scale?`Scala attuale: <b>${fmt(c.scale,1)} px/m</b> (${c.how==='ref'?'oggetto di riferimento':c.how==='auto'?'calcolata in automatico dalla statura: per più precisione scrivi la statura vera nella scheda Atleta':'statura dell’atleta'}).`:'Serve per convertire i pixel in metri. Traccia un oggetto di lunghezza nota sul piano del salto, oppure usa la statura con l’atleta in piedi.'}
+$('#b-cal').onclick=()=>{if(!S.N){toast('Carica prima un video');return}if(S.mode==='calib'){S.mode='place';$('#b-cal').textContent='Traccia riferimento'}else{S.mode='calib';S.calib.p1=null;S.calib.p2=null;$('#b-cal').textContent='Annulla tracciatura'}draw()};
+$('#b-calh').onclick=()=>{const f=S.F[S.cur]||{};const a=mid(f.la,f.ra)||f.la||f.ra;if(!f.h||!a){toast('Servono testa e caviglie sul fotogramma corrente');return}
+ const st=+S.set.stat||1.75;const px=Math.abs(a[1]-f.h[1]);S.calib.scale=px/(0.897*st);S.calib.how='stat';S.calib.p1=null;S.calib.p2=null;calInfo();save();compute();draw();toast(`Scala: ${fmt(S.calib.scale,1)} px/m`)};
+
+/* ---------- point tools ---------- */
+$('#b-copy').onclick=()=>{if(!S.N)return;let j=S.cur-1;while(j>=0&&!S.F[j])j--;if(j<0){toast('Nessun fotogramma precedente con punti');return}snap();const f=S.F[S.cur]||(S.F[S.cur]={});for(const k in S.F[j])if(!f[k])f[k]=[S.F[j][k][0],S.F[j][k][1],'m'];changed();toast('Punti copiati dal fotogramma '+j)};
+$('#b-interp').onclick=()=>{if(!S.N)return;snap();let n=0;for(const [k] of PTS){const idx=[];S.F.forEach((f,i)=>{if(f&&f[k]&&f[k][2]!=='i')idx.push(i)});for(let a=0;a<idx.length-1;a++){const i0=idx[a],i1=idx[a+1];for(let i=i0+1;i<i1;i++){const f=S.F[i]||(S.F[i]={});if(f[k]&&f[k][2]!=='i')continue;const t=(i-i0)/(i1-i0),p=S.F[i0][k],q=S.F[i1][k];f[k]=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,'i'];n++}}}changed();toast(n+' punti interpolati')};
+$('#b-clrf').onclick=()=>{if(!S.F[S.cur])return;snap();S.F[S.cur]=null;changed()};
+$('#b-clra').onclick=e=>{const b=e.currentTarget;if(!S.N)return;if(!b._arm){b._arm=1;b.textContent='Conferma azzeramento';setTimeout(()=>{b._arm=0;b.textContent='Azzera tutto'},3000);return}b._arm=0;b.textContent='Azzera tutto';snap();S.F=new Array(S.N).fill(null);S.ev={};changed();toast('Punti ed eventi azzerati (Ctrl+Z per annullare)')};
+
+/* ---------- automatic pose detection ---------- */
+async function fetchBuf(url,label){const r=await fetch(url);if(!r.ok)throw new Error(label+' non disponibile ('+r.status+')');const tot=+r.headers.get('content-length')||0;const rd=r.body.getReader();const parts=[];let got=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;status(`Scarico ${label}: <b>${fmt(got/1048576,1)} MB</b>${tot?' di '+fmt(tot/1048576,1)+' MB':''}`);if(tot)prog(got/tot)}
+ const out=new Uint8Array(got);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out}
+const SRC=[{b:'./vision_bundle.mjs',w:new URL('wasm',location.href).href,m:'pose_landmarker_full.bin'},
+ {b:'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/vision_bundle.mjs',w:'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/wasm',m:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task'}];
+const CDN='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3',MODEL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task';
+async function dkFile(dir,sep,name,url,cmd){const CH=4194304,parts=[];
+ for(let k=0;k<40;k++){const p=dir+sep+name+'.part'+k;
+  if(!(await DK.fs.exists(p))){status(`Scarico il motore di riconoscimento (solo la prima volta): <b>${name.includes('wasm')?'programma':'modello'}</b>, parte ${k+1}…`);
+   const r=await DK.childProcess.exec(`${cmd} -s -L -f -r ${k*CH}-${(k+1)*CH-1} -o "${p}.tmp" "${url}"`,{timeout:600000});
+   if(r.code!==0){if(k>0)break;throw new Error('download non riuscito: controlla la connessione a internet')}
+   await DK.fs.rename(p+'.tmp',p)}
+  const b=await DK.fs.readFile(p);parts.push(b);if(b.length<CH)break}
+ const n=parts.reduce((s,b)=>s+b.length,0),out=new Uint8Array(n);let o=0;for(const b of parts){out.set(b,o);o+=b.length}return out}
+async function loadDesktop(){
+ const win=(await DK.os.platform())==='win32',sep=win?'\\':'/',cmd=win?'curl.exe':'curl';
+ const dir=(await DK.os.homedir())+sep+'BiomeccanicaPliometrica'+sep+'motore';await DK.fs.mkdir(dir,{recursive:true});
+ const wasm=await dkFile(dir,sep,'vision_wasm_internal.wasm',CDN+'/wasm/vision_wasm_internal.wasm',cmd);
+ if(!(wasm[0]===0&&wasm[1]===97&&wasm[2]===115&&wasm[3]===109)){for(const e of await DK.fs.readdir(dir))if(e.name.startsWith('vision_wasm'))await DK.fs.rm(dir+sep+e.name,{force:true});throw new Error('file del motore danneggiato, riprova')}
+ const buf=await dkFile(dir,sep,'pose_landmarker_full.task',MODEL,cmd);
+ status('Avvio il motore di riconoscimento…');
+ const mod=await import(CDN+'/vision_bundle.mjs');
+ const fs={wasmLoaderPath:CDN+'/wasm/vision_wasm_internal.js',wasmBinaryPath:CDN+'/wasm/vision_wasm_internal.wasm'};
+ const opt=d=>({baseOptions:{modelAssetBuffer:buf,delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
+ const mk=async d=>{self.Module={wasmBinary:wasm.buffer.slice(0)};return mod.PoseLandmarker.createFromOptions(fs,opt(d))};
+ try{return await mk('GPU')}catch(e){return await mk('CPU')}}
+async function loadModel(){if(lm)return lm;let last=null;
+ if(DK&&DK.fs){try{lm=await loadDesktop();prog(null);return lm}catch(e){last=e}}
+ else if(DK&&DK.install){const st=await DK.install.state().catch(()=>'unavailable');if(st!=='unavailable')throw new Error(st==='installed'?'apri l\u2019app installata (pulsante «Apri l\u2019app» in alto) per il riconoscimento automatico':'installa questa pagina come app con il pulsante «Installa come app» in alto: il riconoscimento automatico funziona solo nell\u2019app')}
+ if(last)throw last;
+ if(/claudeusercontent|claude\.ai/.test(location.host))throw new Error(DK&&DK.install?'qui dentro Claude il motore non si può scaricare: installa la pagina come app con il pulsante «Installa come app» in alto':'dentro la pagina di Claude il motore di riconoscimento non si può scaricare (lo blocca Claude). Usa l\u2019app installata sul computer');
+ for(const src of SRC){try{
+  status('Carico il motore di riconoscimento della posa…');
+  const mod=await import(src.b);
+  const fs=await mod.FilesetResolver.forVisionTasks(src.w);
+  const buf=await fetchBuf(src.m,'il modello di posa');
+  const opt=d=>({baseOptions:{modelAssetBuffer:buf,delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
+  try{lm=await mod.PoseLandmarker.createFromOptions(fs,opt('GPU'))}catch(e){lm=await mod.PoseLandmarker.createFromOptions(fs,opt('CPU'))}
+  prog(null);return lm}catch(e){last=e}}
+ prog(null);throw last||new Error('motore non disponibile')}
+$('#b-da').onclick=()=>$('#d-a').value=S.cur;$('#b-db').onclick=()=>$('#d-b').value=S.cur;
+$('#b-det').onclick=async()=>{
+ if(detecting){stopDet=true;return}
+ if(!S.N||S.demo){toast(S.demo?'I dati di esempio hanno già tutti i punti':'Carica prima un video');return}
+ stopPlay();const btn=$('#b-det');detecting=true;stopDet=false;btn.textContent='Interrompi';
+ try{await loadModel()}catch(err){detecting=false;btn.textContent='Rileva i punti';prog(null);status('<b>Il rilevamento automatico non si è avviato</b>: '+esc(err&&err.message||err)+'. Intanto puoi posizionare i punti a mano: tutti i calcoli funzionano lo stesso.');return}
+ const a=clamp(+$('#d-a').value|0,0,S.N-1),b=clamp(+$('#d-b').value|0,a,S.N-1);snap();let ok=0,nErr=0,lastErr=null;const t0=performance.now();
+ for(let i=a;i<=b&&!stopDet;i++){
+  await seekAwait(i);S.cur=i;tsG+=1000/S.fileFps;
+  let res;try{res=lm.detectForVideo(vid,tsG)}catch(e){res=null;nErr++;lastErr=e}
+  const L=res&&res.landmarks&&res.landmarks[0];
+  if(L){ok++;const f=S.F[i]||(S.F[i]={});const W=S.W,H=S.H;const P=j=>[L[j].x*W,L[j].y*H,'a'];const set=(k,p)=>{if(!f[k]||f[k][2]!=='m')f[k]=p};
+   const e7=L[7],e8=L[8];set('h',[(e7.x+e8.x)/2*W,(e7.y+e8.y)/2*H,'a']);
+   const map={ls:11,rs:12,le:13,re:14,lw:15,rw:16,lh:23,rh:24,lk:25,rk:26,la:27,ra:28,lt:31,rt:32};for(const k in map)set(k,P(map[k]))}
+  if(i%3===0||i===b){updFrame();draw();prog((i-a+1)/(b-a+1));const el=(performance.now()-t0)/1000,rem=el/(i-a+1)*(b-i);status(`Rilevamento: fotogramma <b>${i}</b> di ${b} · ${ok} pose trovate · circa ${Math.ceil(rem)} s rimanenti`)}
+ }
+ detecting=false;btn.textContent='Rileva i punti';prog(null);
+ status(nErr&&!ok?`<b>Il motore di riconoscimento non riesce a lavorare su questo dispositivo</b> (${esc(lastErr&&lastErr.message||lastErr).slice(0,160)}). Serve un browser con accelerazione grafica (WebGL) attiva: prova con Chrome o Edge aggiornati. Puoi comunque posizionare i punti a mano.`:`${stopDet?'Rilevamento interrotto':'Rilevamento completato'}: pose trovate in <b>${ok}</b> fotogrammi su ${b-a+1}${ok<(b-a+1)*.8?' (in molti fotogrammi l\u2019atleta non è stato riconosciuto: controlla luce e inquadratura)':''}. Controlla i punti e correggili trascinandoli.`);
+ changed();compute();autoFps();autoCal();goto(S.cur)};
+function autoFps(){if(!R||!R.fpsEst)return;const fe=R.fpsEst,fs=+S.set.fps||S.fileFps;if(Math.abs(fe-fs)/fs<=0.25)return;if(fe<fs)return;const c=[60,120,240,480,960].filter(x=>x>fs*1.2).sort((x,y)=>Math.abs(Math.log(x/fe))-Math.abs(Math.log(y/fe)))[0];if(!c)return;S.set.fps=c;S.set.fpsAuto=1;showSet();save();compute();toast('Video al rallentatore: fps reali impostati a '+c)}
+function autoCal(){if(S.calib.scale||!R||R.to==null)return;const st=+S.set.stat||1.75,v=[];
+ for(let i=0;i<R.to-3&&v.length<15;i++){const f=S.F[i]||{};const a=mid(f.la,f.ra);if(f.h&&a)v.push(Math.abs(a[1]-f.h[1]))}
+ if(v.length<4)return;S.calib.scale=median(v)/(0.897*st);S.calib.how='auto';S.calib.p1=null;S.calib.p2=null;calInfo();save();compute();draw()}
+
+/* ---------- events panel ---------- */
+function renderEvs(){const A=(R&&R.ev)||{};$('#evs').innerHTML=EVT.map(([k,n,d])=>{const man=S.ev[k]!=null,v=man?S.ev[k]:A[k];const fps=+S.set.fps||S.fileFps;
+ return `<div class="ev"><div><b>${n}</b> ${v!=null?`<a href="#" data-go="${v}">fotogramma ${v}</a> · ${fmt(v/fps,3)} s`:'<span style="color:var(--mut)">non rilevato</span>'}<small>${man?'Fissato a mano':v!=null?'Automatico':d}</small></div><button data-set="${k}">Qui</button><button data-clr="${k}" ${man?'':'disabled'} aria-label="Torna all'automatico">Auto</button></div>`}).join('')}
+$('#evs').addEventListener('click',e=>{const t=e.target;if(t.dataset.go!=null){e.preventDefault();goto(+t.dataset.go)}else if(t.dataset.set){if(!S.N)return;snap();S.ev[t.dataset.set]=S.cur;save();compute()}else if(t.dataset.clr){snap();delete S.ev[t.dataset.clr];save();compute()}});
+
+/* ---------- analysis ---------- */
+function series(k){const x=new Array(S.N).fill(null),y=new Array(S.N).fill(null);for(let i=0;i<S.N;i++){const p=S.F[i]&&S.F[i][k];if(p){x[i]=p[0];y[i]=p[1]}}return [x,y]}
+function comModel(G,D){const h=G('h'),ls=G('ls'),rs=G('rs'),lh=G('lh'),rh=G('rh');if(!h||!ls||!rs||!lh||!rh)return null;
+ let mx=0,my=0,ms=0;const add=(p,m)=>{mx+=p[0]*m;my+=p[1]*m;ms+=m};
+ add(h,D.h);add(along(mid(ls,rs),mid(lh,rh),D.tc),D.t);
+ for(const s of 'lr'){const Sh=G(s+'s'),E=G(s+'e'),W=G(s+'w'),H=G(s+'h'),K=G(s+'k'),A=G(s+'a'),T=G(s+'t');if(!E||!W||!K||!A)return null;
+  add(along(Sh,E,D.uac),D.ua);add(along(E,W,D.fac),D.fa);add(W,D.ha);add(along(H,K,D.thc),D.th);add(along(K,A,D.shc),D.sh);add(T?along(A,T,D.ftc):A,D.ft)}
+ return [mx/ms,my/ms]}
+
+function compute(){
+ const N=S.N;if(!N){R=null;renderAll();return}
+ const fps=+S.set.fps||S.fileFps,dt=1/fps,fc=+S.set.fc||0,m=+S.set.mass||70,sc=S.calib.scale,typ=S.set.type;
+ const mg=Math.max(2,Math.round(0.25*S.fileFps));
+ const raw={},flt={};
+ for(const [k] of PTS){const [x,y]=series(k);fillGaps(x,mg);fillGaps(y,mg);raw[k]=[x,y];flt[k]=[bw(x,fc,fps),bw(y,fc,fps)]}
+ const P=(k,i,src=flt)=>src[k][0][i]!=null?[src[k][0][i],src[k][1][i]]:null;
+ const PF=(k,i)=>P(k,i)||(PAIR[k]?P(PAIR[k],i):null);
+ const D=DL[S.set.sex]||DL.m;const hasMan=flt.com[0].some(v=>v!=null);
+ const comPx=new Array(N).fill(null);for(let i=0;i<N;i++)comPx[i]=(hasMan&&P('com',i))||comModel(k=>PF(k,i),D);
+ // feet & ground
+ const fy=new Array(N).fill(null),fx=new Array(N).fill(null);
+ for(let i=0;i<N;i++){const c=[P('lt',i,raw)||P('la',i,raw),P('rt',i,raw)||P('ra',i,raw)].filter(Boolean);if(c.length){fy[i]=Math.max(...c.map(p=>p[1]));fx[i]=c.reduce((s,p)=>s+p[0],0)/c.length}}
+ const legs=[];for(let i=0;i<N;i++)for(const s of 'lr'){const a=P(s+'h',i,raw),b=P(s+'a',i,raw);if(a&&b)legs.push(dist(a,b))}
+ const leg=median(legs);
+ const fys=fy.map((v,i)=>{if(v==null)return null;const w=[];for(let j=i-2;j<=i+2;j++)if(fy[j]!=null)w.push(fy[j]);return median(w)});
+ const ground=pct(fys,.9);
+ const yPx2m=y=>sc&&ground!=null?(ground-y)/sc:null;
+ // CoM kinematics (m)
+ const comY=comPx.map(p=>p&&sc?yPx2m(p[1]):null),comX=comPx.map(p=>p&&sc?p[0]/sc:null);
+ const vy=deriv(comY,dt),vx=deriv(comX,dt),ay=deriv(vy,dt);
+ const Fz=ay.map(a=>a==null?null:m*(a+g));
+ // flight phases from feet
+ const flights=[];let thr=null;
+ const valid=fy.map((v,i)=>v!=null?i:-1).filter(i=>i>=0);
+ if(valid.length>=5&&leg){thr=Math.max(4,0.04*leg);const i0=valid[0],i1=valid[valid.length-1];const air=[];let prev=false;
+  const wg=Math.max(6,Math.round(1.0*fps)),gl=[],gr=[];
+  for(let i=i0;i<=i1;i++){let m=-1e9;for(let j=Math.max(i0,i-wg);j<=i;j++)if(fys[j]!=null&&fys[j]>m)m=fys[j];gl[i]=m;m=-1e9;for(let j=i;j<=Math.min(i1,i+wg);j++)if(fys[j]!=null&&fys[j]>m)m=fys[j];gr[i]=m}
+  const gloc=i=>Math.min(gl[i],gr[i]);
+  for(let i=i0;i<=i1;i++){air[i]=fys[i]!=null?fys[i]<gloc(i)-thr:prev;prev=air[i]}
+  const minRun=Math.max(2,Math.round(0.03*fps)),minAir=Math.max(3,Math.round(0.10*fps));
+  // remove very short runs
+  const runs=[];for(let i=i0;i<=i1;){let j=i;while(j<=i1&&air[j]===air[i])j++;runs.push([air[i],i,j-1]);i=j}
+  const mrg=a=>{const o=[];for(const r of a){const L=o[o.length-1];if(L&&L[0]===r[0])L[2]=r[2];else o.push(r.slice())}return o};
+  runs.forEach(r=>{if(r[0]&&r[2]-r[1]+1<minAir&&r[1]!==i0&&r[2]!==i1)r[0]=false});
+  let merged=mrg(runs);merged.forEach((r,n)=>{if(!r[0]&&r[2]-r[1]+1<minRun&&n>0&&n<merged.length-1)r[0]=true});merged=mrg(merged);
+  const t2=Math.max(2,thr*0.3),up=i=>fys[i]!=null&&fys[i]<gloc(i)-t2;
+  merged.forEach(r=>{if(!r[0])return;let a=r[1],z=r[2];if(a!==i0)while(a-1>i0&&up(a-1))a--;if(z!==i1)while(z+1<i1&&up(z+1))z++;flights.push({to:r[1]===i0?null:a,ld:r[2]===i1?null:z+1})})}
+ // contacts preceding each flight
+ flights.forEach((f,j)=>{f.cs=j>0&&flights[j-1].ld!=null?flights[j-1].ld:null});
+ // primary jump
+ let prim=null;
+ const longest=a=>a.length?a.reduce((x,y)=>((y.ld??y.to)-y.to)>((x.ld??x.to)-x.to)?y:x):null;
+ if(typ==='dj')prim=longest(flights.filter(f=>f.to!=null&&f.ld!=null&&f.cs!=null))||longest(flights.filter(f=>f.to!=null));
+ else if(typ==='hop'){const reps=flights.filter(f=>f.to!=null&&f.ld!=null&&f.cs!=null);prim=reps.length?reps.reduce((a,b)=>rsiOf(b)>rsiOf(a)?b:a):flights.find(f=>f.to!=null)}
+ else prim=longest(flights.filter(f=>f.to!=null&&f.ld!=null))||longest(flights.filter(f=>f.to!=null));
+ function rsiOf(f){const tf=(f.ld-f.to)*dt,tc=(f.to-f.cs)*dt;return g*tf*tf/8/tc}
+ let fpsEst=null;
+ if(prim&&prim.to!=null&&prim.ld!=null&&prim.ld-prim.to>=8){
+  let sc2=sc;if(!sc2){const st=+S.set.stat||1.75,v=[];for(let i=0;i<N&&v.length<12;i++){const h=P('h',i),a=mid(P('la',i),P('ra',i));if(h&&a&&(prim.to-i)>3)v.push(Math.abs(a[1]-h[1]))}if(v.length>3)sc2=median(v)/(0.897*st)}
+  const i0=prim.to+2,i1=prim.ld-2,ys=[],ts=[];for(let i=i0;i<=i1;i++){const a=mid(P('lh',i,raw),P('rh',i,raw));if(a){ys.push(a[1]);ts.push(i-i0)}}
+  if(sc2&&ys.length>=5){const n=ys.length;let S0=0,S1=0,S2=0,S3=0,S4=0,Y0=0,Y1=0,Y2=0;for(let k=0;k<n;k++){const t=ts[k],y=ys[k];S0++;S1+=t;S2+=t*t;S3+=t**3;S4+=t**4;Y0+=y;Y1+=t*y;Y2+=t*t*y}
+   const M=[[S4,S3,S2,Y2],[S3,S2,S1,Y1],[S2,S1,S0,Y0]];for(let c=0;c<3;c++){let pv=c;for(let r=c+1;r<3;r++)if(Math.abs(M[r][c])>Math.abs(M[pv][c]))pv=r;[M[c],M[pv]]=[M[pv],M[c]];for(let r=0;r<3;r++)if(r!==c){const f=M[r][c]/M[c][c];for(let k=c;k<4;k++)M[r][k]-=f*M[c][k]}}
+   const acc=2*M[0][3]/M[0][0];if(acc>0){let f=Math.sqrt(9.81*sc2/acc);fpsEst=f}}}
+ const A={};if(prim){A.takeoff=prim.to;A.landing=prim.ld;if((typ==='dj'||typ==='hop')&&prim.cs!=null)A.contact=prim.cs}
+ const E=k=>S.ev[k]!=null?S.ev[k]:A[k];
+ let to=E('takeoff'),ld=E('landing'),cs=E('contact');
+ // CoM-based events
+ const cy=comPx.map(p=>p?p[1]:null);// px, y down
+ const tolPx=sc?0.01*sc:(leg?0.02*leg:4);
+ if(to!=null){
+  let base=null,bEnd=null;const first=cy.findIndex(v=>v!=null);
+  if(first>=0&&first<to){bEnd=Math.min(to-1,first+Math.round(0.3*fps));base=mean(rng(cy,first,bEnd))}
+  const startS=cs!=null?cs:Math.max(0,first,to-Math.round(1.6*fps));
+  const low=argExt(cy,startS,to,true);if(low!=null)A.low=low;
+  if(typ==='cmj'||typ==='long'){if(base!=null&&low!=null){let on=null;for(let i=first;i<=low;i++)if(cy[i]!=null&&cy[i]>base+tolPx){on=i;break}if(on!=null){while(on>first&&cy[on-1]!=null&&cy[on-1]>base+tolPx*0.2)on--;A.onset=on}}}
+  else if(typ==='sj'){const lw=E('low')??low;if(lw!=null){let on=null;for(let i=lw;i<to;i++)if(cy[i]!=null&&cy[lw]-cy[i]>tolPx*0.5){on=i;break}if(on!=null)A.onset=Math.max(lw,on-1)}}
+  else if(cs!=null)A.onset=cs;
+  R0.base=base}
+ const on=E('onset'),lo=E('low');
+ // angles
+ const AN={};for(const [j] of JOINTS)AN[j]={l:new Array(N).fill(null),r:new Array(N).fill(null)};
+ for(let i=0;i<N;i++){for(const s of 'lr'){const p=k=>P(s+k,i);
+   const k1=ang(p('h'),p('k'),p('a'));AN.knee[s][i]=k1==null?null:180-k1;
+   const h1=ang(p('s'),p('h'),p('k'));AN.hip[s][i]=h1==null?null:180-h1;
+   AN.ankle[s][i]=ang(p('k'),p('a'),p('t'));
+   const e1=ang(p('s'),p('e'),p('w'));AN.elbow[s][i]=e1==null?null:180-e1;
+   AN.shoulder[s][i]=ang(p('h'),p('s'),p('e'))}
+  const sm=mid(PF('ls',i),PF('rs',i)),hm=mid(PF('lh',i),PF('rh',i));const tr=sm&&hm?Math.atan2(Math.abs(sm[0]-hm[0]),hm[1]-sm[1])*180/Math.PI:null;AN.trunk.l[i]=AN.trunk.r[i]=tr}
+ const AV={};for(const [j] of JOINTS)AV[j]={l:deriv(AN[j].l,dt),r:deriv(AN[j].r,dt)};
+ R={fpsEst,fps,dt,m,sc,comPx,comY,comX,vy,vx,ay,Fz,AN,AV,flights,prim,ev:{...A},to,ld,cs,on,lo,ground,thr,leg,raw,flt,fy,fx,typ,base:R0.base};
+ R0.base=null;
+ R.M=metrics(R);
+ renderAll()}
+const R0={base:null};
+
+function metrics(r){
+ const out=[];const M=(grp,lab,v,u,d,note,key)=>{out.push({grp,lab,v,u,d,note,key})};
+ const {dt,m,to,ld,cs,on,lo,comY,vy,vx,Fz,AN,AV,typ,fps}=r;const box=+S.set.box||0;
+ const tf=to!=null&&ld!=null&&ld>to?(ld-to)*dt:null;
+ const tc=cs!=null&&to!=null&&to>cs?(to-cs)*dt:null;
+ const hT=tf!=null?g*tf*tf/8:null;
+ const tMov=on!=null&&to!=null&&to>on?(to-on)*dt:null;
+ r.hT=hT;r.tf=tf;r.tc=tc;
+ // Phases
+ M('Tempi e fasi','Tempo di volo',tf!=null?tf*1000:null,'ms',0,'Stacco → atterraggio','tf');
+ if(typ==='dj'||typ==='hop')M('Tempi e fasi','Tempo di contatto',tc!=null?tc*1000:null,'ms',0,'Contatto → stacco','tc');
+ if(on!=null&&lo!=null&&lo>on)M('Tempi e fasi',typ==='dj'||typ==='hop'?'Fase di frenata':'Fase eccentrica',(lo-on)*dt*1000,'ms',0,'Inizio → punto più basso');
+ if(lo!=null&&to!=null&&to>lo)M('Tempi e fasi',typ==='sj'?'Fase di spinta':'Fase concentrica',(to-lo)*dt*1000,'ms',0,'Punto più basso → stacco');
+ if(tMov!=null&&typ!=='dj'&&typ!=='hop')M('Tempi e fasi','Tempo di movimento',tMov*1000,'ms',0,'Inizio → stacco','tmov');
+ if(tf!=null&&tc!=null)M('Tempi e fasi','Rapporto volo/contatto',tf/tc,'',2,'');
+ // Height
+ M('Altezza e velocità','Altezza dal tempo di volo',hT!=null?hT*100:null,'cm',1,'h = g·t²/8','hT');
+ M('Altezza e velocità','Velocità di stacco (tempo di volo)',tf!=null?g*tf/2:null,'m/s',2,'v = g·t/2','v0');
+ let hC=null,peakI=null;
+ if(r.sc&&to!=null){const e=ld!=null?ld:Math.min(comY.length-1,to+Math.round(1.2*fps));peakI=argExt(comY,to,e,true);if(peakI!=null&&comY[to]!=null)hC=comY[peakI]-comY[to]}
+ r.hC=hC;
+ M('Altezza e velocità','Altezza dal baricentro (stacco → apice)',hC!=null?hC*100:null,'cm',1,'Spostamento video del baricentro','hC');
+ const baseM=r.base!=null&&r.sc?(r.ground-r.base)/r.sc:null;
+ if(baseM!=null&&peakI!=null){M('Altezza e velocità','Innalzamento del baricentro dalla stazione eretta',(comY[peakI]-baseM)*100,'cm',1,'Apice − posizione in piedi')}
+ if(baseM!=null)M('Altezza e velocità','Altezza del baricentro in piedi',baseM*100,'cm',1,(+S.set.stat?fmt(baseM/S.set.stat*100,1)+'% della statura · ':'')+'dal livello del piede');
+ if(r.sc&&to!=null&&vy[to]!=null){M('Altezza e velocità','Velocità verticale allo stacco (baricentro)',vy[to],'m/s',2,'Derivata della traiettoria','vto')}
+ if(r.sc&&lo!=null&&to!=null){const i=argExt(vy,lo,to,true);if(i!=null)M('Altezza e velocità','Velocità verticale di picco in spinta',vy[i],'m/s',2,'a '+fmt((to-i)*dt*1000,0)+' ms dallo stacco')}
+ if(r.sc&&on!=null&&lo!=null&&lo>on){const i=argExt(vy,on,lo,false);if(i!=null)M('Altezza e velocità','Velocità di discesa massima',vy[i],'m/s',2,'Fase eccentrica')}
+ if(typ==='dj'&&box>0)M('Altezza e velocità','Velocità teorica d\'impatto dal box',Math.sqrt(2*g*box),'m/s',2,'√(2·g·h box)');
+ if(typ==='dj'&&r.sc&&cs!=null){const v=vy[Math.max(0,cs-1)];if(v!=null)M('Altezza e velocità','Velocità d\'impatto misurata',v,'m/s',2,'Baricentro all\'inizio del contatto')}
+ // CM depth & push off
+ let hpo=null;
+ if(r.sc&&lo!=null&&to!=null&&comY[lo]!=null&&comY[to]!=null){hpo=comY[to]-comY[lo];M('Baricentro','Distanza di spinta (hpo)',hpo*100,'cm',1,'Punto più basso → stacco','hpo')}
+ if(r.sc&&baseM!=null&&lo!=null&&comY[lo]!=null&&typ!=='dj'&&typ!=='hop')M('Baricentro','Profondità del contromovimento',(baseM-comY[lo])*100,'cm',1,'Stazione eretta → punto più basso','cmd');
+ if(r.sc&&cs!=null&&lo!=null&&comY[cs]!=null&&comY[lo]!=null&&(typ==='dj'||typ==='hop'))M('Baricentro','Abbassamento in contatto',(comY[cs]-comY[lo])*100,'cm',1,'Contatto → punto più basso');
+ if(r.sc&&to!=null&&ld!=null){const a=r.comX[to],b=r.comX[ld];if(a!=null&&b!=null)M('Componente orizzontale','Spostamento orizzontale in volo',Math.abs(b-a)*100,'cm',1,'Baricentro stacco → atterraggio')}
+ if(r.sc&&to!=null&&vx[to]!=null){M('Componente orizzontale','Velocità orizzontale allo stacco',Math.abs(vx[to]),'m/s',2,'');if(vy[to]!=null)M('Componente orizzontale','Angolo di stacco',Math.atan2(vy[to],Math.abs(vx[to]))*180/Math.PI,'°',1,'Dalla traiettoria del baricentro')}
+ if(typ==='long'&&r.sc&&to!=null&&ld!=null&&r.fx[to]!=null&&r.fx[ld]!=null)M('Componente orizzontale','Lunghezza del salto (piedi)',Math.abs(r.fx[ld]-r.fx[to])/r.sc*100,'cm',1,'Punto del piede allo stacco → all\'atterraggio','long');
+ // RSI
+ if(hT!=null&&tc!=null)M('Reattività','RSI (indice di forza reattiva)',hT/tc,'m/s',2,'Altezza / tempo di contatto','rsi');
+ if(hT!=null&&tMov!=null&&typ!=='dj'&&typ!=='hop')M('Reattività','RSI modificato',hT/tMov,'m/s',2,'Altezza / tempo di movimento','rsimod');
+ if(typ==='dj'&&box>0&&hT!=null)M('Reattività','Indice di drop jump',hT/box,'',2,'Altezza saltata / altezza box');
+ // Power formulas
+ const hCm=hT!=null?hT*100:null;
+ if(hCm!=null){const sy=60.7*hCm+45.3*m-2055;M('Forza e potenza','Potenza di picco (Sayers)',sy,'W',0,fmt(sy/m,1)+' W/kg','psay');
+  M('Forza e potenza','Potenza di picco (Harman)',61.9*hCm+36*m+1822,'W',0,'');M('Forza e potenza','Potenza media (Harman)',21.2*hCm+23*m-1393,'W',0,fmt((21.2*hCm+23*m-1393)/m,1)+' W/kg','pmed')}
+ if(hT!=null&&hpo!=null&&hpo>0.03){const F=m*g*(hT/hpo+1),v=Math.sqrt(g*hT/2);M('Forza e potenza','Forza media di spinta (Samozino)',F,'N',0,fmt(F/(m*g),2)+' × peso');M('Forza e potenza','Velocità media di spinta (Samozino)',v,'m/s',2,'');M('Forza e potenza','Potenza media di spinta (Samozino)',F*v,'W',0,fmt(F*v/m,1)+' W/kg','psam')}
+ if(r.sc&&to!=null){const s=lo!=null?lo:(on!=null?on:to-Math.round(.5*fps));const i=argExt(Fz,Math.max(on??s,s-Math.round(.3*fps)),to-1,true);if(i!=null)M('Forza e potenza','Forza di picco in spinta (video)',Fz[i],'N',0,fmt(Fz[i]/(m*g),2)+' × peso','fpk');
+  if(lo!=null&&to>lo+1){const Fm=mean(rng(Fz,lo,to-1));if(Fm!=null)M('Forza e potenza','Forza media concentrica (video)',Fm,'N',0,fmt(Fm/(m*g),2)+' × peso');const Pw=rng(Fz,lo,to-1).map((f,j)=>f!=null&&vy[lo+j]!=null?f*vy[lo+j]:null);const pm=mean(Pw),pk=Math.max(...Pw.filter(v=>v!=null));if(pm!=null){M('Forza e potenza','Potenza media concentrica (video)',pm,'W',0,fmt(pm/m,1)+' W/kg');M('Forza e potenza','Potenza di picco concentrica (video)',pk,'W',0,fmt(pk/m,1)+' W/kg')}}}
+ // stiffness
+ if(tf!=null&&tc!=null){const Fmax=m*g*Math.PI/2*(tf/tc+1);const dy=Fmax*tc*tc/(m*Math.PI**2)-g*tc*tc/8;M('Rigidità','Forza massima stimata (modello sinusoidale)',Fmax,'N',0,fmt(Fmax/(m*g),2)+' × peso');if(dy>0)M('Rigidità','Rigidità verticale (Morin)',Fmax/dy/1000,'kN/m',1,'Abbassamento stimato '+fmt(dy*100,1)+' cm','kvert');
+  const kd=m*Math.PI*(tf+tc)/(tc*tc*((tf+tc)/Math.PI-tc/4))/1000;M('Rigidità','Rigidità (Dalleau)',kd,'kN/m',1,'Da tempo di volo e contatto')}
+ // landing
+ if(ld!=null){const e=Math.min(r.comY.length-1,ld+Math.round(0.8*fps));
+  if(r.sc){const i=argExt(comY,ld,e,false);if(i!=null&&comY[ld]!=null){M('Atterraggio','Abbassamento del baricentro',(comY[ld]-comY[i])*100,'cm',1,'Atterraggio → punto più basso');M('Atterraggio','Tempo di ammortizzazione',(i-ld)*dt*1000,'ms',0,'Atterraggio → punto più basso')}
+   const j=argExt(Fz,ld,e,true);if(j!=null)M('Atterraggio','Forza di picco all\'atterraggio (video)',Fz[j],'N',0,fmt(Fz[j]/(m*g),2)+' × peso','fland');
+   if(vy[Math.max(0,ld-1)]!=null)M('Atterraggio','Velocità d\'impatto',vy[Math.max(0,ld-1)],'m/s',2,'')}
+  for(const s of 'lr'){const a=AN.knee[s];const i=argExt(a,ld,e,true);if(i!=null)M('Atterraggio','Flessione massima ginocchio '+(s==='l'?'sx':'dx'),a[i],'°',1,'a '+fmt((i-ld)*dt*1000,0)+' ms dal contatto')}}
+ // frontal
+ if(S.set.view==='front'){const f=r.raw;const at=i=>{if(i==null)return null;const P=k=>f[k][0][i]!=null?[f[k][0][i],f[k][1][i]]:null;const lk=P('lk'),rk=P('rk'),la=P('la'),ra=P('ra');return lk&&rk&&la&&ra?Math.abs(lk[0]-rk[0])/Math.abs(la[0]-ra[0]):null};
+  const pts=[['punto più basso',lo],['atterraggio',ld]];if(ld!=null){const e=Math.min(r.N||comY.length-1,ld+Math.round(.6*fps));const i=argExt(AN.knee.l,ld,e,true);if(i!=null)pts.push(['massima flessione all\'atterraggio',i])}
+  for(const [n,i] of pts){if(i==null)continue;const k=at(i);if(k!=null)M('Vista frontale','KASR – '+n,k,'',2,k<0.8?'Ginocchia più strette delle caviglie (valgo)':'');for(const s of 'lr'){const v=AN.knee[s][i];if(v!=null)M('Vista frontale','FPPA ginocchio '+(s==='l'?'sx':'dx')+' – '+n,v,'°',1,'Angolo di proiezione frontale')}}}
+ // symmetry
+ if(lo!=null){const a=AN.knee.l[lo],b=AN.knee.r[lo];if(a!=null&&b!=null&&Math.max(a,b)>5)M('Simmetria','Asimmetria flessione ginocchia al punto più basso',Math.abs(a-b)/Math.max(a,b)*100,'%',1,'sx '+fmt(a,0)+'° · dx '+fmt(b,0)+'°')}
+ if(ld!=null){const a=AN.knee.l,b=AN.knee.r,e=ld+Math.round(.5*fps);const ia=argExt(a,ld,e,true),ib=argExt(b,ld,e,true);if(ia!=null&&ib!=null){const x=a[ia],y=b[ib];if(Math.max(x,y)>5)M('Simmetria','Asimmetria flessione ginocchia all\'atterraggio',Math.abs(x-y)/Math.max(x,y)*100,'%',1,'sx '+fmt(x,0)+'° · dx '+fmt(y,0)+'°')}}
+ // reps
+ r.reps=r.flights.filter(f=>f.to!=null&&f.ld!=null).map(f=>{const tf=(f.ld-f.to)*dt,tc=f.cs!=null?(f.to-f.cs)*dt:null,h=g*tf*tf/8;const o={to:f.to,ld:f.ld,cs:f.cs,tf,tc,h,rsi:tc?h/tc:null,kd:null,kv:null};if(tc){o.kd=m*Math.PI*(tf+tc)/(tc*tc*((tf+tc)/Math.PI-tc/4))/1000;const Fm=m*g*Math.PI/2*(tf/tc+1),dy=Fm*tc*tc/(m*Math.PI**2)-g*tc*tc/8;o.kv=dy>0?Fm/dy/1000:null}return o});
+ if(typ==='hop'&&r.reps.length>1){const rs=r.reps.filter(x=>x.tc);M('Salti ripetuti','Numero di salti',r.reps.length,'',0,'');M('Salti ripetuti','Altezza media',mean(r.reps.map(x=>x.h))*100,'cm',1,'± '+fmt((sd(r.reps.map(x=>x.h))||0)*100,1)+' cm');if(rs.length){M('Salti ripetuti','Contatto medio',mean(rs.map(x=>x.tc))*1000,'ms',0,'± '+fmt((sd(rs.map(x=>x.tc))||0)*1000,0)+' ms');M('Salti ripetuti','RSI medio',mean(rs.map(x=>x.rsi)),'m/s',2,'');const best=Math.max(...rs.map(x=>x.rsi)),last=rs[rs.length-1].rsi;M('Salti ripetuti','Calo di RSI (ultimo vs migliore)',(1-last/best)*100,'%',1,'Indice di affaticamento')}}
+ return out}
+
+/* ---------- rendering results ---------- */
+function renderAll(){renderEvs();renderResults();drawTL();drawCharts();draw();renderPts();calInfo()}
+function renderResults(){
+ const M=R?R.M:[];const get=k=>M.find(x=>x.key===k);
+ const typN={cmj:'Countermovement jump',sj:'Squat jump',dj:'Drop jump',hop:'Salti ripetuti',long:'Salto in lungo'}[S.set.type];
+ if(!R||!S.N){$('#r-title').textContent='Carica un video per vedere i risultati';$('#figs').innerHTML='';$('#tables').innerHTML='';return}
+ const ok=x=>x&&x.v!=null&&isFinite(x.v)?x:null;const h=ok(get('hT')),hc=ok(get('hC')),rsi=ok(get('rsi'))||ok(get('rsimod')),lg=ok(get('long'));
+ let t;if(lg)t=`${typN}: ${fmt(lg.v,0)} cm`;else if(h)t=`${typN}: ${fmt(h.v,1)} cm${rsi?' · '+(rsi.key==='rsi'?'RSI ':'RSI mod. ')+fmt(rsi.v,2):''}`;else if(hc)t=`${typN}: ${fmt(hc.v,1)} cm dal baricentro`;else t=`${typN}: segna stacco e atterraggio o rileva i punti`;
+ $('#r-title').textContent=t;
+ const nPts=S.F.filter(f=>f&&MAIN.every(k=>f[k])).length;
+ const fe=R.fpsEst,fs=+S.set.fps||S.fileFps;const cand=fe?[24,25,30,50,60,120,240,480,960].sort((x,y)=>Math.abs(x-fe)-Math.abs(y-fe)).slice(0,2).sort((x,y)=>x-y):[];
+ $('#r-warn').innerHTML=fe&&Math.abs(fe-fs)/fs>0.25?`<div class="warnbox"><p><b>Il video sembra un rallentatore registrato a circa ${fmt(fe,0)} fps</b>, non a ${fmt(fs,0)}: durante il volo l'atleta cade più lentamente della gravità. Con gli fps sbagliati tempi e altezze sono errati. Scegli gli fps con cui è stato registrato (li trovi nelle impostazioni della fotocamera) oppure scrivili in «Fps reali di ripresa».</p>${cand.map(c=>`<button data-fps="${c}">${c} fps</button>`).join('')}</div>`:'';
+ const hv=h?h.v:(hc?hc.v:null);let warn='';if(hv!=null&&!lg&&(hv<5||hv>110))warn=`Attenzione: ${fmt(hv,1)} cm non è un valore plausibile. Controlla nel pannello Eventi che stacco e atterraggio siano sui fotogrammi giusti (puoi fissarli con «Qui») e che gli fps reali di ripresa siano corretti. `;
+ $('#r-sub').textContent=warn+`${nPts} fotogrammi su ${S.N} con tutti i 13 punti · ${fmt(R.fps,2)} fps reali${R.sc?' · scala '+fmt(R.sc,1)+' px/m':' · senza calibrazione: i valori in metri dal video non sono disponibili'} · massa ${fmt(R.m,1)} kg${S.demo?' · dati di esempio generati, non una misura reale':''}`;
+ const T=[['hT','Altezza','tempo di volo',1],[lg?'long':'hC',lg?'Lunghezza':'Altezza','baricentro',0],['tf','Tempo di volo','',0],[S.set.type==='dj'||S.set.type==='hop'?'tc':'tmov',S.set.type==='dj'||S.set.type==='hop'?'Tempo di contatto':'Tempo di movimento','',0],[get('rsi')?'rsi':'rsimod',get('rsi')?'RSI':'RSI modificato','',0],['v0','Velocità di stacco','',0],['pmed','Potenza media','Harman',0],['psay','Potenza di picco','per un istante (Sayers)',0],['fpk','Forza di picco','in spinta',0]];
+ $('#figs').innerHTML=T.filter(([k,,,key])=>key||ok(get(k))).map(([k,lab,sub,key])=>{const x=ok(get(k));return `<div class="fig${key?' key':''}"><span>${lab}</span><b>${x?fmt(x.v,x.d):'—'}<small>${x?esc(x.u):''}</small></b><em>${esc(x&&x.note&&k!=='hT'?x.note:sub||(x?'':'dato mancante'))}</em></div>`}).join('');
+ const groups=[...new Set(M.map(x=>x.grp))];
+ let html=groups.map(gname=>`<div><h3>${esc(gname)}</h3><table><tbody>${M.filter(x=>x.grp===gname).map(x=>`<tr><td>${esc(x.lab)}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="n">${fmt(x.v,x.d)}</td><td class="u">${esc(x.u)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+ html+=angTable()+repsTable()+segTable();
+ $('#tables').innerHTML=html}
+function angTable(){if(!R)return '';const ev=[['Inizio',R.on],['Punto basso',R.lo],['Stacco',R.to],['Atterraggio',R.ld]].filter(e=>e[1]!=null);
+ const s0=R.on??R.cs??(R.to!=null?Math.max(0,R.to-Math.round(1.2*R.fps)):0),s1=R.ld!=null?Math.min(S.N-1,R.ld+Math.round(.6*R.fps)):S.N-1;
+ const rows=[];for(const [j,n] of JOINTS){for(const s of j==='trunk'?['l']:['l','r']){const a=R.AN[j][s];if(!a.some(v=>v!=null))continue;const w=rng(a,s0,s1).filter(v=>v!=null);if(!w.length)continue;const mn=Math.min(...w),mx=Math.max(...w);
+  let pv=null;if(R.lo!=null&&R.to!=null&&R.to>R.lo){const v=rng(R.AV[j][s],R.lo,R.to).filter(x=>x!=null);if(v.length)pv=j==='ankle'||j==='shoulder'?Math.max(...v):-Math.min(...v)}
+  rows.push(`<tr><td>${esc(n.replace(/ \(.*/,''))}${j==='trunk'?'':' '+(s==='l'?'sx':'dx')}</td>${ev.map(e=>`<td class="n">${fmt(a[e[1]],0)}</td>`).join('')}<td class="n">${fmt(mn,0)}–${fmt(mx,0)}</td><td class="n">${fmt(mx-mn,0)}</td><td class="n">${fmt(pv,0)}</td></tr>`)}}
+ if(!rows.length)return '';
+ return `<div class="wide"><h3>Angoli articolari (°)</h3><p class="hint" style="margin:0 0 8px">Ginocchio, anca, gomito: flessione (0° = esteso). Spalla: angolo tronco-braccio. Caviglia: angolo interno gamba-piede. Velocità angolare di picco in spinta, in estensione (°/s).</p><div class="scroll"><table><thead><tr><th>Articolazione</th>${ev.map(e=>`<th style="text-align:right">${e[0]}</th>`).join('')}<th style="text-align:right">Min–max</th><th style="text-align:right">Escursione</th><th style="text-align:right">Vel. picco °/s</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`}
+function repsTable(){if(!R||!R.reps||!R.reps.length||(R.reps.length<2&&S.set.type!=='hop'&&S.set.type!=='dj'))return '';
+ return `<div class="wide"><h3>Salti rilevati</h3><div class="scroll"><table><thead><tr><th>#</th><th style="text-align:right">Stacco (fot.)</th><th style="text-align:right">Contatto ms</th><th style="text-align:right">Volo ms</th><th style="text-align:right">Altezza cm</th><th style="text-align:right">RSI</th><th style="text-align:right">Rigidità Dalleau kN/m</th><th style="text-align:right">Rigidità vert. kN/m</th></tr></thead><tbody>${R.reps.map((x,i)=>`<tr><td>${i+1}</td><td class="n"><a href="#" data-go="${x.to}">${x.to}</a></td><td class="n">${fmt(x.tc!=null?x.tc*1000:null,0)}</td><td class="n">${fmt(x.tf*1000,0)}</td><td class="n">${fmt(x.h*100,1)}</td><td class="n">${fmt(x.rsi,2)}</td><td class="n">${fmt(x.kd,1)}</td><td class="n">${fmt(x.kv,1)}</td></tr>`).join('')}</tbody></table></div></div>`}
+function segTable(){if(!R||!R.sc)return '';const segs=[['Testa – spalle','HD','sm'],['Tronco (spalle – anche)','sm','hm'],['Braccio','s','e'],['Avambraccio','e','w'],['Coscia','h','k'],['Gamba','k','a'],['Piede (caviglia – punta)','a','t']];
+ const rows=segs.map(([n,a,b])=>{const vals={l:[],r:[]};for(let i=0;i<S.N;i++){const P=k=>{if(k==='sm')return mid(pt('ls',i),pt('rs',i));if(k==='hm')return mid(pt('lh',i),pt('rh',i));return null};
+   if(a==='HD'||a==='sm'){const p=a==='HD'?pt('h',i):P('sm'),q=P(b);if(p&&q)vals.l.push(dist(p,q))}else for(const s of 'lr'){const p=pt(s+a,i),q=pt(s+b,i);if(p&&q)vals[s].push(dist(p,q))}}
+  const one=a==='HD'||a==='sm';const L=median(vals.l),Rr=median(vals.r);if(L==null&&Rr==null)return '';
+  return `<tr><td>${n}</td><td class="n">${fmt(L!=null?L/R.sc*100:null,1)}</td><td class="n">${one?'':fmt(Rr!=null?Rr/R.sc*100:null,1)}</td></tr>`}).join('');
+ return `<div><h3>Lunghezze dei segmenti (cm)</h3><p class="hint" style="margin:0 0 8px">Mediana su tutti i fotogrammi; differenze marcate tra i fotogrammi indicano errori di prospettiva o di posizionamento.</p><table><thead><tr><th>Segmento</th><th style="text-align:right">sx / unico</th><th style="text-align:right">dx</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+function pt(k,i){const a=R.flt[k];return a&&a[0][i]!=null?[a[0][i],a[1][i]]:null}
+$('#r-warn').addEventListener('click',e=>{const b=e.target.closest('[data-fps]');if(!b)return;S.set.fps=+b.dataset.fps;showSet();save();compute();toast('Fps reali impostati a '+fmt(S.set.fps,0))});
+$('#tables').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();goto(+t.dataset.go);stage.scrollIntoView({behavior:'smooth',block:'center'})}});
+
+/* ---------- timeline & charts ---------- */
+function drawTL(){if(!tl.clientWidth)return;const [x,w,h]=sizeCv(tl);x.clearRect(0,0,w,h);if(!S.N)return;const X=i=>(i+.5)/S.N*w;
+ if(R)for(const f of R.flights){const a=f.to??0,b=f.ld??S.N;x.fillStyle=css('--air')||'#1f5fff33';x.fillRect(a/S.N*w,0,(b-a)/S.N*w,h)}
+ x.fillStyle=css('--mut')||'#888';const bw_=Math.max(1,w/S.N);
+ for(let i=0;i<S.N;i++){const f=S.F[i];if(!f)continue;const n=MAIN.filter(k=>f[k]).length;if(!n)continue;const hh=n/13*(h-18);x.globalAlpha=MAIN.some(k=>f[k]&&f[k][2]==='m')?1:.5;x.fillRect(i/S.N*w,h-hh,bw_,hh)}x.globalAlpha=1;
+ if(R){x.font='600 11px Barlow';for(const [k] of EVT){const v=S.ev[k]??R.ev[k];if(v==null)continue;x.fillStyle=css('--ink');x.fillRect(X(v)-1,0,2,14);x.fillText(EVS[k],Math.min(X(v)+3,w-40),11)}}
+ x.fillStyle=css('--R')||'#e0442f';x.fillRect(X(S.cur)-1.5,0,3,h)}
+let tlDrag=false;
+tl.addEventListener('pointerdown',e=>{if(!S.N)return;tlDrag=true;tl.setPointerCapture(e.pointerId);tlSeek(e)});
+tl.addEventListener('pointermove',e=>{if(tlDrag)tlSeek(e)});tl.addEventListener('pointerup',()=>tlDrag=false);
+function tlSeek(e){const r=tl.getBoundingClientRect();goto(Math.floor((e.clientX-r.left)/r.width*S.N))}
+
+$('#ang-chips').innerHTML=JOINTS.map(([k,n,c])=>`<label><input type="checkbox" data-j="${k}" ${angOn[k]?'checked':''}><i style="background:${c}"></i>${n.replace(/ \(.*/,'')}</label>`).join('')+`<label><select id="ang-side" style="min-height:30px;border:0;padding:0;background:transparent;width:auto" aria-label="Lato"><option value="l">Lato sx</option><option value="r">Lato dx</option></select></label>`;
+$('#ang-chips').addEventListener('change',e=>{if(e.target.dataset.j)angOn[e.target.dataset.j]=e.target.checked;if(e.target.id==='ang-side')angSide=e.target.value;drawCharts()});
+const CH={};
+function chart(id,series,unit,zero){const cv=$(id);if(!cv.clientWidth)return;const [x,w,h]=sizeCv(cv);x.clearRect(0,0,w,h);const ink=css('--ink'),mut=css('--mut'),line=css('--line');
+ const pl=46,pr=74,pt_=24,pb=24;CH[id]={pl,pr,w};
+ if(!R||!S.N){x.fillStyle=mut;x.font='15px Barlow';x.fillText('Nessun dato',pl,h/2);return}
+ let i0=Infinity,i1=-Infinity,lo=Infinity,hi=-Infinity;
+ for(const s of series)s.d.forEach((v,i)=>{if(v!=null&&isFinite(v)){i0=Math.min(i0,i);i1=Math.max(i1,i);lo=Math.min(lo,v);hi=Math.max(hi,v)}});
+ if(!isFinite(lo)){x.fillStyle=mut;x.font='15px Barlow';x.fillText(R.sc||id==='#c-ang'?'Servono i punti del corpo su più fotogrammi':'Serve la calibrazione e i punti del corpo',pl,h/2);CH[id]=null;return}
+ if(zero!=null){lo=Math.min(lo,zero);hi=Math.max(hi,zero)}
+ const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;if(i1===i0)i1=i0+1;
+ CH[id]={pl,pr,w,i0,i1};
+ const X=i=>pl+(i-i0)/(i1-i0)*(w-pl-pr),Y=v=>pt_+(hi-v)/(hi-lo)*(h-pt_-pb);
+ x.font='12px Barlow';x.strokeStyle=line;x.fillStyle=mut;x.lineWidth=1;
+ const step=niceStep((hi-lo)/4);for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){x.beginPath();x.moveTo(pl,Y(v));x.lineTo(w-pr,Y(v));x.stroke();x.fillText(fmt(v,step<1?(step<.1?2:1):0),4,Y(v)+4)}
+ x.fillText(unit,4,13);
+ const ts=niceStep((i1-i0)*R.dt/5);for(let t=Math.ceil(i0*R.dt/ts)*ts;t<=i1*R.dt;t+=ts){const xx=X(t/R.dt);x.fillText(fmt(t,ts<.1?2:1)+' s',xx-12,h-6)}
+ if(zero!=null){x.strokeStyle=mut;x.setLineDash([3,3]);x.beginPath();x.moveTo(pl,Y(zero));x.lineTo(w-pr,Y(zero));x.stroke();x.setLineDash([])}
+ for(const f of R.flights){const a=Math.max(f.to??i0,i0),b=Math.min(f.ld??i1,i1);if(b>a){x.fillStyle=css('--air');x.fillRect(X(a),pt_,X(b)-X(a),h-pt_-pb)}}
+ x.font='600 11px Barlow';for(const [k] of EVT){const v=S.ev[k]??R.ev[k];if(v==null||v<i0||v>i1)continue;x.strokeStyle=ink;x.globalAlpha=.6;x.beginPath();x.moveTo(X(v),pt_);x.lineTo(X(v),h-pb);x.stroke();x.globalAlpha=1;x.fillStyle=ink;x.fillText(EVS[k],X(v)+3,pt_+10)}
+ for(const s of series){x.strokeStyle=s.c;x.lineWidth=2.2;x.beginPath();let on=false,last=null;s.d.forEach((v,i)=>{if(v==null||!isFinite(v)){on=false;return}on?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v));on=true;last=i});x.stroke();
+  if(last!=null){x.fillStyle=s.c;x.font='600 12px Barlow';x.fillText(s.n,X(last)+5,Y(s.d[last])+4)}}
+ if(S.cur>=i0&&S.cur<=i1){x.strokeStyle=css('--R');x.lineWidth=2;x.beginPath();x.moveTo(X(S.cur),pt_);x.lineTo(X(S.cur),h-pb);x.stroke();for(const s of series){const v=s.d[S.cur];if(v!=null&&isFinite(v)){x.fillStyle=s.c;x.beginPath();x.arc(X(S.cur),Y(v),4,0,7);x.fill()}}}}
+function niceStep(r){if(!(r>0))return 1;const p=10**Math.floor(Math.log10(r)),n=r/p;return (n<1.5?1:n<3.5?2:n<7.5?5:10)*p}
+let chartT=0;
+function drawCharts(light){if(light){clearTimeout(chartT);chartT=setTimeout(()=>drawCharts(),30);return}
+ const com=css('--com'),acc=css('--acc'),ink=css('--ink');
+ chart('#c-com',[{n:'baricentro',c:com,d:R?R.comY.map(v=>v==null?null:v):[]}],'m');
+ chart('#c-vel',[{n:'verticale',c:acc,d:R?R.vy:[]},{n:'orizz.',c:'#d08a00',d:R&&S.set.type==='long'?R.vx:[]}],'m/s',0);
+ chart('#c-for',[{n:'forza',c:css('--R'),d:R?R.Fz.map(f=>f==null?null:f/(R.m*g)):[]}],'× peso',1);
+ chart('#c-ang',JOINTS.filter(([k])=>angOn[k]).map(([k,n,c])=>({n:n.replace(/ \(.*/,''),c,d:R?R.AN[k][k==='trunk'?'l':angSide]:[]})),'°')}
+for(const id of ['#c-com','#c-vel','#c-for','#c-ang'])$(id).addEventListener('click',e=>{const c=CH[id];if(!c||c.i0==null)return;const r=$(id).getBoundingClientRect();const f=c.i0+(e.clientX-r.left-c.pl)/(c.w-c.pl-c.pr)*(c.i1-c.i0);goto(f)});
+
+/* ---------- export ---------- */
+function csv(){if(!R)return '';const keys=PTS.map(p=>p[0]);const head=['fotogramma','tempo_s',...keys.flatMap(k=>[k+'_x_px',k+'_y_px']),'bari_x_px','bari_y_px','bari_x_m','bari_y_m','bari_vy_ms','bari_vx_ms','bari_ay_ms2','forza_N',...JOINTS.flatMap(([j])=>j==='trunk'?['tronco_deg']:[j+'_sx_deg',j+'_dx_deg'])];
+ const n=(v,d)=>v==null||!isFinite(v)?'':v.toFixed(d);
+ const rows=[head.join(',')];for(let i=0;i<S.N;i++){const f=S.F[i]||{};const c=R.comPx[i];rows.push([i,n(i*R.dt,4),...keys.flatMap(k=>f[k]?[n(f[k][0],1),n(f[k][1],1)]:['','']),n(c&&c[0],1),n(c&&c[1],1),n(R.comX[i],4),n(R.comY[i],4),n(R.vy[i],3),n(R.vx[i],3),n(R.ay[i],2),n(R.Fz[i],0),...JOINTS.flatMap(([j])=>j==='trunk'?[n(R.AN[j].l[i],1)]:[n(R.AN[j].l[i],1),n(R.AN[j].r[i],1)])].join(','))}
+ return rows.join('\n')}
+function summary(){if(!R)return '';const L=[$('#r-title').textContent,$('#r-sub').textContent,''];let gp='';for(const x of R.M){if(x.grp!==gp){L.push('',x.grp.toUpperCase());gp=x.grp}L.push(`${x.lab}: ${fmt(x.v,x.d)} ${x.u}${x.note?' ('+x.note+')':''}`)}return L.join('\n')}
+async function copy(txt,what){$('#out').value=txt;try{await navigator.clipboard.writeText(txt);toast(what+' copiato negli appunti')}catch(e){$('#out').select();toast('Testo pronto nel riquadro: selezionalo e copialo')}}
+$('#b-csv').onclick=()=>{if(!R){toast('Nessun dato');return}copy(csv(),'CSV')};
+$('#b-csvd').onclick=async()=>{if(!R){toast('Nessun dato');return}const t=csv();$('#out').value=t;if(DK&&DK.fs){try{const win=(await DK.os.platform())==='win32',sep=win?'\\':'/',dir=(await DK.os.homedir())+sep+'Documents'+sep+'Biomeccanica pliometrica';await DK.fs.mkdir(dir,{recursive:true});const f=dir+sep+(S.name||'analisi').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_')+'_biomeccanica.csv';await DK.fs.writeFile(f,'\ufeff'+t,'utf8');toast('Salvato in Documenti › Biomeccanica pliometrica');DK.shell.showItemInFolder(f).catch(()=>{})}catch(e){toast('Non riesco a salvare il file: usa Copia')}return}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=(S.name||'analisi').replace(/\.[^.]+$/,'')+'_biomeccanica.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('File CSV salvato')}catch(e){toast('Salvataggio non disponibile qui: usa Copia')}};
+$('#b-sum').onclick=()=>{if(!R){toast('Nessun dato');return}copy(summary(),'Riepilogo')};
+
+/* ---------- demo data ---------- */
+function demo(){
+ stopPlay();vid.hidden=true;vid.removeAttribute('src');vid.load();
+ const fps=120,T=2.4,N=Math.round(T*fps),sc=400,W=720,H=1280,gx=300,gy=1200;
+ const Ls={sh:.43,th:.44,tr:.52,hd:.23,ua:.30,fa:.27,ft:.15},aH=.08,toeH=.02,Lleg=(Ls.sh+Ls.th)*.995,H0=aH+Lleg;
+ const tTO=1.0,v0=2.4,tf=2*v0/g,tLD=tTO+tf;
+ const K1=[[0,H0,0],[0.3,H0,0],[0.55,H0-.16,-1.15],[0.75,H0-.30,0],[0.92,H0-.12,2.3],[tTO,H0+.068,2.4]];
+ const K2=[[tLD,H0+.068,-2.4],[tLD+.07,H0-.04,-1.0],[tLD+.26,H0-.20,0],[tLD+.6,H0-.05,.15],[T,H0-.005,0]];
+ const herm=(K,t)=>{for(let i=0;i<K.length-1;i++){const [t0,p0,m0]=K[i],[t1,p1,m1]=K[i+1];if(t>=t0&&t<=t1){const d=t1-t0,u=(t-t0)/d,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*p0+(u3-2*u2+u)*d*m0+(-2*u3+3*u2)*p1+(u3-u2)*d*m1}}return K[K.length-1][1]};
+ const lin=(K,t)=>{for(let i=0;i<K.length-1;i++){const [t0,a]=K[i],[t1,b]=K[i+1];if(t>=t0&&t<=t1)return a+(b-a)*(t-t0)/(t1-t0)}return K[K.length-1][1]};
+ const ARM=[[0,0],[.3,0],[.75,-45],[.97,150],[tTO,160],[tLD,160],[tLD+.3,40],[T,5]];
+ const xa0=0,xt=xa0+Math.sqrt(Ls.ft**2-(aH-toeH)**2);
+ const pose=(Hh,t)=>{const dv=Hh-aH,e=.25*Math.max(0,1-dv/Lleg);let a=aH,ax=xa0;if(Math.hypot(e,dv)>Lleg){a=Hh-Math.sqrt(Math.max(0,Lleg**2-e*e));a=Math.min(a,toeH+Ls.ft*.98);ax=xt-Math.sqrt(Math.max(0,Ls.ft**2-(a-toeH)**2))}
+  const hip=[ax-e,Hh],ank=[ax,a];const D=Math.min(dist(hip,ank),Lleg/.995*.9999);const u=[(ank[0]-hip[0])/D,(ank[1]-hip[1])/D];const A=Math.acos(clamp((Ls.th**2+D*D-Ls.sh**2)/(2*Ls.th*D),-1,1));
+  const rot=s=>[hip[0]+Ls.th*(u[0]*Math.cos(s*A)-u[1]*Math.sin(s*A)),hip[1]+Ls.th*(u[0]*Math.sin(s*A)+u[1]*Math.cos(s*A))];const k1=rot(1),k2=rot(-1),knee=k1[0]>k2[0]?k1:k2;
+  const gm=50*clamp((H0-Hh)/.3,0,1)**1.3*Math.PI/180;const sh=[hip[0]+Ls.tr*Math.sin(gm),hip[1]+Ls.tr*Math.cos(gm)];const head=[sh[0]+Ls.hd*Math.sin(gm*.6),sh[1]+Ls.hd*Math.cos(gm*.6)];
+  const toe=[xt,toeH];return {hip,knee,ank,toe,sh,head,t}};
+ const F=[];let toPose=null;
+ for(let i=0;i<N;i++){const t=i/fps;let p,dy=0;
+  if(t<=tTO){p=pose(herm(K1,t),t);if(i===Math.floor(tTO*fps))toPose=p}
+  else if(t<tLD){if(!toPose)toPose=pose(herm(K1,tTO),tTO);const tau=t-tTO;dy=v0*tau-g*tau*tau/2+(H0+.068)-toPose.hip[1];p=toPose}
+  else p=pose(herm(K2,t),t);
+  const phi=(t>tTO&&t<tLD?160:lin(ARM,t))*Math.PI/180;
+  const f={};const nz=()=>(Math.random()-.5)*1.6;const px=(q,ox=0,oy=0)=>[gx+(q[0]+ox)*sc+nz(),gy-(q[1]+dy+oy)*sc+nz(),'a'];
+  for(const s of 'lr'){const o=s==='r'?.018:0,ph=phi+(s==='r'?.1:0);const el=[p.sh[0]+Ls.ua*Math.sin(ph),p.sh[1]-Ls.ua*Math.cos(ph)],ph2=ph+.35,wr=[el[0]+Ls.fa*Math.sin(ph2),el[1]-Ls.fa*Math.cos(ph2)];
+   f[s+'s']=px(p.sh,o);f[s+'e']=px(el,o);f[s+'w']=px(wr,o);f[s+'h']=px(p.hip,o);f[s+'k']=px(p.knee,o);f[s+'a']=px(p.ank,o);f[s+'t']=px(p.toe,o)}
+  f.h=px(p.head);F.push(f)}
+ S.demo=true;S.name='esempio';S.size=0;S.W=W;S.H=H;S.N=N;S.fileFps=fps;S.F=F;S.ev={};undo=[];
+ S.set={...S.set,type:'cmj',view:'sag',fps,fc:10};S.calib={p1:[gx-200,gy+50],p2:[gx+200,gy+50],len:1,scale:sc,how:'ref'};S.active='h';
+ layoutStage();setupFrames();showSet();goto(Math.round(.75*fps));compute();
+ status('Dati di esempio: countermovement jump sintetico a 120 fps, già annotato e calibrato. Sposta i punti o cambia i parametri per vedere come cambiano i risultati.')}
+$('#b-demo').onclick=demo;$('#b-demo2').onclick=demo;
+
+
+{const tabs=[...document.querySelectorAll('.tabs [data-tab]')];const show=t=>{for(const b of tabs){const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);$('#tp-'+b.dataset.tab).hidden=!on}try{localStorage.setItem('biopl:tab',t)}catch(e){}};
+ for(const b of tabs)b.onclick=()=>show(b.dataset.tab);let t0='prova';try{t0=localStorage.getItem('biopl:tab')||'prova'}catch(e){}if(!$('#tp-'+t0))t0='prova';show(t0);window.__tab=show}
+window.__bio={S,compute,get R(){return R}};
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claudeusercontent|claude\.ai/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(/claudeusercontent|claude\.ai/.test(location.host))$('#b-csvd').hidden=true;
+let DK=null;const ICON='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAA0zElEQVR42u2deZxcR3Xvv1V1b+89q0b7Yi2WZcmWJWTjhM3EAV5YTBJCeEAICRge2SCQAAlZMAESsgDmk/A+D0iABJyQx2MJkLBDMGDANrIWW7Kt3dpG0mi23rvvrar3x+0Zaax1RjNa7PP9uD9uT6/u7vOrc06dOkf96JZVHkEQnpRo+QgEQQRAEAQRAEEQRAAEQRABEARBBEAQBBEAQRBEAARBEAEQBEEEQBAEEQBBEEQABEEQARAEQQRAEAQRAEEQRAAEQRABEARBBEAQBBEAQRBEAARBEAEQBEEEQBAEEQBBEEQABEEQARAEQQRAEAQRAEEQRAAEQbggAvkIhMsWBUolV70HZIytCIDwJLB7nRi8ixQ+ThRABR4depQC7+QzEgEQnqDG74nrBqU8mbktMrMjABrHQhpHUnivCLIW75R8WCIAwhPO+KuGjpU1Fr30OJ3Lq+hc4ve7mmJ0d54Dn5tFaUeOIC8iIAIgPOGMf+6twyy//QjKeGgC9eR2HXi611boWlNl98fncuS73SIC04DsAgiXh/HXDN3rKqx4Qz8q8viqSpJ+un3x4KsKFXlWvKGf7nUV4ppBackMigAIV7D1g7eKIGdZ9sqjECdJPmVONWxlfJIAjGHZK48S5CzeKhAnQARAuELtX4FtaorX1MkubkIz2QU4s7cANCG7uEnxmjq2qce3CgURAOGKUwCPt4rikjpo8P7c1uy9Ag3FJfW2ByBhgAiAcMXiAZ1yk3PlVfIYMX0RAOEKTwIoBc3BVLvS73xM2oNPHpO4/xIDiAAIV+bq70CHjtEdOXxNocx5SIYBX1OM7sihQyeVgSIAwpXs/5u0p7Y/zZG7u6GYlACfCRcpKMKRu7up7U9j0l7OCIgACFe6F2Aynsf+3xwq2zPoniQx6K3Cu+R2bxVYhe7xVLZneOyzs9EZlxwSEkQAhCs7D4By2FrM9g8u4/jdHai8R3V4VI7k0uEh7zl+dwfb3r8EFym0Rlb/C/3kf3TLKvkIhUtr/N6h0hlMNk3jwGF0pouu9TV6bxglPbcFeBqHQ4Y2FxneXECnHDqQU4HTgZwFeFL6fRqlFCey5x7vPbiLb1FKa6JSib5n/DxL3/in7P6bdzD04//m+Pc8x3/Yjc5olNJ4a9DGE+QSt1+MXwRAmKyxGYN3Dteo45pNcLYtCAadTqPTGZTWeGsvohgpcDEd160nPXc+177/EwzfezdD3/86lW2biYaHca0WPmqA0mL4EgIIk/+Wk9Y6tlJGhSlyVy2jY+1NpOctAKDZf4jS1vup7duDj1qYQjHpyHERMmzee3QQcsM/f5nsoqUTbnP1Gs7GbH/Lb1J+8AF0Ln9JvBTxAIQr1/a1xsURtl5l9vN/hbm//CqKa25Ap9ITja3VpLxtC0e+eBfHvvZ5TDaPDkL8DBucwqOMYs8H34kOQnIrVlNcs56um5+JzuZo7t9Ddfej6HQWSfmLByBM0vhto0FQ7GD5297NrOfcdmLldfaEQSmF0icqcI5/+yvs/rt3EpdLmExmxkRAaY93CtsEW6knB31UkyCfJnvVSpa97b00Du1nx5+/ibC75+KGJiIAwpXu9nsbY7I51nzoUxSuXTtuyEqffvf35NsrD29l25tfja3XUCaY3tW3nXuMqwaTseQWtEj1OmzNUD+UoTWq8XaUsKNA2N1H8+ghVBCKByACIJz/6mqISsOs/tt/pPfWF+CjCBWG5xeXt+87+N2vsv3tryfs6E48hukyfg8u0sx+1gjznjdEfl4TlfHQgsZQyLF7uuj/xixsDVAtVJAS458hpBDoiWj8xhCXR5nzopclxm/j8zZ+ABWGeBvTe+sLmPOilxGXR1HGTNv7sy3Nst/s5+o3HqawqIHyHqpADJmeiMWvGGD1W/dhcg5UGiXVPiIAwiRwDhWmmPfSVyfLrZrC16ySMrt5L301KkxNS/ZdaYhrmqWvPMq8FwzjB1XS92/sl6gSEfDHFcVVdVa/ZT9JjYJ8pSIAwnlbmW3WyS5dQeGaNW3711N4Gg0eCtesIbt0BbZZn5qQnPRLs01NcVmD+c8dgtF22y99aoigQo8fVRSvqzP7GSNJ7z8jX60IgHBehutaLTpuuBEVppIKvynivUeFKTpuuBHXak1JSMbfl/LYlmLWTSVUNsn+n/UYv/YQwayfKaEDB7L9LwIgnKfhWkdm7sL2f1yA5bQfm5m7EG8v0AK9Qgee3FUNsJyzjZdqhwP5eU3CTouT5p8iAMLkjfdyeq6k6GcyrwvauEQMJA8gAiCct6URl0sn/uNCnoj2c13o6qs8LtY0+kMwiUdwDtuHAOqDaaKKSfIFIgIiAMK5V2udSlPacn9yzFZPPXumtAHvKG25PykdviBPQKMCGN5UhPg87u4UpGB4Sx5b1xeUfxREAJ489u8dJpOluutR6vv3AX5KpbzJYzz1/fuo7noUk8nipygASmtsvYFJtRh+sMjwpjyqy+PP0PrLW4XKeqJjAf3f7sFkrJwCFAEQzjduTgqBRhj4xheZ8jxt70ApBr7xReLySFIINAUXXBlDXK1SuHYtQWcP+AY7/nERle0Z1Cw/bvBjFxyooieqGrZ/aBFRKUAH4vuLAAiTWr2DfJGDd32MyqPbUCbA2/j8H29jlAmoPLqNg3d9jCBfnJIXobTB1mtkFixmzYf+hSW//Uf4uI6taLbfuZSj3+jCeYUqelSnRxU9Pq0Y3lpg2/sWU96Rw2TteQ0LEaYY5slZgCfoF6s1tl4jf/W1rPn7TxN29eKtTfbyzzRLyyfhgjKGaGSQbW/6dao7H8Zkc5MXAKXAeVzcYu1HP0fxuvUAHPmPz7Drr96KCnJ48uQXVOhYWSPT16JVDijtylHZmQVou/5i/DOJuf2qWe+Sj+EJmQxAp9M0Dh+g9MC9dK67ibBnVnJK0Flwfvx+tON9pTVKa+r7dvHIO36HysNbCQpTXP2NIS6XWPGO99H7rOeNHz8uXruW3PJrKW+9j3j4EHE1R2l3gaEtBco7ckTDATrj0KEX4xcPQLjgL9gE2GoFUyiy+PVvYc5tL8Pk8qe9r61VOfqVz7L/H+/EVsqYfGFSocN4XBmEtAaPMe9lv8mKd/x14nm0DxN555I+gEPHGfrx99j/kb9JDhsFpt2FSEnC7yIiHYGe6I6AjTH5PK7VYM8H7uDwv3+czg1Po3PDz5Dq6QOgNTTA6MafMLrxRzQO7UdnMph8fkrGr4whKo/Ssf5mrnrjn44b/MmhiY8iwp5ZhB2dROUKCpMkAGUpEg9AmKlvWiXnBBoNbKMOSqGDRP9dHIP3mEwWPdYBaApnCJTWuCjCFIqs/djnyC5aivcOddIm/pggVHc+zJbX/mJSqxCmpc2veADCTOcEvLWoVIowkzkR/wOmnRT0zl1Q2y3vHK7V5Np3/VNi/Ce5/u07oJQiGhli57v/IGlAmi9Iqy8RAOFiC8G0OxhaE1crLH3jn9B987PwcYwKgscJhAet2POBOyg9tJnUrD58FMl3cgmROoAr0YbROAwOjb/ER+SUBmUULmqQXbyM7qffmvw9CCbsHox5Awc/+Q8c/cpnSfWK8UsOQJgUFoPBkvJNAh/hMLR0mkiFaO8uXusslZzvd7HCR8mwDhWADiwqUPTeehtX/c4fEXb3gnP4tocwfO/32fb7v0GQzU25rFgQAXgSrvjJKl9wo9R1kf3hcoaC2eRdiSWtXXTFx6maApYAfa7OGUq1x4KdNjo4ZzJO6aR019Y0YWdMdkGTIG9pDYfUDqexdQ3xcXLLV3HNez9M4ZrrwHvqB/ay9Q2/iq2U0eHMzxsQRACeMMavcKR8i28XX8qXO3+Tg+HVNHRI6Dyz7EF+rvw5XjL6SbKuRlOlx0XglJOAKtkWtI3G6eNBY9CZ7CnbcWMdgZUG11LojGP+84eY/fQRMj0RpMA3FNX+NP3f7GHgx3242hCpvjms/7dvEnZ2s/X1L6G05acExQ5J+okACJMRgIyv8eFZ7+ULXa8i7yD0oL3DK02soKxhXX0z7z7yGjKuQkwK5S22Xjtp5dbE9SrF657Csjcl+/PjJcHOoYKQ8rbN7P3796DTmROVgoDJ5lBa4WIwGc+at+2ncF0dKiRHe307mxQCOej/r272fnoxtnqMub/8SoJiFwf/5X8Tds+aUm2BMHPILsBlHvN3uBE+0nsHX+h6FbPiGKc0Do1r760H3tMXxzyUWcdfzPkEf9X/CpSPUakM3etuYrwRv9bYWpWOtRvouvlZp329sKeXkfu+3x7D5cYfW9m+Bdtqgdas/oPHKKyq448rVOCTu4xFFE3wdcW8FwzjGpq9/zqPga9/Ht9yBF09YvziAQjni0OT8TX2ptbwloX/QeCTvtlnyvoHPmYoCHjrsT/jRSOfoJKezVP++UtkFi451at4XPw93nHrNPmBxsHH2PLaF9Iaccx77ggrfqsfP9I2/tO7LMm/jGLzu5ZSO5DFZMDH4vZfjsg24GXr+mvSvsE9+RdSU0ly72xbfk5pUt5zd/752CBLPDpEedumZN+/Xek3dhk79DN2Yey6UuP3GXtMedsmopFhdCpg1s0liEg69p5xSQHvkoYefTeVsE3Ay8ovAiBMzjXDEZFmd3olQVsQzpUrCL3icLiKkXA2Jm7QOHywPRqc8RHhZzwKPP7CasJjmv0HsE1PqismP68J8bmfAuXBQu6qRtLMQ87ziwAIUyNSkxjp5cGqFBaDwl/QTIAJ4UJ7uJA2blIHdpRBxnqJAAhTDQECWiyK9rfb6LtzPiJSnr54D53xILFJk+ruTer7nW//2519n9+fuN/YY8KePnRKEZUN9cEUBOehAV6BgUZ/iIv1OWcACCIAwikhgMcScFPt2xjfDq7PgvGOllJsqN1NNi6hch0U125AaY0OwxPx/tna67ZPDJ78mOL1GwgKOeKqZ3hrEVIkHXvPRQzDm4soI7P9LmdkG/CyVWZL1XRwY+17PLV2N/cUbqE3jk4bEgQ+pqYD5sQDvKh8FxWXIjO7j2b/QVoDR5NVX2uIY4KuHopr1iXJvrFgvn09Ghmksn0L6KDdFFTj44hU71xc8wj93+5h7rOHCbtifF0lvfofv/hHCtXjGb43z9CWAkFW2npd1guNbANert+MwllHoBz1oMgdcz7Jluxaui1ob0kCc4VHU9KKbjvEe/pfy8rmFuoqh8bhGg1822EfGxne8/Rbuf7/fHaCAIyd0R++57ts/d1XEOTy41uFCoXOZECDaygKyxusftt+wk4LFSY07FTGQydUHsqw7f2LsQ2NNogHICGAMFnj9zYmLBaIdYpCc4B3H3sdLx79LNCkZAwjJmBUG5rKcWPte/zV4VdzbWMjNZUfLwU2uRxBLp9csnmCXCEp8jmjPxicuH/7YnK55DYHJuso78ix7X2LGd5awKcndvR1XnH0G11s/8Bi4qpJHAkxfgkBhEnav9bEo2WufucHUErx8J++iVTlCG+3b+NXyp9gW+pGjppFdLjjrGrez7X1rXjlKetODCcKbiYW/KhJJgFPvZ+3iiAfU30sy/b3LaZwdZ2OFTVShZjG8RSlR3NU9mcwGYdJe2nyIwIgTMH6sfUahdXr6H3m89DpNOtmz2fnX/8Jxx99mLk8wFXhA5jQ4FHEKkVd5/EwwfhnCu8UJuPwHio7spS255JoQoMOHWEhxktjTxEAYeqrv2vUmf+K29HpND6KKF7/FNb/y1cY+OaXOH73t6ns3kFz4GiSsfcOjbuobUHGjNtkHWZsi8/TNnxJ+EkOQJi6618t07nhafQ957YkOdc+O6+CkNkveCmr/+YjzP0ft0F1hED7c5//n2EhGB/r5aSrr3gAwjRYFSx5wx8mq/9YJl5r8A5vHXFphKNf/r9Tm9YjCOIBXKarvzHElTLdP3sLnTc+7ZR++t57VBDQ/8V/pX7wseTMvqTYBRGAJ8rKn+zLL3jVG07rayulaR0/xpEv3JWM65KuOoIIwBNp9S/R8/Rb6brxackwjZNW/6SrpmL/xz5I88ghdCotq78gAvCEWfytxeQKXPXGd5ww+PHFP2ndVdu3i2Pf/BJBsVM66wgiAE+c1T8grpToe96LyS1deUrsn9xJcfjf/hFbHkUZydsKIgBPEOtX+DjCZHLMe9lrTonrx8SgtncHA9/8sqz+ggjAE8r+2406F7zy9eRXrEIZg1LqxPZeu6Zm3z+8D1urTJyzJwgiAFcuDk3sFD5bZGTbgzz2iQ8z+sC942fyfRyjlGbkp/cwdM93CQrST1+YfiSgvASGr4CcrxK4VtL4476vcPSer3AgP4uO9Tez7Pf+mMKq68HDobs+OvHs/nRx8i6C7CiIAAgzj8WQ9VWUV2zPruOR9E2UTS9FP8y1rY2sqm+m8ZNvsPnBzax6598QdvYw/KO7p3ff33tw7QYhY6GIMUmloRMPQwRAmDHjL7pRdqRv4OO9b+XB7DNpKYNTSZftlLdcX/8Br898iGUjP+GR976DVDadlARP1wrtPQTh+JAQH7en8xpDkC8SFDrEGxABEKbd7VeanKvycGYDfz7vEwybHjqcJ+PtuHvv0fw092x2p67nPe71rGxsolaJMME0ddXwHp1K0TxyiB13vJnyg5vwrVbiAaRCitdvQIUBOgxFBJ5ESEuwGcajCIip6E5+b+FXGTF95FxMrE7V3rHefl32GB8++EIKbpSYYNpaaytlcFGLqD6KSil8O6+gvMe3HMZkCfJFvJdQQDwAYXpWfzRZV+Hfu36Po0Ef3fb0xg8Qq4CcizkazOY/O36d1wz9NaO6Z1oafShliG2yldjZt5Zi+moyQS8AjXiQcnMnteY+YlshMAURAREAYTrQOOoqz8bcLaS8x6qz77za9oivjblbePnwP0zDef9klY/sKN25DSzo+RW6sqtROnuiRbh3eFdnpL6dQ0OfZ7i2kUAXx30YQQRAmKr77yNGTS8DwTLC8xqRlYz4GgiWMWp66bSDxCq8oDDA+4glvb/O4t5XJEbv6nhbPsVD6M4/he7cOvYPfoaDQ/8PNYmpRMKVukAJM51mwWAxvnXeI/K8AuNbbdd/6vv/SmkiW2bJrFezePbr8L6Ot5Vxgz/5AuBtBe/rLJ79OpbMejWRLaOU/EREAIQpmr4nUiHddoD50SNEyp9zJVftEV/zo0fotgNEU1z9E+OvMKfj2SzofQk+GkChxo39THkChcJHAyzofQlzOp5NZCsiAiIAwoWEAcbH3FL5Ki2l0Odol6vbI75uqXwV4+OzjgQ/u9vvCHSexb0vb0/5UefpTbSnA3vH4t6XE+g8Xlr8igAIU8PgqOoiP1/5HOtrmxgxAaGPTlnVFZ7QR4yYgPW1Tfx85XNUdREzhSSgUobY1ejOrSObXoq3NdQkvmqFxtsa2fRSunPriF3trJ6DIAIgnMUHcCi08txx9Hauq29mIAiJlUIBur3Gx0oxEIRc19jMHUdfi8Lh0Uw5C+89ndnrLyiHACp5DikMEgEQLuBDVp6W1WSjYd478FpeM3gnvfEBIjxVpYjw9MYHeM3gnbyn/9XkbJmIFGqqW4Deo1RAJr0QcFM7SKQU4MikF6KUzPh6oiLbgDOOwscx6a5urFOo/n3cHt/JSyp3sT9cRlV3kItHWNLaRVd8nKop0FTpadj/9xe4+p+UE5BaABEAYYrmE2jiUpnuX3oFc1/8cnZ/8F0Mbd2ELh3kGrM/mfSbzhGFBUZNNxo3TcM+PM7VLvhZkucQARABEKZoQaCCkK6bnkb+6mtZ+3/+L6Ob7mX0gXspbduCd47a3h3YoQFM4KbH1VYK5y3l+sP0djyrfeBo8mEEylCuP4zztr0zIF+nCIAwOUNsNcgsXELXhqcn5/AVdK6/mc71N7cFwrL59l+ieuwwKginZbX13mN0muHaZhbbMnoKGXylDM6WGa5txuhpPJIsXFZIEnAm7V9rbKNB4drrMflCYtpKJ+O3oxZ4T2nrRqqPbMNkckzfSF2HURkqjd0cL/8QTBHv40kISAymyPHyD6k0dmNUJnFlBBEAYfKxePfP/twJt7otDGgDSjF0z3dxzfqEDj3T86rJ8d69A5+i3tyHOk8R8D5GmSL15j72DnwKY7J4MX4RAGEKRhhFhD2z6H7qM04Y/ph3YEziAWy+D5VKT+Pqf0ICtAqI7Ag7+j9IMxpEmQ68d+2jvn7CxXubTCQyHTSjQXb0f5DIjqBVgAT/IgDCZDEG22qQX3YN4azZExNxbWOv7d1BdfejmHR2Rsptx8qBK82dbN3/hwxV7kWZHMp0gEqBMu1LCmU6UCbHUOVetu7/QyrNnVIG/CRAkoAzFf8rhW+26H7GrSilcVELFYQorfDWoQLFyP0/Ih4ZIuyZhY9nZuCHx2J0lsiN8PChd9OV38Cs4tMpZq4mbToBaNpRyo2dHK/cw0hlI0oHGJ2VpiAiAMJUcW33v/fnng9KJQM9T6gDoChtuhfM9FTZOQweNV496NEknQbbrj0h2qQYrtzPUPU+UqkujM4BYF2NVmsEZT1B2IHHj6/8yUHAk4uKkuviGIgACOdafXXAzr+9Ax2GFK9eRcf1G+i6+ZkoY2ge62d0830E2SzeTt2akpMEirwrYYiJVSr5Yn0LS0BNF9v38njnCDNduFZEc/DYeHJPoQk7ejAdeWytnAhU8g9xTeOtQgVtYYkNyniCrEsyA5IeEAEQJmIxGGVJNYaJ7/kyThlGvqNwmQ4Ky5az4u3vpXnkMK2BfsKuWVOe9+fQBESkXIv7c7dwf/65HAyXALAweoybqt/ixtoPaOkUVmfwlRGKazdw1W+/ndEtP8U3kkpBlc7Suf6pNI8e5uE//m2CfBYXgYsUXTdU6F1fJjMvaSHe6A8Z3FRkdGsBFXp04MUbEAEQTqzG0OGGqesiezJrGOqYS8GVWBLtoSc+xuiOh3joD19HfuFiTCY/5WEcDk3G1ymbbt475++4L38rFgjaK/J9OfhS56t5avW7/OHA2yj6ElU0KggorL6BwuobTnnO1uAxlI9xkSHItljx5sP0rKskv5Kxt7ke5j1vmKHNBXZ9dD5RxWBSXs4KiQCI8SscKd/iax2/xpc7f5OD4dU0dEjoPLPsQX6u/Dl+xXyKdFSitPMRwlRqShV2SavxiLLp5o65n+TB7Fq6Ywc4fLt7j3IO0NxTuJWS+STvPnY7KX0EW6slU4ZO3pVwHrTmyBc+jbOadN6y+i37Kaxu4EfbJcCq/T59Ehv0PLXC6sJ+tn1gCbahUdpLOHAFItuA00jaN/jfs97N++b8LftSq1GE5K0jRDEYLOKTvW/hz+Z8kprpJJPS2CkaTNJqvMrHe/6Ezdm19MYRVmmsCtpHiZLrVml644jN2bV8vPuPKaRhdNsWyg8+gAqCJMOnNCoMKT/4ACP33g2mg6te1k9hTQM3pFDao4wfu2v7uscNKQprGix9+VFsXSFdw0QAntQxf8GV+KeeP+ULXa9iVhyTbgfGTmk8EHhPXxzxUGYdfzHn48miO4Ujux5NxtXYm1rNDwsvosc6orN0741USI91fD//IvZmryOsHmd440/aT+bHdyBGH/gRUSmisLTFrJtHYRR0eGaF0qGHUZh18yj5JU1sQ03P6WNBBOBKwqHJ+io70uv4Stdr6LYOqwzucR+tRxGpkC4bsym3nu8UXkrelbGT/AocmjRNtmWfSkWnz+vRGqjoNA+lbyJtHKXtW5IwQSuUTqy2/PAmvA/pXFlF588vsecd6Lync2UNF7XDAEEE4MkV+2vSvsE9+RdSUwEad9ZGnq49+OPuwguwagpjvxQoLMeCJTg852upHs+xYAkah4viE0/Wfq8+aoFTZHqj9p/Ot4EoZPpakgQUAXhyonBEpNmdXknQFoSzC0Yy+ONwuIph00foo0l3/vUoinYQxfl3+lUoOtwgHtBBMP5MY5k7FaRAe6KK4fw3+JPEX1QOxPsXAXhyE01iio7yYFUKi2GyqXPlE8FZ1fgpKc941v+sZqo0KQ+rmj+lFSuKq5NGn97a8R2B4rU34F2L0u48tM6vjaBSQAtKu7LowMuJYRGAJ2cIENBiUbQ/meNzTpc8GfzRF++Z0tgvjaOu81zb3MT19R9T0sn04TMREFPSirWNn7Cq+lOijnn0Pu3ZoFRyNiEIQSm6f/ZWMn0FSo+mGH0kDwXw9swq4K2CAow+kqe8M4vJOLwXP+BKQ+oALjgE8FgCbqp9my91vOqcLrnxjpYO2FC7m6yvMqqmNv3X43nd0HvZnf4UNd1LzsXtHQc1/r60d+1x44O8bvC9eOdQmSz7P/r+04tLOoNtxez9tzmsWfIYYc7i68lW4MlHAbxTqKwnGjXs/cycdi+DGNkGuAJ/vz+6ZZWkby4QhybnK7xz7qe4p3ALvXF02pAg8HHbIAf48MEXUHCjxARTGv1lMRQp83B6A++e8w8cDReQcicUPQZaCubEh/nzI7/D6sZGyroL41vYev304pTNoQJFXNEUV9ZY9eZDpGdH0OJEJaABUtA8GvDo3y9m9NEMJqyhwqy0DhcBeLKGAckA0LrOc8fcf2ZLdi3dlqTjLx5Uci6vpBXddoj39L+Wlc0t1HXunKPCzhx/K1rNiLyvUSou5j8LL+en2WcyYJYB0Gf3sKF6Ny8q/Rud8XHqOo9pr9JKn75H4FhZstJgG5qwI2bOc4fpWVsh29sCoD6YZvjBIse+20u9v07YnSW7+GqqOx5ChSkRARGAJ6sXYEj7GhXdxSd638EPCi+motO4tmOc9pbr6z/g9sH3s7K5hbLunJLrP2ahrtmgeO31RPUGjYfuo5BVNDM9lFKzwENHdJysq1LXBSKVQk/ytZQGFytsXWMyjqAYJwNHS4qoFKOokF2yiJXv+gd0OsPW1/8yOp0RARABeHKHAoGPyPoae1PXsi3zVI4Fiym646xq3s+19a145amr/NSNH1BBQOv4MVa846+Z86Jf5cCnP8LxH/430aG9UCslHbwzRZwOUS6aemSuQCmPdwrvNa5Rx+QyZBctoudZv8Dcl7yKVE8f3loe+t2XU9p0HzpfSLofC1cEkgScRjQOqwJKuouF0W6WtraPFwbFKkVd5/FwQcafKI3DZHNkFl2FyRe46rfeypLXvZnavl00Dh9EZ7OM/Ph7HLrro+hCceoG6RnP7CvjWPFH76Z4w43klixvtzBPGp/oMKTvf/wyI/ffg1FamoiKADyJXSo8xluaKktd5doDNXy7O4+78Dy5UrioRap3Nh3XrR/fz1dBQH7FKvIrVgEw9P1v4m3itl+oQSpjiEaGsI06+eWrkrbm1qK0RofJT6j3ludx4BOLiEaGk4NGEgpcIYuWMENC4DBYjI8x2Gka90XSX7DVJLdiFUFH13hIAB6cwzuLb7UobfwJOp3BT4c77jw6neHIl/4dW6+hlEo6HLdbm3nnCHtm0fOM52BrlTMmGQURAGEaPAAfRRTXrE+89HEDV0lPAm2oH9pHo/9A0odwGtr1eJ+EHPW9Oxm574ePe90TzH3pqwnyxSl3OBJEAITzCcyDgNzSFWN2f9JNiVGWH9pEXB5NZg9M5yt7z7GvfaHdM/DECyudTDvKL1tJx4afwdaq0/7aggiAoJJhI6muXjquf8p4SPB4avt2JV1+prEyz1tHkM8zct8PqO3ZMW70J6kDKMXs578k+bukAEQAhOn2/jW21SR71XLCvrnjIcH47cbgnUs6/qRS0zxtyKNMSDw8yLGvfv6E0Z/kBQD0PP1WcouXYluN8ztRJIgACOerABrfalG8/inJCmztxBUYiAaOUN+3G5NKT/tUH+8sOl9g8Ltfw1bL4+PNxnMT1mLyRXp//oVJGCDJQBEAYZrjf63IXbXiNPF5YuylBx+gNTKICsPpd8O9x6Qy1PbvYeie77ZFwZ3sogDQ9wu/SFjokGSgCIAwrfZnLUGxk+J16ye43WPaAFDbuwviGTyZp5LXPfa1LzB2zuHkMMA7R375KkkGigAI0+3+u1aTzILFZBctOzX+b4tBedum9uo/M1k4by0ml6e08SdUdz9y+mQg7WSgl2SgCIAwTfavcc0mhTXrksKf02Tg49ERarsfQc9A/D/hvZiAqFJi4OtfmpB/OFmIep5+K9mFV7WTgfIzEwEQLjz+V9C59sa2zfmT7D+5Xn5kC63jx9AzfCzXu8QLGPzOf2FrZ04Gzn7hS3H12sRQRRABEKaAc+hsjuxVy9srrXqc2w2VbVtxzYuw4p6cDPzhWZKBz/tFwq4evI2QbkEiAMKUfW6VxP9z5pNfds0Z4//StgdOnAuY8fcEShuOffULifFrNf66Y3mB7OKldN70DGy1ijLyUxMBEKYc/9tmk/w1a9DZXDv+P6lJn1K4Ro3G/n2ocGbj/3EnwFqCQpGRe79P+aFNyalD5yd4LN5a+p73YmR8sAiAcOGBN53rbj4l/qdtdNWdD9PsP4BJpcb/dnE8kxYDX//ihPDAO4cKApQxzLr1BRSv39AuDJKfmwiAMIWQ26NTabJjBUAnuf/jCcDtW4lrNbiI++7eOUwux9D3v0U0fHzcG1Fa0zxyiIFvfZlD//oRdCaUjYDLFGkIcgXE/z5qkeqdQ+Hq1e0/nRT/t6+XHtyYxNkXsxGH9+hUhkb/AY7/99eZ95JXUd+3i4N3fYShH36L5sAwthYRZAvobC7xDHTSYkwQARDOy/6T+D+3fCVBV/f4nv8JH07j45j6Y7vRYWpiHH5RNMChg4Dj3/kvws5u9nzgz6gfPIrJdJGbnyc7v4UyEa1hS+1QGlsPMHl78lQyQQRAOKsHEMd0rLup3f4rTrb52iKgtKa+fw+Ng49NWwOQSeEcOpunsm0LOzb/GNtKk1/azeJf7qfnhhJBhwUNvqmo9ac5+J+9DPywE5N1SR5TREAEQDj7CqvCkOLqdePjvMZvszHeQWX7FuLSKGFX98QTghdTp7TDUaTz2hrX/P4e0n0x1IFmOzWgPflFDa558yE6VtbZ86m56JTsDogACOeMs1Umx56P3UnwmU+itKbjunV0rb+JzvXJrkBpy08nMdJ7RpwUXKRJdTVZ9fv7SXXH+NJJI8XG3lYTfEMx78VDxCXDvs/OJixa2SUUARBO612jUR5y1NEP/Tfexjg0R//78+zP9tD5lJ9l2W+/lfrBfe1y3EtkSQpcS7HkVwdI9cX4UYUKTuPba1DewwgsvO04gw8Uqe7PoNNOJguLAAgTjd+Q8TUAtmdu4JHum6kEsyjY41zb3Miq+mbqP/46D+7cjvYOnclOTwfgqRh/pEj3RvSsK0MdlPFnvb+3CtXhmXVTidKuLCbjx4eaCiIAT3oshrwrcyi1nI/2vpONuWcRKY1ToD2E3vGU2vf5rdRfsqD2CFXdgblEG+1KgY0U2fktgoJNBomey5aVBwu5JU104EHGiosACCfc/pyrsCOzjj+b90+MmD6KzpP1dnwL0KO5N/9sHs2s4b39r2dlcws1ctM2e2Aq6NAlk4Mn0Ys0SQLKNsClROqzLiM8ioCYiunkb2d/iLLuo9PGOBQWg1UBFoND0WljyrqPv519J2XdQUB8SdxoT7Ir2RoJ8U11fr8or0BBayjAO514BIIIgKz+hpwr8x9dt7M3tZSii4nV6Z20WAUUXcze1FL+o+t2cq6Mw1yKN41OOWqHUtSPpOB8mxFrGN2WFwdABEA48WVY6qrAxuwtZLwnPkdcHytNxns2Zm+hrgqTHgE+bXkA7bFNzYGvzIJUe4U/g2H7WKEKnuqjGQbu7STIWbyVHIAIgLj/BD6iZHoYCJYSTNhAP6PpEaAYCJZSMj0EPro0YYBThDnHwD2d9H+1G9Xrx7P93tG+qMT4i56oHLDz4/PxkUKJ+39JkSSgMD0i4MFkHHs+PZ+oHLLwRQPoTg9jncG1Bw3lR7Ls/vg8KvsyBHlZ/UUAhPZa7olVSIcdoi/ey4hZizlnSt0TA33xXjrsELEKUZcyqFYK5Ws89plehjd30XvjCPnFdVTK0xoKGd2W4/hPithIi/GLAAiPx2HI+hE21O/mwcwN5J0lOkseIPCOUR2woX43WV9hVPViuHTDOHwck12ygmhkgOEHjjC8pYDJdKE0uKbDK0WqSxFkxPhFAIRT0FhqusgvjXycu/O3cShcSuEMOwGBjynrgKWtvfzSyMep6eIlSwJCcioxrla46vfeQWbhEo78x12UH9pI80g/3jnCjk7wjvqBgxCGSPpfBEA4XRhAQMGO8vZjb55QCKRwEwqBRk1Alx3g7cfeTMGOUtf5S1oI5J0jKHaQnjOP7OJlLH3TO/HOYaslvHWYQpEdf/4mqjt3EqTTl+zUovD4RUe4zL4QR00XWNnYzJ2H/ic/U/0eDeUpacNIEFDShoby3Fz9Hnf2vzKpAtSFS2r8Sc+CiLCzm/S8ReAdPo5RWhMUuwi7elAo6gf2JlOLnaz+4gEIZ8S0Q4F50T7edeS1PJpbz8OZm6joXgqufRiotom4WqGS7iIM7UXtBHaq/WtsFJGeMx+TzSV/C9o/LefaU4uGiY4PoIIAL+6/CIBw7nxAQ2VRClYOfJ/V/lsoldQLtGJNNdNFzy0vJjyyn9qeneh09hIeB1Z4G5Ndsiy57tx4r0JP0rew9thuotIw5lKdWhREAK44EVAeH0cUb/sNomoVW69hUinmrFlL17qn0vmUm9n2B6+h+uh2VCZ3Sb0AnBufWpQIUTu6bL+pxuH9uFZr3EMQRACEcy6sChtFzH/pr1Fcs/6UfqDgOc0fLz7ttmWZ+Yvbb1xPfI9A49ABsBYZEXa5eZrC5SwBeGup7Xo0MXQXtxuDWnyUzNsrXrceH0eXVASS+QBFsouWjr/v8f8DnRxQqu16GBUGXFo3RRABuLJcAHwU0Rw81jbw9uANY9qz+JIEnPf+0i2sYzsAXd2k5y0Y+9OE212rRePIIZQJJk41EkQAhHPYl1YnrZp6gmEBZK9ajk6lLlkCUCmNiyLS8xZgMrmJIUn7fdtKiWjgGEoKgEQAhMn41h4VhFQe2twWAz0hPADaSTV1Se3KO0eqZ3biDZy0wo9dr+3bRVQaRgehhAAiAMIkUgCAx7szV82lZ88jyBeTyrpLkQfQSQiQX7FqTA0mCBhA49BjuOh8mgUKIgDChBVUhSkahw9gq5XEwNtGNbbPnp47H5PLn1UkZtpL0UFIesGiCZ5J+0YAWgPH8HE8nrcQRACE8w0BtMbVa2eJndX44M2L7wEkRT86mzuxBXiykbe3A2v7dqKM7ACIAAiTNzFtsLUqzSOHJ8TVY96AyRfIzF+Ej1oTpgZfrBDFxxFBR1dSBQioCVuASXjQOLQfHYgAiAAIk/cAjCGulmke6z+LSGguRSJQtbcp03PmYTJZxrYpT8T/Ctuo0zzajwpD2QIUARCmssqCx9ZrE+JqYLymvnCpioGUwsUxmfmLUUE4YTT52IGf+mN7iEsjyVBTsX8RAGHSMQCu1aK+b/dJKysTxODSFQMlh4Dyy1eOKdKJm9xJZwDqtbaXIgogAiBMMgxou9rjxqUmrMBwKYuBxnYAFp/63trG3jy0HxdHyBbg5YkcBroS8gBBSOWhTSfF+xPig0tWDOSdQ2cyZOYuaFcAclKnn+S9VXfvSHYAZPUXARCmngM42xn6E8VAMWh9cbLtSuGjFqlZcyhce0NyRkFNnEzkWi0ah2UHQARAuAAHYGIxkMkXxuvtH18MFI0OPc5DmHHnBGUMu//uT2j2HwBjyF11Nbllq+h5xnMIip00jxxOEoQiACIAwhRDgPMtBho+nojCxTA27zGZkMaRo5Tv+nd8e5YR/nvotCW/dCk9tzwf32qijBYPQARAmLK3fVIxUG75NYlXoNQpxUD1x3ahMtmZj7aT4b5EJUNmtmPW0zT5BTV8BOXH8pQezVJ7bJDGZz6GzhQe1yBEEAEQJucBnFQMlFt+zRlF4qIkAhXgwMaKxb8ywLznDZHqjZP9JA9YqB5Ic/CLsxn4STdKt/BOdgAuV0SarwgXAM5dDLTuohUDOatY/pp+lrz6GKl8DGXwowpfUlCD/Pwm17z5AHOffZy4ZlBa3H8RAOFCYoCzFAO1dweUmlCJNzNvwxNXDAtvG2TuC0ZwgwosYEAZjzLJAFDfBF9VrPhf/XRdVxUREAEQLiwMOKkYyCdbgt7a8Xp7vCPdOxsdzmDDDQUu0mRmt5j/3EEogzanrz5UJxX9LbztuKQARACEC84DBCHlhzaBUugwlfQFVAqlA1Ca3IprwBhmKgmglMe2NB3X1Ah7LP4cxX1Ke2hAx/IamblNbEtLMeBliCQBryARQCe194Pf/xYjWzZS3bsLnCPVMwsdBuiZbLqZOBrkFzTby4Y6t9g40DlPpi+ifjiNSnnZDRQBECZv+w6VStE8dIDNb3g51U33kHE1QpPEBw0PLZ3FFWajvZWFVhABeKKt/jqVpnrwIMVoM7prAZuyN7IrvIGWztAXH2JN416W1h+irnLEKpz+YaE+ie2rh9LtvON5LOUaXE3RGAhRgaz+IgDClHFe02VKfK/rlXy663d4LFyFbW/7K6Domjyz8mVeO/g+Cm6EpsqhsdOoQQqTcpQezRENGcK8TXYAzuBueKdQOU9pa47GkTQmY6Ue4DJEkoBXAFYZ8q7EfxZ/g7+Y/fccDFeR955OZ+myMZ3WAmm+3Pmr3DHvn6mYLgIi/HQGAx506GgcS3H4W71QTOoBTucIeHdCGA5+ZdYlm1kqiABc+Ss/hoItsSn7TO6c/ZcUnSPjHQ6FxWBVgFUGD/TFEQ9m1/KBvjtJ+cb0CkB7VQ8KloNf6eXIV7vQvR4MYMFbhbcKHKg0qLxn18fmMfJQniAnq78IgDA1lMcpw2e7fxcFaDzuDF9bpEK6Y8t9uVv4ae7nyLsyDjP9Pxrj2f3JeTz2qdm0qgEUQXV6VIeHHFQPp3nkzgX0f6dbjF9yAMLUvW5N2jU4FC5jR/opZBzYc2q2xyq4P/ccfqb6zWn3AvDJsmFSnv2f7+PoDzrpvKZObkEDHyvK+7KUH80SVwPCghi/CIBwAbamCH2LI+FCqiZNznncOQzaK40BDoSLiUmhcDPxxvBA2BETlwIGftiJc50olZQEm4wjyMdi/CIAwnSIQOBjJltKH/po5t+bVajAE4Txid0Ar/AOMX7JAQgXHP7jaKk0C6M9dNgKVoE6x/67whEDy5s7CGniZ/or9omxjyUBJeMvAiBMmwB4WjrN7OggN9a+RUUrjLdnvb9Dk/MxT6/+F02VmZkQQBABEC7SF+Q9kUrx8uEP0xMPUtMBgY9P8QQ0DuMtw0Zz28gnWdncTF3lp78iUBABEC5uGNDUWRZGu3lP/+0U3AAjJsAqhcajx/rvK83xIOAlI3fxuqG/pKI7MFj5AIWz/75+dMsqqdC+ArAY8q7ModRy/r3rd9mYfy6jugOrIOMiFkY7efHoP/Oc8udoqRQefc58gSCIAFxBOAxpXyf0LY4FCziYWkakUnTHx1kc7SLrylR053g+QBDOhWwDXlHxmqWlMjR1lk47SF+tP8n6q4CWylDS3eL2CyIAT/ScgPIQq5BIpcdXe4UT4xdEAJ48QuBRYvDCBXuVgiCIAAiCIAIgCIIIgCAIIgCCIIgACILwxES2ASctmTLk7rLGSSMCEYCZwnt0rSI/sMvZ/tPZizIhWQTgSWj8Kghtzy/84k6dylicl1l3l813A2iFazXM4Le/erWPIyMiIAIwfSiFcg7ClL36j973IFo3kPzJZbf441xm8O5vL1NRy3itkVFEIgDTvtQ0jhzKZOYvwrUaWjTg8rF9ncq4xpFDGeQUpAjADLoCmEJHC4h0KiPWf5mpgCl0yAxyEYCZif+9UqhWI3j4jb/2DG0C6/HyS7uspFl5Z2NDqxF4pcT9FwGY/jyAd1bXdj08R35cl/F3FIayCyACMHPrjE9lxPova29N6gBEAOQHJgjnhSSyBEEEQBAEEQBBEEQABEEQARAEQQRAEAQRAEEQRAAEQRABEARBBEAQBBEAQRBEAARBEAEQBEEEQBAEEQBBEEQABEEQARAEQQRAEAQRAEEQRAAEQbg0/H+zVG9jEMWjSgAAAABJRU5ErkJggg==';
+(async()=>{try{DK=window.claude&&window.claude.use?await window.claude.use('desktop'):null}catch(e){DK=null}if(!DK)return;
+ if(DK.fs){$('#b-csvd').hidden=false;DK.app.dock.setIcon(ICON).catch(()=>{});DK.window.setOptions({width:1440,height:960,minWidth:900,minHeight:600}).catch(()=>{});return}
+ const b=$('#b-inst');const offer=st=>{if(st==='opened'||st==='cancelled')return;const open=st==='installed'&&DK.install.open;if(open||st==='available'){b.hidden=false;b.textContent=open?'Apri l\u2019app':'Installa come app';b.onclick=()=>DK.install[open?'open':'request']().then(offer,()=>{})}else b.hidden=true};
+ offer(await DK.install.state().catch(()=>'unavailable'))})();
+showSet();renderPts();renderEvs();calInfo();updFrame();
+}
+</script>
+</body>
+</html>
