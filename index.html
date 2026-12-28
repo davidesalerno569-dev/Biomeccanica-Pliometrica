@@ -142,7 +142,7 @@ header .hb button,header .hb .btn{min-height:40px}
 .bar .det{margin-left:6px}.bar .undo{padding:0 12px 0 10px}
 #tl{height:40px}
 .status:empty{display:none}
-.vtop{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-start}.vtop .stage{flex:1 1 auto;margin:0}.sum{flex:1 1 300px}.sum .figs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.vtop{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-start}.vtop .stage{flex:1 1 auto;margin:0 auto}.sum{margin-top:16px}.sum .figs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .sum h2{font-size:clamp(24px,2.6vw,32px)}
 .sum .figs{margin-top:12px}.sum #r-warn .warnbox{margin-top:10px}
 .sum .sub{color:var(--mut);font-size:14px;margin:10px 0 0}
@@ -183,12 +183,6 @@ details.more>div,details.more>.row{margin-top:8px}
     <div class="hb"><label class="btn pri" for="file">Scegli un video</label><button id="b-demo2">Prova con dati di esempio</button></div></div>
    </div>
   </div>
-  <div class="sum">
-   <h2 id="r-title">Carica un video per vedere i risultati</h2>
-   <div id="r-warn"></div>
-   <div class="figs" id="figs"></div>
-   <p class="sub" id="r-sub">Ogni valore riporta il metodo di calcolo. I valori dal baricentro richiedono punti e calibrazione; quelli dal tempo di volo solo stacco, atterraggio e fps.</p>
-  </div>
   </div>
   <input type="file" id="file" accept="video/*" hidden>
   <div class="bar">
@@ -206,6 +200,12 @@ details.more>div,details.more>.row{margin-top:8px}
   <canvas id="tl" aria-label="Linea del tempo: fasi di volo, eventi e fotogrammi annotati"></canvas>
   <div class="status" id="status"></div>
   <div class="prog" id="prog"><i></i></div>
+  <div class="sum">
+   <h2 id="r-title">Carica un video per vedere i risultati</h2>
+   <div id="r-warn"></div>
+   <div class="figs" id="figs"></div>
+   <p class="sub" id="r-sub">Ogni valore riporta il metodo di calcolo. I valori dal baricentro richiedono punti e calibrazione; quelli dal tempo di volo solo stacco, atterraggio e fps.</p>
+  </div>
  </section>
 
  <aside class="panel">
