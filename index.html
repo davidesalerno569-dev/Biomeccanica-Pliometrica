@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#c63f28">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -25,6 +25,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+html,body,*{touch-action:manipulation}.stage,.stage canvas{touch-action:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:700}
 .wrap{max-width:1360px;margin:0 auto;padding:0 20px}
@@ -162,6 +163,7 @@ details.more>div,details.more>.row{margin-top:8px}
 @media(max-width:1040px){.work{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}:root{--sh:62vh}}
 @media(max-width:700px){:root{--sh:52vh}header h1{font-size:22px}.bar .info{order:9;width:100%;margin:0}.bar .det{margin-left:auto}}
 </style>
+<script>document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturestart',e=>e.preventDefault())</script>
 </head>
 <body>
 <header><div class="wrap">
