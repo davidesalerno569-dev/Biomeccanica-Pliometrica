@@ -14,7 +14,7 @@
 <meta name="claude:search" content="Laboratorio di analisi video per salti pliometrici: carichi un video, i punti del corpo (testa, spalle, gomiti, polsi, anche, ginocchia, caviglie) vengono rilevati in automatico o posizionati a mano e il baricentro è calcolato con il modello segmentale. Calcola altezza del salto, tempi di volo e contatto, RSI, velocità, forze, potenze, rigidità e angoli articolari con grafici. Simile a un software di video-analisi sportiva tipo cinematica 2D per CMJ, squat jump e drop jump.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#111316);--ink:light-dark(#15171a,#eceef0);--mut:light-dark(#596069,#9ea5ad);
@@ -287,14 +287,68 @@ kbd{font:600 12px var(--ff);background:var(--card2);border:0;border-radius:6px;p
 .boot .bb{height:4px;background:#2c2c2e;border-radius:980px;overflow:hidden}.boot .bb i{display:block;height:100%;width:0;background:var(--acc);border-radius:980px;transition:width .3s var(--spring)}
 @media(prefers-reduced-motion:reduce){.tp.enter,.mdl,.mdl .box,.vcol>*,.panel,.appic.big,.boot h2,.boot li{animation:none!important}.work,.panel,.tabs .ink{transition:none!important}}
 @media(max-width:700px){.appic{width:36px;height:36px;border-radius:9px}header h1{font-size:18px}}
+
+/* ===== pagina iniziale: nero e oro ===== */
+:root{--gold1:#f6dc8a;--gold2:#d4a640;--gold3:#8f6a1c;--serif:'Cinzel','Trajan Pro','Times New Roman',serif;--serif2:'Cormorant Garamond','Garamond','Georgia',serif}
+.home{position:fixed;inset:0;z-index:60;background:#000;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:max(6vh,env(safe-area-inset-top)) 20px 40px;animation:hIn .7s var(--spring) both}
+.home::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60vw 40vh at 50% 0%,#d4a6401f,transparent 70%),radial-gradient(40vw 30vh at 50% 100%,#d4a6400d,transparent 70%)}
+.home::after{content:"";position:fixed;inset:14px;border:1px solid #d4a64033;border-radius:28px;pointer-events:none}
+.home.out{animation:hOut .38s ease both}
+@keyframes hIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}@keyframes hOut{to{opacity:0;transform:scale(.98)}}
+.hw{position:relative;width:min(860px,100%);text-align:center;display:flex;flex-direction:column;align-items:center}
+.emb{width:104px;height:104px;margin-top:2vh;filter:drop-shadow(0 0 24px #d4a64040);animation:pop .9s var(--spring) both}
+.eyb{margin:22px 0 0;font:600 12px var(--serif);letter-spacing:.42em;text-transform:uppercase;color:#bfa36a;padding-left:.42em}
+.home h1{margin:6px 0 0;font:600 clamp(40px,8vw,68px)/1.05 var(--serif);letter-spacing:.08em;background:linear-gradient(180deg,var(--gold1),var(--gold2) 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rule{display:flex;align-items:center;gap:12px;margin:16px 0 4px;color:var(--gold2)}.rule i{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}.rule i:last-child{transform:scaleX(-1)}.rule b{font-size:9px}
+.hs{margin:8px 0 30px;font:italic 500 clamp(20px,3.4vw,26px) var(--serif2);color:#e8dcc0;letter-spacing:.01em}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;width:100%}
+.hg.ex{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.hc{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 26px 30px;border-radius:24px;background:linear-gradient(180deg,#0e0c08,#050505);border:1px solid #d4a64047;box-shadow:inset 0 1px 0 #f6dc8a14;transition:transform .5s var(--spring),border-color .3s,box-shadow .4s;text-align:center;animation:cIn .7s var(--spring) both}
+.hc:nth-child(2){animation-delay:.08s}.hc:nth-child(3){animation-delay:.14s}.hc:nth-child(4){animation-delay:.2s}
+@keyframes cIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hc:hover,.hc:focus-visible{border-color:#e5b84bb3;box-shadow:0 0 0 1px #e5b84b33,0 18px 50px #d4a6401f,inset 0 1px 0 #f6dc8a26;transform:translateY(-3px)}
+.hc:active{transform:scale(.98)}
+.hc,.hc:hover,.hc:focus-visible,.hc:active{background:linear-gradient(180deg,#0e0c08,#050505)!important;-webkit-tap-highlight-color:transparent}
+@media (hover:none){.hc:hover{transform:none;border-color:#d4a64047;box-shadow:inset 0 1px 0 #f6dc8a14}}
+@media (max-width:640px){.home::after{display:none}.hg.ex{grid-template-columns:1fr 1fr;gap:12px}.hc.sm{padding:20px 12px 18px;gap:8px}.hc.sm b{font-size:14px;letter-spacing:.06em}.hc.sm small{font-size:14px}.hc{padding:26px 20px 24px}.emb{width:84px;height:84px}}
+.hc .hi{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:none!important;border:1px solid #d4a64080;box-shadow:inset 0 0 18px #d4a6401a}
+.hc .hi svg *{stroke:#e5b84b!important}.hc .hi svg circle,.hc .hi svg rect{fill:#e5b84b!important;stroke:none!important}
+.hc b{font:600 clamp(19px,2.6vw,23px) var(--serif);letter-spacing:.1em;text-transform:uppercase;color:#f3e3b5}
+.hc small{font:500 18px/1.35 var(--serif2);color:#a99c80;max-width:34ch}
+.hc.sm{padding:26px 18px 22px}.hc.sm b{font-size:17px}.hc.sm small{font-size:16px}
+.hc .no{font:500 13px var(--serif);letter-spacing:.2em;color:var(--gold2);border-bottom:1px solid #d4a64066;padding:0 4px 4px}
+.hback{all:unset;cursor:pointer;margin-top:26px;font:600 13px var(--serif);letter-spacing:.24em;text-transform:uppercase;color:#d4a640;padding:10px 18px;border-radius:980px;border:1px solid #d4a64055}.hback:hover{background:#d4a64014}
+.hft{margin:44px 0 0;font:500 11px var(--serif);letter-spacing:.3em;text-transform:uppercase;color:#6f6450}
+/* ===== modalità ===== */
+body:not(.m-lift) .lift-only{display:none!important}body.m-lift .jump-only{display:none!important}body:not(.t-squat) .sq-only{display:none!important}
+.trk{display:grid;gap:8px;margin:6px 0}
+/* profondità squat */
+.dr{display:grid;gap:8px}.dr .lb{font-size:15px}.drs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;border-radius:980px;overflow:hidden}
+.drs i{font:700 13px var(--ff);font-style:normal;text-align:center;padding:7px 0;background:#2c2c2e;color:#8e8e93;transition:.4s}.drs i.on{background:linear-gradient(180deg,#f6d77c,#e5b84b);color:#1f1600}.drs i.tg:not(.on){box-shadow:inset 0 0 0 2px #e5b84b;color:#e5b84b}
+.drr{display:flex;flex-wrap:wrap;gap:6px}.drr span{font-size:13px;padding:3px 10px;border-radius:980px;background:#2c2c2e}
+.tgok{margin:2px 0;font-weight:600}.tgok.ok{color:#30d158}.tgok.no{color:#ff9f0a}
+tr.best td{color:#f6d77c}
+/* fotocamera */
+.mdl.cam{padding:max(10px,env(safe-area-inset-top)) 10px 10px;align-items:center}
+.camb{width:min(980px,100%)!important;background:#000!important}
+.cv{position:relative;background:#000;aspect-ratio:16/9;max-height:78vh;width:100%}
+.cv video{width:100%;height:100%;object-fit:contain;display:block}
+.guide{position:absolute;inset:6% 30%;border:1.5px dashed #e5b84b88;border-radius:22px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}.guide span{font-size:12px;color:#e5b84b;background:#000a;padding:4px 10px;border-radius:980px;margin-bottom:-12px}
+.cd{position:absolute;inset:0;display:grid;place-items:center;font:700 140px var(--ff);color:#fff;text-shadow:0 0 30px #000;pointer-events:none}.cd.go{animation:cdp 1s ease both}@keyframes cdp{from{transform:scale(1.4);opacity:0}30%{opacity:1;transform:scale(1)}to{opacity:0}}
+.ctop,.cbot{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;gap:10px}.ctop{top:0;background:linear-gradient(#000a,transparent)}.cbot{bottom:0;background:linear-gradient(transparent,#000a)}
+.ctop button{width:40px;height:40px;border-radius:50%;padding:0;display:grid;place-items:center;background:#ffffff26;border:0;color:#fff}#cam-info{font-size:13px;color:#ddd}
+.tg{font-size:13px;display:flex;gap:6px;align-items:center;color:#fff;min-width:96px}
+.rec{width:72px;height:72px;border-radius:50%;padding:0;border:4px solid #fff;background:transparent;display:grid;place-items:center}.rec i{width:54px;height:54px;border-radius:50%;background:#ff3b30;transition:all .3s var(--spring)}.rec.on i{width:26px;height:26px;border-radius:7px}
+#cam-t{min-width:96px;text-align:right;font:600 15px var(--ff);font-variant-numeric:tabular-nums;color:#fff}#cam-t.on{color:#ff453a}
+#cam-tip{padding:12px 16px;margin:0}
 </style>
 <script>document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturestart',e=>e.preventDefault())</script>
 </head>
 <body>
 <header><div class="wrap">
  <div class="brand"><div class="appic" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="17" cy="6.5" r="3" fill="#fff"/><path d="M15.5 11.5 11 17l4 3-2 7M15.5 11.5l3.5 5 4.5-1M13 14.5l-4.5 1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
- <div><h1>Biomeccanica pliometrica</h1><p class="sys"><i></i><span id="sys-st">pronto</span></p></div></div>
- <div class="hb"><button id="b-inst" class="pri" hidden>Installa come app</button><label class="btn pri" for="file">Carica video</label><button id="b-pan" class="pan" title="Nascondi o mostra il pannello (P)" aria-label="Nascondi o mostra il pannello comandi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 4v16" stroke="currentColor" stroke-width="2"/></svg></button><button id="b-cmd" class="cmdb" title="Comandi (Ctrl+K)" aria-label="Apri i comandi"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Comandi</span><kbd>Ctrl K</kbd></button></div>
+ <div><h1>Biomeccanica</h1><p class="sys"><i></i><span id="mode-l">Balzi</span> · <span id="sys-st">pronto</span></p></div></div>
+ <div class="hb"><button id="b-home" class="ico" title="Pagina iniziale" aria-label="Pagina iniziale"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="b-inst" class="pri" hidden>Installa come app</button><button id="b-cam" class="ico" title="Registra con la fotocamera" aria-label="Registra con la fotocamera"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><label class="btn pri" for="file">Carica video</label><button id="b-pan" class="pan" title="Nascondi o mostra il pannello (P)" aria-label="Nascondi o mostra il pannello comandi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 4v16" stroke="currentColor" stroke-width="2"/></svg></button><button id="b-cmd" class="cmdb" title="Comandi (Ctrl+K)" aria-label="Apri i comandi"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Comandi</span><kbd>Ctrl K</kbd></button></div>
 </div></header>
 
 <main class="wrap work">
@@ -308,8 +362,8 @@ kbd{font:600 12px var(--ff);background:var(--card2);border:0;border-radius:6px;p
    <div class="hud" aria-hidden="true"><div class="ro" id="hud-ro"></div></div>
    <div class="empty" id="empty">
     <svg viewBox="0 0 160 260" aria-hidden="true"><g stroke="#e9ecef" stroke-width="5" stroke-linecap="round" fill="none"><path d="M80 52 L80 120 M58 58 L102 58 M58 58 L40 92 L30 124 M102 58 L124 30 L132 6 M66 122 L94 122 M66 122 L54 172 L60 224 M94 122 L112 166 L104 214"/></g><g stroke="#0e1013" stroke-width="3"><circle cx="80" cy="30" r="9" fill="#e9ecef"/><circle cx="58" cy="58" r="7" fill="#1f5fff"/><circle cx="102" cy="58" r="7" fill="#e0442f"/><circle cx="40" cy="92" r="7" fill="#1f5fff"/><circle cx="124" cy="30" r="7" fill="#e0442f"/><circle cx="30" cy="124" r="7" fill="#1f5fff"/><circle cx="132" cy="6" r="6" fill="#e0442f"/><circle cx="66" cy="122" r="7" fill="#1f5fff"/><circle cx="94" cy="122" r="7" fill="#e0442f"/><circle cx="54" cy="172" r="7" fill="#1f5fff"/><circle cx="112" cy="166" r="7" fill="#e0442f"/><circle cx="60" cy="224" r="7" fill="#1f5fff"/><circle cx="104" cy="214" r="7" fill="#e0442f"/><circle cx="80" cy="100" r="9" fill="#ff62cb"/></g><path d="M10 252 H150" stroke="#596069" stroke-width="3"/></svg>
-    <div><h2>Trascina qui il video del salto</h2><p>Countermovement jump, squat jump, drop jump, salti ripetuti o salto in lungo. Ripresa laterale, camera ferma, atleta intero nell'inquadratura.</p>
-    <div class="hb"><label class="btn pri" for="file">Scegli un video</label></div></div>
+    <div><h2 id="e-h">Trascina qui il video del salto</h2><p id="e-p">Countermovement jump, squat jump, drop jump, salti ripetuti o salto in lungo. Ripresa laterale, camera ferma, atleta intero nell'inquadratura.</p>
+    <div class="hb"><label class="btn pri" for="file">Scegli un video</label><button id="b-cam2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Registra ora</button></div></div>
    </div>
   </div>
   </div>
@@ -336,7 +390,7 @@ kbd{font:600 12px var(--ff);background:var(--card2);border:0;border-radius:6px;p
    <div class="qual" id="qual"></div>
    <div class="figs" id="figs"></div>
    <div class="norm" id="norm"></div>
-   <div class="row shr" id="shr" hidden><button id="b-card" class="pri">Condividi scheda risultati</button><button id="b-vidx">Salva video con scheletro</button></div>
+   <div class="row shr" id="shr" hidden><button id="b-card" class="pri">Condividi scheda risultati</button><button id="b-vidx">Salva video con scheletro</button><button id="b-vrec" hidden>Salva il video registrato</button></div>
    <div class="tech" id="tech"></div>
    <p class="sub" id="r-sub">Ogni valore riporta il metodo di calcolo. I valori dal baricentro richiedono punti e calibrazione; quelli dal tempo di volo solo stacco, atterraggio e fps.</p>
   </div>
@@ -366,9 +420,11 @@ kbd{font:600 12px var(--ff);background:var(--card2);border:0;border-radius:6px;p
    <h3 class="ph">La prova</h3>
    <div class="g2">
     <label>Tipo di salto<select id="s-type"><option value="cmj">Countermovement jump</option><option value="sj">Squat jump</option><option value="dj">Drop jump</option><option value="hop">Salti ripetuti</option><option value="long">Salto in lungo da fermo</option></select></label>
-    <label>Braccia<select id="s-arms"><option value="free">Con slancio delle braccia</option><option value="hips">Mani sui fianchi</option></select></label>
-    <label>Vista della camera<select id="s-view"><option value="sag">Laterale</option><option value="front">Frontale</option></select></label>
-    <label>Altezza box drop (m)<input type="number" id="s-box" min="0" max="1.5" step="0.01"></label>
+    <label class="jump-only">Braccia<select id="s-arms"><option value="free">Con slancio delle braccia</option><option value="hips">Mani sui fianchi</option></select></label>
+    <label>Vista della camera<select id="s-view"><option value="sag">Laterale</option><option value="front">Frontale</option><option value="back">Da dietro</option></select></label>
+    <label class="lift-only">Carico sul bilanciere (kg)<input type="number" id="s-load" min="0" max="600" step="0.5" placeholder="bilanciere + dischi"></label>
+    <label class="sq-only">Profondità che volevi<select id="s-sqt"><option value="auto">Riconosci da sola</option><option value="1">1/8 di squat</option><option value="2">1/4 di squat</option><option value="3">1/2 squat</option><option value="4">Squat completo</option></select></label>
+    <label class="jump-only">Altezza box drop (m)<input type="number" id="s-box" min="0" max="1.5" step="0.01"></label>
     <label>Fps del file<input type="number" id="s-ffps" min="1" max="1000" step="0.01"></label>
     <label>Fps reali di ripresa<input type="number" id="s-fps" min="1" max="2000" step="0.01"></label>
     <label>Filtro passa-basso (Hz, 0 = off)<input type="number" id="s-fc" min="0" max="50" step="0.5"></label>
@@ -377,6 +433,7 @@ kbd{font:600 12px var(--ff);background:var(--card2);border:0;border-radius:6px;p
   </div>
   <div class="tp" id="tp-punti">
    <p class="hint">Scegli un punto e tocca il video per metterlo; trascinalo per correggerlo. Per ingrandire il video usa i pulsanti <b>+</b> e <b>−</b> in alto sul video, due dita sul telefono o la rotellina del mouse; da ingrandito trascina per spostarti. Mentre sposti un punto compare una lente.</p>
+   <div class="lift-only trk"><p class="hint"><b>Bilanciere:</b> scegli «Bilanciere» qui sotto e tocca il centro del disco su un fotogramma. L'app lo segue da sola in tutto il video.</p><button id="b-track" class="pri">Segui il bilanciere</button></div>
    <button id="b-nextq">Prossimo fotogramma da controllare</button>
    <div class="pts" id="pts"></div>
    <div class="row"><button id="b-copy">Copia dal precedente</button><button id="b-interp">Interpola mancanti</button></div>
@@ -394,6 +451,7 @@ kbd{font:600 12px var(--ff);background:var(--card2);border:0;border-radius:6px;p
    <p class="hint" id="cal-info">Serve per convertire i pixel in metri. Traccia un oggetto di lunghezza nota sul piano del salto, oppure usa la statura con l'atleta in piedi.</p>
    <div class="g2"><label>Lunghezza riferimento (m)<input type="number" id="c-len" min="0.05" step="0.01" value="1"></label>
    <button id="b-cal" style="align-self:end">Traccia riferimento</button></div>
+   <button id="b-plate" class="lift-only">Usa il disco del bilanciere (45 cm)</button>
    <button id="b-calh">Usa la statura sul fotogramma corrente</button>
   </div>
   <div class="tp" id="tp-hist"><div id="hist"></div></div>
@@ -439,15 +497,41 @@ kbd{font:600 12px var(--ff);background:var(--card2);border:0;border-radius:6px;p
 <dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Annulla</dd><dt><kbd>1</kbd>…<kbd>5</kbd></dt><dd>Cambia scheda</dd><dt><kbd>P</kbd></dt><dd>Nascondi / mostra il pannello</dd>
 <dt><kbd>T</kbd></dt><dd>Scia del movimento</dd><dt><kbd>V</kbd></dt><dd>Freccia della velocità</dd><dt><kbd>S</kbd> <kbd>B</kbd> <kbd>L</kbd></dt><dd>Vai a stacco, punto più basso, atterraggio</dd><dt><kbd>?</kbd></dt><dd>Questa finestra</dd></dl><button class="pri" data-close>Ho capito</button></div></div>
 <div class="boot" id="boot" aria-hidden="true"><div class="bx"><div class="appic big"><svg viewBox="0 0 32 32"><circle cx="17" cy="6.5" r="3" fill="#fff"/><path d="M15.5 11.5 11 17l4 3-2 7M15.5 11.5l3.5 5 4.5-1M13 14.5l-4.5 1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>Biomeccanica pliometrica</h2><ul id="boot-t"></ul><div class="bb"><i id="boot-p"></i></div></div></div></div>
+<div class="home" id="home" hidden><div class="hw">
+ <svg class="emb" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8a"/><stop offset=".5" stop-color="#d4a640"/><stop offset="1" stop-color="#8f6a1c"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="none" stroke="url(#gg)" stroke-width="1.2"/><circle cx="60" cy="60" r="50" fill="none" stroke="url(#gg)" stroke-width=".6" opacity=".6"/><g fill="none" stroke="url(#gg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="64" cy="31" r="5.5" fill="url(#gg)" stroke="none"/><path d="M61 41 52 58l12 9-6 21M61 41l8 15 14-3M55 49l-13 4"/></g><path d="M30 92h60" stroke="url(#gg)" stroke-width="1" opacity=".7"/></svg>
+ <p class="eyb">Analisi del movimento</p>
+ <h1>Biomeccanica</h1><div class="rule"><i></i><b>◆</b><i></i></div><p class="hs" id="h-sub">Cosa vuoi analizzare oggi?</p>
+ <div class="hg" id="hg-main">
+  <button class="hc" data-go="jump"><span class="hi" style="background:linear-gradient(150deg,#ff6b5a,#ff2d55)"><svg viewBox="0 0 32 32" width="40" height="40"><circle cx="17" cy="6.5" r="3" fill="#fff"/><path d="M15.5 11.5 11 17l4 3-2 7M15.5 11.5l3.5 5 4.5-1M13 14.5l-4.5 1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Balzi</b><small>Countermovement jump, squat jump, drop jump, salti ripetuti, salto in lungo</small></button>
+  <button class="hc" data-go="lift"><span class="hi" style="background:linear-gradient(150deg,#f3cf6e,#c8902a)"><svg viewBox="0 0 32 32" width="40" height="40"><path d="M3 16h26" stroke="#1f1600" stroke-width="2.6" stroke-linecap="round"/><rect x="5" y="9" width="4" height="14" rx="1.5" fill="#1f1600"/><rect x="23" y="9" width="4" height="14" rx="1.5" fill="#1f1600"/><rect x="9.5" y="11" width="2.5" height="10" rx="1" fill="#1f1600"/><rect x="20" y="11" width="2.5" height="10" rx="1" fill="#1f1600"/></svg></span><b>Esercizi con bilanciere</b><small>Squat da 1/8 a completo, stacco da terra, panca piana: velocità del bilanciere, angoli e tecnica</small></button>
+ </div>
+ <div class="hg ex" id="hg-lift" hidden>
+  <button class="hc sm" data-ex="squat"><span class="no">I</span><b>Squat</b><small>1/8 · 1/4 · 1/2 · completo, angoli del ginocchio</small></button>
+  <button class="hc sm" data-ex="dead"><span class="no">II</span><b>Stacco da terra</b><small>Partenza, traiettoria del bilanciere, chiusura</small></button>
+  <button class="hc sm" data-ex="bench"><span class="no">III</span><b>Panca piana</b><small>Velocità e bilanciere dritto</small></button>
+  <button class="hc sm" data-ex="lift"><span class="no">IV</span><b>Altro esercizio</b><small>Qualsiasi alzata con bilanciere</small></button>
+ </div>
+ <button class="hback" id="h-back" hidden>‹ Indietro</button>
+ <p class="hft">Salti · Squat · Stacco · Panca — misure dal video</p>
+</div></div>
+<div class="mdl cam" id="m-cam" hidden><div class="box camb" role="dialog" aria-label="Registra un video">
+ <div class="cv"><video id="cam-v" playsinline muted autoplay></video><div class="guide"><span>Atleta intero dentro il riquadro · camera ferma</span></div><div class="cd" id="cam-cd"></div>
+  <div class="ctop"><button id="cam-x" aria-label="Chiudi">✕</button><span id="cam-info">Avvio della fotocamera…</span><button id="cam-flip" aria-label="Cambia fotocamera"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2M20 4v4h-4M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="cbot"><label class="tg"><input type="checkbox" id="cam-timer" checked> Timer 3 s</label><button id="cam-rec" class="rec" aria-label="Avvia la registrazione"><i></i></button><span id="cam-t">00:00</span></div>
+ </div>
+ <p class="hint" id="cam-tip">Appoggia il telefono, fermo, all'altezza delle anche. Per la massima precisione nei salti registra al rallentatore con la fotocamera del telefono e poi usa «Carica video».</p>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 {
 const $=s=>document.querySelector(s);
+const LIFTS=['squat','dead','bench','lift'],LIFTN={squat:'Squat',dead:'Stacco da terra',bench:'Panca piana',lift:'Esercizio con bilanciere'},JUMPS=[['cmj','Countermovement jump'],['sj','Squat jump'],['dj','Drop jump'],['hop','Salti ripetuti'],['long','Salto in lungo da fermo']];
+const SQC=['Meno di 1/8','1/8 di squat','1/4 di squat','1/2 squat','Squat completo'],SQS=['< 1/8','1/8','1/4','1/2','Completo'];
 const FF='-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif',FR='ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif';
 const vid=$('#vid'),ov=$('#ov'),stage=$('#stage'),tl=$('#tl'),slider=$('#slider');
 const g=9.81;
-const PTS=[['h','Testa','C'],['ls','Spalla sx','L'],['rs','Spalla dx','R'],['le','Gomito sx','L'],['re','Gomito dx','R'],['lw','Polso sx','L'],['rw','Polso dx','R'],['lh','Anca sx','L'],['rh','Anca dx','R'],['lk','Ginocchio sx','L'],['rk','Ginocchio dx','R'],['la','Caviglia sx','L'],['ra','Caviglia dx','R'],['lt','Punta piede sx','L',1],['rt','Punta piede dx','R',1],['com','Baricentro manuale','M',1]];
+const PTS=[['h','Testa','C'],['ls','Spalla sx','L'],['rs','Spalla dx','R'],['le','Gomito sx','L'],['re','Gomito dx','R'],['lw','Polso sx','L'],['rw','Polso dx','R'],['lh','Anca sx','L'],['rh','Anca dx','R'],['lk','Ginocchio sx','L'],['rk','Ginocchio dx','R'],['la','Caviglia sx','L'],['ra','Caviglia dx','R'],['lt','Punta piede sx','L',1],['rt','Punta piede dx','R',1],['com','Baricentro manuale','M',1],['bb','Bilanciere','B',1]];
 const MAIN=PTS.filter(p=>!p[3]).map(p=>p[0]);
 const NAME=Object.fromEntries(PTS.map(p=>[p[0],p[1]]));
 const SIDE=Object.fromEntries(PTS.map(p=>[p[0],p[2]]));
@@ -458,7 +542,8 @@ const DL={m:{h:.0694,t:.4346,tc:.4486,ua:.0271,uac:.5772,fa:.0162,fac:.4574,ha:.
 const EVT=[['onset','Inizio movimento','Inizio contromovimento o spinta'],['contact','Inizio contatto','Primo contatto a terra (drop jump, salti ripetuti)'],['low','Punto più basso','Minima altezza del baricentro prima dello stacco'],['takeoff','Stacco','Primo fotogramma in volo'],['landing','Atterraggio','Primo fotogramma a terra dopo il volo']];
 const EVS={onset:'inizio',contact:'contatto',low:'basso',takeoff:'stacco',landing:'atterr.'};
 const JOINTS=[['knee','Ginocchio (flessione)','#ff5a4a'],['hip','Anca (flessione)','#18a6d8'],['ankle','Caviglia (angolo interno)','#c98a14'],['elbow','Gomito (flessione)','#a07af0'],['shoulder','Spalla (flessione)','#17ad78'],['trunk','Tronco (inclinazione)','#e85bb8']];
-const defSet={type:'cmj',view:'sag',mass:70,stat:1.75,sex:'m',box:0.30,fps:30,fc:8,arms:'free'};
+const defSet={type:'cmj',view:'sag',mass:70,stat:1.75,sex:'m',box:0.30,fps:30,fc:8,arms:'free',load:0,sqt:'auto'};
+const isLift=t=>LIFTS.includes(t||S.set.type),FRONT=()=>S.set.view==='front'||S.set.view==='back';
 const S={name:'',size:0,demo:false,W:1280,H:720,N:0,fileFps:30,cur:0,F:[],active:'h',mode:'place',calib:{p1:null,p2:null,len:1,scale:null,how:''},ev:{},set:{...defSet}};
 let R=null,playing=false,drag=null,placed=false,undo=[],lm=null,detecting=false,stopDet=false,tsG=0,compT=0;
 const angOn={knee:true,hip:true,ankle:false,elbow:false,shoulder:false,trunk:true};
@@ -506,7 +591,7 @@ function changed(){save();draw();renderPts();schedule()}
 function schedule(){clearTimeout(compT);compT=setTimeout(compute,60)}
 
 /* ---------- settings ---------- */
-const SETF=['type','view','mass','stat','sex','box','fps','fc','arms'];
+const SETF=['type','view','mass','stat','sex','box','fps','fc','arms','load','sqt'];
 /* ---------- athletes ---------- */
 const AF=['name','birth','leg','dom','sport','role','lvl','exp','note'];
 let ATH=[],athId=null;
@@ -523,14 +608,14 @@ $('#a-sel').addEventListener('change',e=>{athId=e.target.value;athSave();athShow
 $('#a-new').onclick=()=>{const a={id:'a'+Date.now(),name:'',mass:70,stat:1.75,sex:'m'};ATH.push(a);athId=a.id;athSave();athShow();athApply();compute();$('#a-name').focus();toast('Nuovo atleta: scrivi il nome e i dati')};
 $('#a-del').onclick=e=>{const b=e.currentTarget;if(ATH.length<2){toast('Serve almeno un atleta');return}if(!b._arm){b._arm=1;b.textContent='Conferma';setTimeout(()=>{b._arm=0;b.textContent='Elimina'},3000);return}b._arm=0;b.textContent='Elimina';ATH=ATH.filter(a=>a.id!==athId);athId=ATH[0].id;athSave();athShow();athApply();compute();toast('Atleta eliminato')};
 for(const k of AF)$('#a-'+k).addEventListener('change',e=>{const a=athCur();if(!a)return;a[k]=e.target.value;athSave();if(k==='name')athShow();compute()});
-function showSet(){for(const k of SETF)$('#s-'+k).value=S.set[k]??defSet[k];$('#s-ffps').value=+(+S.fileFps).toFixed(3);$('#c-len').value=S.calib.len}
-for(const k of SETF)$('#s-'+k).addEventListener('change',e=>{snap();const v=e.target.value;S.set[k]=['type','view','sex','arms'].includes(k)?v:(+v||0);if(['mass','stat','sex'].includes(k)){const a=athCur();if(a){a[k]=S.set[k];athSave()}}save();compute()});
+function showSet(){modeUI();for(const k of SETF)$('#s-'+k).value=S.set[k]??defSet[k];$('#s-ffps').value=+(+S.fileFps).toFixed(3);$('#c-len').value=S.calib.len}
+for(const k of SETF)$('#s-'+k).addEventListener('change',e=>{snap();const v=e.target.value;S.set[k]=['type','view','sex','arms','sqt'].includes(k)?v:(+v||0);if(k==='type'){if(!isLift(v))try{localStorage.setItem('biopl:jt',v)}catch(_){}modeUI()}if(['mass','stat','sex'].includes(k)){const a=athCur();if(a){a[k]=S.set[k];athSave()}}save();compute()});
 $('#s-ffps').addEventListener('change',e=>{const v=+e.target.value;if(v>0&&S.N&&!S.demo){const old=S.fileFps;S.fileFps=v;const N=Math.max(1,Math.round(vid.duration*v));if(N!==S.N){S.F=resample(S.F,old,v,N);S.N=N}setupFrames();save();goto(Math.round(S.cur*v/old));compute()}});
 function resample(F,o,n,N){const out=new Array(N).fill(null);F.forEach((f,i)=>{if(f){const j=Math.round(i*n/o);if(j<N)out[j]=f}});return out}
 $('#c-len').addEventListener('change',e=>{S.calib.len=+e.target.value||1;if(S.calib.p1&&S.calib.p2)setScaleFromRef();save();compute()});
 
 /* ---------- points panel ---------- */
-function renderPts(){const f=S.F[S.cur]||{};$('#pts').innerHTML=PTS.map(([k,n,s,o])=>`<button data-k="${k}" class="${k===S.active?'on ':''}${f[k]?'ok ':''}${o?'opt':''}"><i style="background:${s==='L'?'var(--L)':s==='R'?'var(--R)':s==='M'?'var(--com)':'#e9ecef'}"></i>${n}</button>`).join('')}
+function renderPts(){const f=S.F[S.cur]||{};$('#pts').innerHTML=PTS.filter(q=>q[0]!=='bb'||isLift()).map(([k,n,s,o])=>`<button data-k="${k}" class="${k===S.active?'on ':''}${f[k]?'ok ':''}${o?'opt':''}"><i style="background:${s==='L'?'var(--L)':s==='R'?'var(--R)':s==='M'?'var(--com)':s==='B'?'var(--acc)':'#e9ecef'}"></i>${n}</button>`).join('')}
 $('#pts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.active=b.dataset.k;S.mode='place';$('#b-cal').textContent='Traccia riferimento';renderPts();draw()});
 function nextMissing(){const f=S.F[S.cur]||{};const i=MAIN.indexOf(S.active);for(let j=1;j<=MAIN.length;j++){const k=MAIN[(i+j)%MAIN.length];if(!f[k])return k}return S.active}
 
@@ -547,7 +632,8 @@ function loadFile(f){
  vid.onerror=()=>status('Questo formato video non è leggibile dal browser. Prova a convertirlo in MP4 (H.264).');
  vid.onloadedmetadata=async()=>{
   S.W=vid.videoWidth||1280;S.H=vid.videoHeight||720;layoutStage();
-  const det=await detectFps();
+  if(!isFinite(vid.duration)){await new Promise(r=>{const t=setTimeout(r,4000);vid.ondurationchange=()=>{if(isFinite(vid.duration)){clearTimeout(t);vid.ondurationchange=null;r()}};vid.currentTime=1e7});vid.currentTime=0}
+  const det=(await detectFps())||S.camFps||null;S.camFps=null;
   S.calib={p1:null,p2:null,len:1,scale:null,how:''};S.ev={};S.F=[];undo=[];updUndo();
   const had=restore();
   if(!had){S.fileFps=det||30;S.set.fps=S.fileFps}
@@ -571,7 +657,7 @@ function detectFps(){
 /* ---------- navigation ---------- */
 function goto(i){if(!S.N)return;i=clamp(Math.round(i),0,S.N-1);S.cur=i;if(!S.demo&&!playing&&vid.readyState>0){const t=(i+.5)/S.fileFps;if(Math.abs(vid.currentTime-t)>.2/S.fileFps)vid.currentTime=Math.min(t,vid.duration-1e-3)}updFrame();draw()}
 function seekAwait(i){return new Promise(r=>{const t=Math.min((i+.5)/S.fileFps,vid.duration-1e-3);if(Math.abs(vid.currentTime-t)<1e-5){if(vid.seeking)vid.addEventListener('seeked',()=>setTimeout(r,0),{once:true});else r();return}const done=()=>{if('requestVideoFrameCallback' in vid)vid.requestVideoFrameCallback(()=>r());else r()};vid.addEventListener('seeked',()=>setTimeout(r,0),{once:true});vid.currentTime=t})}
-function updFrame(){slider.value=S.cur;const fps=+S.set.fps||S.fileFps;const t=S.cur/fps;const f=S.F[S.cur];const n=f?MAIN.filter(k=>f[k]).length:0;$('#finfo').textContent=S.N?`Fotogramma ${S.cur} / ${S.N-1} · ${fmt(t,3)} s · ${n}/13 punti`:'Nessun video';$('#hud-ro').textContent=S.N?`Fotogramma ${S.cur} · ${fmt(t,3)} s${R&&R.to!=null?' · '+(S.cur<R.to?'Spinta':R.ld!=null&&S.cur<R.ld?'Volo':'Atterraggio'):''}`:'';renderPts();drawTL();drawCharts(true)}
+function updFrame(){slider.value=S.cur;const fps=+S.set.fps||S.fileFps;const t=S.cur/fps;const f=S.F[S.cur];const n=f?MAIN.filter(k=>f[k]).length:0;$('#finfo').textContent=S.N?`Fotogramma ${S.cur} / ${S.N-1} · ${fmt(t,3)} s · ${n}/13 punti`:'Nessun video';$('#hud-ro').textContent=S.N?`Fotogramma ${S.cur} · ${fmt(t,3)} s${R&&R.lift?(liftPhase(S.cur)?' · '+liftPhase(S.cur):''):R&&R.to!=null?' · '+(S.cur<R.to?'Spinta':R.ld!=null&&S.cur<R.ld?'Volo':'Atterraggio'):''}`:'';renderPts();drawTL();drawCharts(true)}
 slider.addEventListener('input',()=>goto(+slider.value));
 $('#b-p1').onclick=()=>goto(S.cur-1);$('#b-n1').onclick=()=>goto(S.cur+1);$('#b-p10').onclick=()=>goto(S.cur-10);$('#b-n10').onclick=()=>goto(S.cur+10);
 $('#b-play').onclick=()=>playing?stopPlay():startPlay();
@@ -597,16 +683,19 @@ function draw(){
  if(ov.hidden)return;const [x,w,h]=sizeCv(ov,Math.min(Z,3));const u=1/Z;const k=w/S.W;x.clearRect(0,0,w,h);
  if(S.demo){x.fillStyle='#0b0b0d';x.fillRect(0,0,w,h);x.fillStyle='#1c1c1e';x.fillRect(0,1200*k,w,h-1200*k);x.strokeStyle='#ffffff12';x.lineWidth=1*u;for(let gy=1200;gy>0;gy-=100){x.beginPath();x.moveTo(0,gy*k);x.lineTo(w,gy*k);x.stroke()}}
  const cL=css('--L')||'#1f5fff',cR=css('--R')||'#e0442f',cM=css('--com')||'#c4148f';
- const col=s=>s==='L'?cL:s==='R'?cR:s==='M'?cM:'#ffffff';
+ const col=s=>s==='L'?cL:s==='R'?cR:s==='M'?cM:s==='B'?'#e5b84b':'#ffffff';
  if(R&&R.comPx){x.strokeStyle=cM;x.globalAlpha=.55;x.lineWidth=2*u;x.beginPath();let on=false;R.comPx.forEach(p=>{if(p){on?x.lineTo(p[0]*k,p[1]*k):x.moveTo(p[0]*k,p[1]*k);on=true}else on=false});x.stroke();x.globalAlpha=1}
  const f=S.F[S.cur]||{};const P=q=>q==='sm'?mid(f.ls,f.rs):f[q];
+ if(R&&R.lift&&!S.exp){const L=R.lift;if(!FRONT()&&(S.set.type==='squat'||S.set.type==='dead')){const fx=[f.la,f.ra,f.lt,f.rt].filter(Boolean);if(fx.length){const mx=fx.reduce((a,q)=>a+q[0],0)/fx.length*k;x.save();x.setLineDash([6*u,6*u]);x.strokeStyle='#ffffff66';x.lineWidth=1.5*u;x.beginPath();x.moveTo(mx,0);x.lineTo(mx,h);x.stroke();x.restore()}}
+  x.save();x.strokeStyle='#e5b84b';x.globalAlpha=.85;x.lineWidth=2.5*u;x.lineJoin='round';x.beginPath();let on=false;L.bar.forEach(q=>{if(q){on?x.lineTo(q[0]*k,q[1]*k):x.moveTo(q[0]*k,q[1]*k);on=true}else on=false});x.stroke();x.restore();
+  const bq=L.bar[S.cur];if(bq&&!f.bb){x.save();x.fillStyle='#e5b84b';x.strokeStyle='#000';x.lineWidth=1.5*u;x.beginPath();x.moveTo(bq[0]*k,bq[1]*k-8*u);x.lineTo(bq[0]*k+8*u,bq[1]*k);x.lineTo(bq[0]*k,bq[1]*k+8*u);x.lineTo(bq[0]*k-8*u,bq[1]*k);x.closePath();x.fill();x.stroke();x.restore()}}
  x.lineCap='round';
  if(FX.trail&&!S.exp){for(let d=7;d>=1;d--){const g=S.F[S.cur-d*2];if(!g)continue;const Q=q=>q==='sm'?mid(g.ls,g.rs):g[q];x.globalAlpha=.42-d*.05;x.strokeStyle='#ffffff';x.lineWidth=2*u;x.beginPath();for(const [a,b] of BONES){const p=Q(a),q=Q(b);if(!p||!q)continue;x.moveTo(p[0]*k,p[1]*k);x.lineTo(q[0]*k,q[1]*k)}x.stroke()}x.globalAlpha=1}
  x.shadowColor='#0009';x.shadowBlur=6;
  for(const [a,b] of BONES){const p=P(a),q=P(b);if(!p||!q)continue;x.strokeStyle='#0008';x.lineWidth=5*u;x.beginPath();x.moveTo(p[0]*k,p[1]*k);x.lineTo(q[0]*k,q[1]*k);x.stroke();const s=SIDE[a]===SIDE[b]?SIDE[a]:'C';x.strokeStyle=s==='C'?'#ffffffd0':col(s);x.lineWidth=2.5*u;x.stroke()}
- for(const [kk] of PTS){const p=f[kk];if(!p)continue;const r=(kk==='com'?7:5)*u;x.beginPath();x.arc(p[0]*k,p[1]*k,r,0,7);x.fillStyle=col(SIDE[kk]);x.fill();x.lineWidth=(p[2]==='m'?2.5:1.5)*u;x.strokeStyle=p[2]==='m'?'#ffd400':'#fff';x.stroke();if(kk===S.active){x.beginPath();x.arc(p[0]*k,p[1]*k,r+6*u,0,7);x.strokeStyle='#fff';x.lineWidth=2*u;x.stroke()}}
+ for(const [kk] of PTS){const p=f[kk];if(!p)continue;const r=(kk==='com'?7:5)*u;x.beginPath();x.arc(p[0]*k,p[1]*k,r,0,7);x.fillStyle=col(SIDE[kk]);x.fill();x.lineWidth=(p[2]==='m'?2.5:1.5)*u;x.strokeStyle=p[2]==='m'?'#ffd400':'#fff';x.stroke();if(kk==='bb'){x.beginPath();x.arc(p[0]*k,p[1]*k,14*u,0,7);x.strokeStyle='#e5b84b';x.lineWidth=2.5*u;x.stroke()}if(kk===S.active){x.beginPath();x.arc(p[0]*k,p[1]*k,r+6*u,0,7);x.strokeStyle='#fff';x.lineWidth=2*u;x.stroke()}}
  x.shadowBlur=0;
- if(S.set.view!=='front'){x.font=`700 ${13*u}px ${FF}`;for(const s of 'lr'){for(const [j,a1,b1,c1,lab] of [['k','h','k','a','GIN'],['h','s','h','k','ANC']]){const A=f[s+a1],B=f[s+b1],C=f[s+c1];if(!A||!B||!C)continue;const inr=ang(A,B,C);if(inr==null)continue;const a0=Math.atan2(A[1]-B[1],A[0]-B[0]),a2=Math.atan2(C[1]-B[1],C[0]-B[0]);let da=a2-a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+ if(!FRONT()){x.font=`700 ${13*u}px ${FF}`;for(const s of 'lr'){for(const [j,a1,b1,c1,lab] of [['k','h','k','a','GIN'],['h','s','h','k','ANC']]){const A=f[s+a1],B=f[s+b1],C=f[s+c1];if(!A||!B||!C)continue;const inr=ang(A,B,C);if(inr==null)continue;const a0=Math.atan2(A[1]-B[1],A[0]-B[0]),a2=Math.atan2(C[1]-B[1],C[0]-B[0]);let da=a2-a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
    x.strokeStyle='#ffd60a';x.lineWidth=2.5*u;x.beginPath();x.arc(B[0]*k,B[1]*k,18*u,a0,a0+da,da<0);x.stroke();
    const t=`${lab} ${Math.round(180-inr)}°`,tx=B[0]*k+(s==='l'?-1:1)*24*u,tw=x.measureText(t).width;let bx=s==='l'?tx-tw-6*u:tx;bx=clamp(bx,(-TX)/Z+4*u,(-TX+stage.clientWidth)/Z-tw-12*u);x.fillStyle='#1c1c1ed9';x.beginPath();x.roundRect(bx-2*u,B[1]*k-11*u,tw+12*u,21*u,10.5*u);x.fill();x.fillStyle='#fff';x.fillText(t,bx+4*u,B[1]*k+4.5*u)}}}
  const cp=R&&R.comPx&&R.comPx[S.cur];
@@ -637,7 +726,7 @@ function loupe(p){const L=$('#loupe');if(!p){L.hidden=true;return}L.hidden=false
  const ow=ov.width/ov.clientWidth;x.drawImage(ov,(p[0]-half)*k*ow,(p[1]-half)*k*ow,2*half*k*ow,2*half*k*ow,0,0,sz,sz);
  x.strokeStyle='#ffd400';x.lineWidth=1.5;x.beginPath();x.moveTo(sz/2,sz/2-18);x.lineTo(sz/2,sz/2-5);x.moveTo(sz/2,sz/2+5);x.lineTo(sz/2,sz/2+18);x.moveTo(sz/2-18,sz/2);x.lineTo(sz/2-5,sz/2);x.moveTo(sz/2+5,sz/2);x.lineTo(sz/2+18,sz/2);x.stroke();
  const r=stage.getBoundingClientRect(),pl=(p[0]*k)*Z+TX;L.style.left=pl<170?'auto':'8px';L.style.right=pl<170?'8px':'auto';L.style.top=$('#zc').hidden?'8px':'60px'}
-function placeAt(p){buzz();const f=S.F[S.cur]||(S.F[S.cur]={});snap();f[S.active]=[p[0],p[1],'m'];if(S.active!=='com'&&!PTS.find(q=>q[0]===S.active)[3])S.active=nextMissing();changed();updFrame();renderPts()}
+function placeAt(p){const k0=S.active;setTimeout(()=>{if(k0==='bb')maybeTrack()},60);buzz();const f=S.F[S.cur]||(S.F[S.cur]={});snap();f[S.active]=[p[0],p[1],'m'];if(S.active!=='com'&&!PTS.find(q=>q[0]===S.active)[3])S.active=nextMissing();changed();updFrame();renderPts()}
 ov.addEventListener('pointerdown',e=>{if(!S.N||detecting)return;if(playing)stopPlay();ptrs.set(e.pointerId,sxy(e));ov.setPointerCapture(e.pointerId);
  if(ptrs.size===2&&zoomOn()){// start pinch: cancel what the first finger was doing
   if(drag){doUndoSilent();drag=null}pend=null;loupe(null);const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:Z,c:[(a[0]+b[0])/2,(a[1]+b[1])/2],tx:TX,ty:TY};return}
@@ -654,7 +743,7 @@ ov.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(
  if(drag){const p=toV(e);S.F[S.cur][drag]=[p[0],p[1],'m'];draw();loupe(p);return}
  if(pend){const q=sxy(e),dx=q[0]-pend.s[0],dy=q[1]-pend.s[1];if(!pend.moved&&Math.hypot(dx,dy)>8)pend.moved=true;if(pend.moved&&Z>1){TX=pend.tx+dx;TY=pend.ty+dy;zApply()}}});
 function endPtr(e){ptrs.delete(e.pointerId);if(pinch){if(ptrs.size<2)pinch=null;return}
- if(drag){const wasP=placed;drag=null;placed=false;loupe(null);if(wasP&&S.active!=='com'&&!PTS.find(q=>q[0]===S.active)[3])S.active=nextMissing();changed();updFrame();renderPts();return}
+ if(drag){const wasP=placed,dk=drag;setTimeout(()=>{if(dk==='bb')maybeTrack()},60);drag=null;placed=false;loupe(null);if(wasP&&S.active!=='com'&&!PTS.find(q=>q[0]===S.active)[3])S.active=nextMissing();changed();updFrame();renderPts();return}
  if(pend){const P=pend;pend=null;if(!P.moved)placeAt(P.p)}}
 ov.addEventListener('pointerup',endPtr);ov.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pend=null;pinch=null;if(drag){drag=null;loupe(null);changed()}});
 function doUndoSilent(){const u=undo.pop();updUndo();if(!u)return;const d=JSON.parse(u);S.F=d.F;S.ev=d.ev;draw()}
@@ -718,7 +807,7 @@ $('#b-det').onclick=async()=>{
  if(detecting){stopDet=true;return}
  if(!S.N||S.demo){toast(S.demo?'I dati di esempio hanno già tutti i punti':'Carica prima un video');return}
  stopPlay();const btn=$('#b-det');detecting=true;stopDet=false;btn.textContent='Interrompi';
- try{await loadModel()}catch(err){detecting=false;btn.textContent='Rileva i punti';prog(null);status('<b>Il rilevamento automatico non si è avviato</b>: '+esc(err&&err.message||err)+'. Intanto puoi posizionare i punti a mano: tutti i calcoli funzionano lo stesso.');return}
+ try{await loadModel()}catch(err){detecting=false;btn.textContent='Rileva i punti';prog(null);if(S.trkQ){S.trkQ=false;setTimeout(trackBar,300)}status('<b>Il rilevamento automatico non si è avviato</b>: '+esc(err&&err.message||err)+'. Intanto puoi posizionare i punti a mano: tutti i calcoli funzionano lo stesso.');return}
  const a=clamp(+$('#d-a').value|0,0,S.N-1),b=clamp(+$('#d-b').value|0,a,S.N-1);snap();let ok=0,nErr=0,lastErr=null;const t0=performance.now();if(!Array.isArray(S.Q))S.Q=[];const thumbs=[];const tw=48,th=Math.max(8,Math.round(48*S.H/S.W));const tcv=document.createElement('canvas');tcv.width=tw;tcv.height=th;const tcx=tcv.getContext('2d',{willReadFrequently:true});
  for(let i=a;i<=b&&!stopDet;i++){
   await seekAwait(i);S.cur=i;tsG+=1000/S.fileFps;
@@ -731,7 +820,7 @@ $('#b-det').onclick=async()=>{
    const map={ls:11,rs:12,le:13,re:14,lw:15,rw:16,lh:23,rh:24,lk:25,rk:26,la:27,ra:28,lt:31,rt:32};for(const k in map)set(k,P(map[k]))}
   if(i%3===0||i===b){updFrame();draw();prog((i-a+1)/(b-a+1));const el=(performance.now()-t0)/1000,rem=el/(i-a+1)*(b-i);status(`Rilevamento: fotogramma <b>${i}</b> di ${b} · ${ok} pose trovate · circa ${Math.ceil(rem)} s rimanenti`)}
  }
- detecting=false;btn.textContent='Rileva i punti';prog(null);
+ detecting=false;btn.textContent='Rileva i punti';prog(null);if(S.trkQ){S.trkQ=false;setTimeout(trackBar,300)}
  status(nErr&&!ok?`<b>Il motore di riconoscimento non riesce a lavorare su questo dispositivo</b> (${esc(lastErr&&lastErr.message||lastErr).slice(0,160)}). Serve un browser con accelerazione grafica (WebGL) attiva: prova con Chrome o Edge aggiornati. Puoi comunque posizionare i punti a mano.`:`${stopDet?'Rilevamento interrotto':'Rilevamento completato'}: pose trovate in <b>${ok}</b> fotogrammi su ${b-a+1}${ok<(b-a+1)*.8?' (in molti fotogrammi l\u2019atleta non è stato riconosciuto: controlla luce e inquadratura)':''}. Controlla i punti e correggili trascinandoli.`);
  const cl=cleanPts(a,b);changed();autoView();compute();autoFps();autoCal();S.qual=qualCheck(a,b,thumbs);save();compute();goto(S.cur);
  if(ok&&(cl.sw||cl.sp||S.Q.some(Boolean)))status($('#status').innerHTML+` Correzioni automatiche: ${cl.sw} scambi destra/sinistra, ${cl.sp} punti che saltavano. Fotogrammi da controllare: ${S.Q.filter(Boolean).length}, in giallo sulla linea del tempo (scheda Punti → «Prossimo da controllare»).`)};
@@ -753,11 +842,11 @@ function qualCheck(a,b,thumbs){const out=[],W=S.W,H=S.H,mg=0.012;let cut=0,n=0;c
    if(bs>=1.5&&bd<0.75*d0)worst=Math.max(worst,bs)}S._mot=worst;
   if(worst>=1.5)out.push({w:1,t:'La camera si è mossa',d:'Lo sfondo cambia durante il video: se la camera si muove, altezze e velocità vengono sbagliate. Usa un treppiede o appoggia il telefono su un supporto fermo.'})}
  const fps=+S.set.fps||S.fileFps;if(fps<100){const tf=R&&R.tf||0.5;out.push({w:fps<50,t:fps<50?'Pochi fotogrammi al secondo':'Fotogrammi al secondo sufficienti',d:`Video a ${fmt(fps,0)} fps reali: l\u2019altezza può variare di circa ±${fmt(g*tf/4/fps*100/2,1)} cm. Per più precisione registra al rallentatore a 120 o 240 fps.`})}
- if(S.set.view==='front')out.push({w:0,t:'Ripresa frontale',d:'Va bene per altezza, ginocchia verso l\u2019interno e differenze tra le gambe. Per valutare profondità, estensione allo stacco e busto serve anche una ripresa laterale.'});
+ if(FRONT())out.push({w:0,t:'Ripresa frontale',d:'Va bene per altezza, ginocchia verso l\u2019interno e differenze tra le gambe. Per valutare profondità, estensione allo stacco e busto serve anche una ripresa laterale.'});
  if(!out.some(o=>o.w))out.unshift({w:0,t:'Video di buona qualità',d:'Atleta intero, camera ferma e luce sufficiente.'});
  return out}
 function nextQ(){if(!S.Q)return;for(let j=1;j<=S.N;j++){const i=(S.cur+j)%S.N;if(S.Q[i]){goto(i);toast('Da controllare: '+S.Q[i]);return}}toast('Nessun fotogramma da controllare')}
-function autoView(){const r=[];for(const f of S.F){if(!f||!f.ls||!f.rs||!f.lh||!f.rh)continue;const sm=mid(f.ls,f.rs),hm=mid(f.lh,f.rh),t=dist(sm,hm);if(t>5)r.push(Math.abs(f.ls[0]-f.rs[0])/t)}if(r.length<5)return;const q=median(r),v=q>0.45?'front':q<0.3?'sag':null;if(v&&v!==S.set.view){S.set.view=v;showSet();save();toast('Vista riconosciuta: '+(v==='front'?'frontale':'laterale'))}}
+function autoView(){const r=[];for(const f of S.F){if(!f||!f.ls||!f.rs||!f.lh||!f.rh)continue;const sm=mid(f.ls,f.rs),hm=mid(f.lh,f.rh),t=dist(sm,hm);if(t>5)r.push(Math.abs(f.ls[0]-f.rs[0])/t)}if(r.length<5)return;const q=median(r),v=q>0.45?'front':q<0.3?'sag':null;if(v&&v!==S.set.view&&!(v==='front'&&S.set.view==='back')){S.set.view=v;showSet();save();toast('Vista riconosciuta: '+(v==='front'?'frontale':'laterale'))}}
 function autoFps(){if(!R||!R.fpsEst)return;const fe=R.fpsEst,fs=+S.set.fps||S.fileFps;if(Math.abs(fe-fs)/fs<=0.25)return;if(fe<fs)return;const c=[60,120,240,480,960].filter(x=>x>fs*1.2).sort((x,y)=>Math.abs(Math.log(x/fe))-Math.abs(Math.log(y/fe)))[0];if(!c)return;S.set.fps=c;S.set.fpsAuto=1;showSet();save();compute();toast('Video al rallentatore: fps reali impostati a '+c)}
 function autoCal(){if(S.calib.scale||!R||R.to==null)return;const st=+S.set.stat||1.75,v=[];
  for(let i=0;i<R.to-3&&v.length<15;i++){const f=S.F[i]||{};const a=mid(f.la,f.ra);if(f.h&&a)v.push(Math.abs(a[1]-f.h[1]))}
@@ -822,7 +911,7 @@ function compute(){
  const longest=a=>a.length?a.reduce((x,y)=>((y.ld??y.to)-y.to)>((x.ld??x.to)-x.to)?y:x):null;
  if(typ==='dj')prim=longest(flights.filter(f=>f.to!=null&&f.ld!=null&&f.cs!=null))||longest(flights.filter(f=>f.to!=null));
  else if(typ==='hop'){const reps=flights.filter(f=>f.to!=null&&f.ld!=null&&f.cs!=null);prim=reps.length?reps.reduce((a,b)=>rsiOf(b)>rsiOf(a)?b:a):flights.find(f=>f.to!=null)}
- else prim=longest(flights.filter(f=>f.to!=null&&f.ld!=null))||longest(flights.filter(f=>f.to!=null));
+ else if(!isLift(typ))prim=longest(flights.filter(f=>f.to!=null&&f.ld!=null))||longest(flights.filter(f=>f.to!=null));
  function rsiOf(f){const tf=(f.ld-f.to)*dt,tc=(f.to-f.cs)*dt;return g*tf*tf/8/tc}
  let fpsEst=null;
  if(prim&&prim.to!=null&&prim.ld!=null&&prim.ld-prim.to>=8){
@@ -865,13 +954,15 @@ function compute(){
    AN.shoulder[s][i]=ang(p('h'),p('s'),p('e'))}
   const sm=mid(PF('ls',i),PF('rs',i)),hm=mid(PF('lh',i),PF('rh',i));const tr=sm&&hm?Math.atan2(Math.abs(sm[0]-hm[0]),hm[1]-sm[1])*180/Math.PI:null;AN.trunk.l[i]=AN.trunk.r[i]=tr}
  const AV={};for(const [j] of JOINTS)AV[j]={l:deriv(AN[j].l,dt),r:deriv(AN[j].r,dt)};
- R={toF,ldF,sideEv,fpsEst,fps,dt,m,sc,comPx,comY,comX,vy,vx,ay,Fz,AN,AV,flights,prim,ev:{...A},to,ld,cs,on,lo,ground,thr,leg,raw,flt,fy,fx,typ,base:R0.base};
+ const LF=isLift(typ)?liftCompute({N,dt,fps,P,PF,sc,ground,AN,leg,typ,flt,raw}):null;
+ R={lift:LF,toF,ldF,sideEv,fpsEst,fps,dt,m,sc,comPx,comY,comX,vy,vx,ay,Fz,AN,AV,flights,prim,ev:{...A},to,ld,cs,on,lo,ground,thr,leg,raw,flt,fy,fx,typ,base:R0.base};
  R0.base=null;
+ if(LF&&LF.best){const B=LF.best;R.ev.onset=B.s??B.bA;R.ev.low=B.b;R.on=S.ev.onset??R.ev.onset;R.lo=S.ev.low??R.ev.low}
  R.M=metrics(R);
  renderAll()}
 const R0={base:null};
 
-function metrics(r){
+function metrics(r){if(r.lift)return liftMetrics(r);
  const out=[];const M=(grp,lab,v,u,d,note,key)=>{out.push({grp,lab,v,u,d,note,key})};
  const {dt,m,to,ld,cs,on,lo,comY,vy,vx,Fz,AN,AV,typ,fps}=r;const box=+S.set.box||0;
  const tf=to!=null&&ld!=null&&ld>to?(r.toF!=null&&r.ldF!=null&&r.ldF>r.toF?r.ldF-r.toF:ld-to)*dt:null;
@@ -930,12 +1021,12 @@ function metrics(r){
    if(vy[Math.max(0,ld-1)]!=null)M('Atterraggio','Velocità d\'impatto',vy[Math.max(0,ld-1)],'m/s',2,'')}
   for(const s of 'lr'){const a=AN.knee[s];const i=argExt(a,ld,e,true);if(i!=null)M('Atterraggio','Flessione massima ginocchio '+(s==='l'?'sx':'dx'),a[i],'°',1,'a '+fmt((i-ld)*dt*1000,0)+' ms dal contatto')}}
  // frontal
- if(S.set.view==='front'){const f=r.raw;const at=i=>{if(i==null)return null;const P=k=>f[k][0][i]!=null?[f[k][0][i],f[k][1][i]]:null;const lk=P('lk'),rk=P('rk'),la=P('la'),ra=P('ra');return lk&&rk&&la&&ra?Math.abs(lk[0]-rk[0])/Math.abs(la[0]-ra[0]):null};
+ if(FRONT()){const f=r.raw;const at=i=>{if(i==null)return null;const P=k=>f[k][0][i]!=null?[f[k][0][i],f[k][1][i]]:null;const lk=P('lk'),rk=P('rk'),la=P('la'),ra=P('ra');return lk&&rk&&la&&ra?Math.abs(lk[0]-rk[0])/Math.abs(la[0]-ra[0]):null};
   const pts=[['punto più basso',lo],['atterraggio',ld]];if(ld!=null){const e=Math.min(r.N||comY.length-1,ld+Math.round(.6*fps));const i=argExt(AN.knee.l,ld,e,true);if(i!=null)pts.push(['massima flessione all\'atterraggio',i])}
   for(const [n,i] of pts){if(i==null)continue;const k=at(i);if(k!=null)M('Vista frontale','KASR – '+n,k,'',2,k<0.8?'Ginocchia più strette delle caviglie (valgo)':'');for(const s of 'lr'){const v=AN.knee[s][i];if(v!=null)M('Vista frontale','FPPA ginocchio '+(s==='l'?'sx':'dx')+' – '+n,v,'°',1,'Angolo di proiezione frontale')}}}
  // symmetry
- if(lo!=null&&S.set.view!=='front'){const a=AN.knee.l[lo],b=AN.knee.r[lo];if(a!=null&&b!=null&&Math.max(a,b)>5)M('Simmetria','Asimmetria flessione ginocchia al punto più basso',Math.abs(a-b)/Math.max(a,b)*100,'%',1,'sx '+fmt(a,0)+'° · dx '+fmt(b,0)+'°')}
- if(ld!=null&&S.set.view!=='front'){const a=AN.knee.l,b=AN.knee.r,e=ld+Math.round(.5*fps);const ia=argExt(a,ld,e,true),ib=argExt(b,ld,e,true);if(ia!=null&&ib!=null){const x=a[ia],y=b[ib];if(Math.max(x,y)>5)M('Simmetria','Asimmetria flessione ginocchia all\'atterraggio',Math.abs(x-y)/Math.max(x,y)*100,'%',1,'sx '+fmt(x,0)+'° · dx '+fmt(y,0)+'°')}}
+ if(lo!=null&&!FRONT()){const a=AN.knee.l[lo],b=AN.knee.r[lo];if(a!=null&&b!=null&&Math.max(a,b)>5)M('Simmetria','Asimmetria flessione ginocchia al punto più basso',Math.abs(a-b)/Math.max(a,b)*100,'%',1,'sx '+fmt(a,0)+'° · dx '+fmt(b,0)+'°')}
+ if(ld!=null&&!FRONT()){const a=AN.knee.l,b=AN.knee.r,e=ld+Math.round(.5*fps);const ia=argExt(a,ld,e,true),ib=argExt(b,ld,e,true);if(ia!=null&&ib!=null){const x=a[ia],y=b[ib];if(Math.max(x,y)>5)M('Simmetria','Asimmetria flessione ginocchia all\'atterraggio',Math.abs(x-y)/Math.max(x,y)*100,'%',1,'sx '+fmt(x,0)+'° · dx '+fmt(y,0)+'°')}}
  // reps
  r.reps=r.flights.filter(f=>f.to!=null&&f.ld!=null).map(f=>{const tf=(f.ld-f.to)*dt,tc=f.cs!=null?(f.to-f.cs)*dt:null,h=g*tf*tf/8;const o={to:f.to,ld:f.ld,cs:f.cs,tf,tc,h,rsi:tc?h/tc:null,kd:null,kv:null};if(tc){o.kd=m*Math.PI*(tf+tc)/(tc*tc*((tf+tc)/Math.PI-tc/4))/1000;const Fm=m*g*Math.PI/2*(tf/tc+1),dy=Fm*tc*tc/(m*Math.PI**2)-g*tc*tc/8;o.kv=dy>0?Fm/dy/1000:null}return o});
  if(typ!=='hop'&&typ!=='dj'&&r.reps.length>1){const hs=r.reps.map(x=>x.h*100),best=Math.max(...hs),mn=mean(hs),sdv=sd(hs)||0;M('Più salti nel video','Numero di salti',hs.length,'',0,'','nrep');M('Più salti nel video','Salto migliore',best,'cm',1,'salto n. '+(hs.indexOf(best)+1),'hbest');M('Più salti nel video','Altezza media',mn,'cm',1,'± '+fmt(sdv,1)+' cm','hmean');M('Più salti nel video','Variabilità tra i salti',sdv/mn*100,'%',1,sdv/mn<0.05?'Salti costanti':'Salti poco costanti')}
@@ -948,6 +1039,7 @@ function renderResults(){
  const M=R?R.M:[];const get=k=>M.find(x=>x.key===k);
  const typN={cmj:'Countermovement jump',sj:'Squat jump',dj:'Drop jump',hop:'Salti ripetuti',long:'Salto in lungo'}[S.set.type];
  if(!R||!S.N){$('#gauges').innerHTML='';$('#r-title').textContent='Carica un video per vedere i risultati';$('#figs').innerHTML='';$('#norm').innerHTML='';$('#shr').hidden=true;$('#tech').innerHTML='';$('#qual').innerHTML='';$('#tables').innerHTML='';return}
+ if(R.lift){renderLift();return}$('#b-vrec').hidden=!(S.recBlob&&S.recName===S.name);
  const ok=x=>x&&x.v!=null&&isFinite(x.v)?x:null;const h=ok(get('hT')),hc=ok(get('hC')),rsi=ok(get('rsi'))||ok(get('rsimod')),lg=ok(get('long'));
  let t;if(lg)t=`${typN}: ${fmt(lg.v,0)} cm`;else if(h)t=`${typN}: ${fmt(h.v,1)} cm${rsi?' · '+(rsi.key==='rsi'?'RSI ':'RSI mod. ')+fmt(rsi.v,2):''}`;else if(hc)t=`${typN}: ${fmt(hc.v,1)} cm dal baricentro`;else t=`${typN}: segna stacco e atterraggio o rileva i punti`;
  $('#r-title').textContent=t;
@@ -965,15 +1057,15 @@ function renderResults(){
 /* ---------- history ---------- */
 let HIST=[];try{HIST=JSON.parse(localStorage.getItem('biopl:hist')||'[]');if(!Array.isArray(HIST))HIST=[]}catch(e){HIST=[]}
 function histSave(){try{localStorage.setItem('biopl:hist',JSON.stringify(HIST))}catch(e){}}
-const TYPN={cmj:'CMJ',sj:'Squat jump',dj:'Drop jump',hop:'Salti ripetuti',long:'Salto in lungo'};
-function histUpsert(){if(S.demo||!R||!S.N||R.hT==null)return;const M=R.M,v=k=>{const x=M.find(y=>y.key===k);return x&&x.v!=null&&isFinite(x.v)?+x.v.toFixed(3):null};
+const TYPN={cmj:'CMJ',sj:'Squat jump',dj:'Drop jump',hop:'Salti ripetuti',long:'Salto in lungo',...LIFTN};
+function histUpsert(){if(R&&R.lift){liftHist();return}if(S.demo||!R||!S.N||R.hT==null)return;const M=R.M,v=k=>{const x=M.find(y=>y.key===k);return x&&x.v!=null&&isFinite(x.v)?+x.v.toFixed(3):null};
  const rec={k:keyLS(),ath:S.set.ath||athId,date:S.vdate||Date.now(),name:S.name,type:S.set.type,h:v('hT'),long:v('long'),tf:v('tf'),tc:v('tc'),rsi:v('rsi'),rsimod:v('rsimod'),v0:v('v0'),pmed:v('pmed'),psay:v('psay'),mass:+S.set.mass,box:S.set.type==='dj'?+S.set.box:null,arms:S.set.arms,todo:analysis().filter(o=>!o.ok).length};
  const i=HIST.findIndex(x=>x.k===rec.k);if(i>=0)HIST[i]=rec;else HIST.push(rec);histSave();renderHist()}
 function renderHist(){const box=$('#hist');const L=HIST.filter(x=>x.ath===athId).sort((a,b)=>a.date-b.date);const a=athCur();
  if(!L.length){box.innerHTML=`<p class="hint">Qui trovi tutte le prove di ${esc(a&&a.name||'questo atleta')}. Ogni video analizzato viene salvato da solo.</p>`;return}
  const df=t=>new Date(t).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'2-digit'});
  const types=[...new Set(L.map(x=>x.type))];let html=`<p class="hint">${L.length} ${L.length===1?'prova':'prove'} di <b>${esc(a&&a.name||'questo atleta')}</b>, salvate da sole.</p>`;
- for(const t of types){const T=L.filter(x=>x.type===t&&(x.h!=null||x.long!=null));if(!T.length)continue;const val=x=>t==='long'?x.long:x.h;const best=T.reduce((p,c)=>val(c)>val(p)?c:p),last=T[T.length-1],prev=T[T.length-2];
+ for(const t of types){if(LIFTS.includes(t)){html+=liftHistCard(L.filter(x=>x.type===t),df);continue}const T=L.filter(x=>x.type===t&&(x.h!=null||x.long!=null));if(!T.length)continue;const val=x=>t==='long'?x.long:x.h;const best=T.reduce((p,c)=>val(c)>val(p)?c:p),last=T[T.length-1],prev=T[T.length-2];
   const ch=prev&&val(prev)?((val(last)-val(prev))/val(prev)*100):null;
   html+=`<div class="hcard"><h4>${TYPN[t]||t}</h4><div class="hrow"><div><span>Migliore</span><b>${fmt(val(best),1)} cm</b><em>${df(best.date)}</em></div><div><span>Ultima</span><b>${fmt(val(last),1)} cm</b><em>${ch!=null?(ch>=0?'+':'')+fmt(ch,1)+'% dalla precedente':df(last.date)}</em></div>${(t==='dj'||t==='hop')&&last.rsi!=null?`<div><span>RSI ultima</span><b>${fmt(last.rsi,2)}</b></div>`:''}</div>${T.length>1?sparkSVG(T.map(val),T.map(x=>df(x.date))):''}</div>`}
  const bc=L.filter(x=>x.type==='cmj'&&x.h!=null),bs=L.filter(x=>x.type==='sj'&&x.h!=null);
@@ -990,7 +1082,7 @@ $('#hist').addEventListener('click',e=>{const d=e.target.closest('[data-hdel]');
 const NORM={cmj_free:{m:[30,38,46,55],f:[22,29,36,44]},cmj_hips:{m:[27,34,41,49],f:[20,26,32,39]},sj:{m:[25,32,38,45],f:[18,24,29,35]},dj_rsi:{m:[1.0,1.5,2.0,2.5],f:[0.8,1.2,1.6,2.0]},long:{m:[190,220,250,280],f:[150,175,200,225]}};
 const NLAB=['Da migliorare','Sufficiente','Buono','Ottimo','Eccellente'],NCOL=['#ff453a','#ff9f0a','#ffd60a','#30d158','#e5b84b'];
 function normBar(lab,val,th,unit,d,note){const k=th.filter(t=>val>=t).length;return `<div class="nb"><div class="lb">${lab}: <b>${fmt(val,d)} ${unit}</b> → <b>${NLAB[k]}</b></div><div class="nbar">${NLAB.map((n,i)=>`<i style="--c:${NCOL[i]}" class="${i===k?'on':''}" title="${i?('da '+fmt(th[i-1],d)):'sotto '+fmt(th[0],d)} ${unit}">${i===k?n:''}</i>`).join('')}</div><small>${note}</small></div>`}
-function renderNorm(){const box=$('#norm');if(!R||S.demo&&false){box.innerHTML='';return}const M=R.M||[],get=k=>{const x=M.find(y=>y.key===k);return x&&x.v!=null&&isFinite(x.v)?x.v:null};
+function renderNorm(){const box=$('#norm');if(R&&R.lift){box.innerHTML=liftNorm();return}if(!R||S.demo&&false){box.innerHTML='';return}const M=R.M||[],get=k=>{const x=M.find(y=>y.key===k);return x&&x.v!=null&&isFinite(x.v)?x.v:null};
  const sx=S.set.sex==='f'?'f':'m',age=athAge(),yf=age!=null&&age<16?Math.max(0.6,1-(16-age)*0.06):1,typ=S.set.type;let out='';
  const who=`${sx==='f'?'donne':'uomini'}${age!=null?', '+age+' anni':''}`,sc=t=>t.map(v=>v*yf),nt=`Valori indicativi per ${who}${yf<1?' (soglie ridotte per l\u2019età)':''}, ricavati dalla letteratura sportiva: servono a orientarsi, non sono una valutazione medica.`;
  const h=get('hT');
@@ -1007,16 +1099,17 @@ function saveBlob(blob,name){const file=new File([blob],name,{type:blob.type});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('File salvato nei Download')}
 const fbase=()=>((athCur()&&athCur().name)||'atleta').replace(/[^\w\- àèéìòù]/gi,'').trim().replace(/\s+/g,'_')+'_'+new Date(S.vdate||Date.now()).toISOString().slice(0,10);
 async function frameImage(i){S.cur=i;if(!S.demo)await seekAwait(i);updFrame();S.exp=1;draw();S.exp=0;const c=document.createElement('canvas');const cw=Math.min(S.W,720);c.width=cw;c.height=Math.round(cw*S.H/S.W);const x=c.getContext('2d');if(!S.demo)x.drawImage(vid,0,0,c.width,c.height);x.drawImage(ov,0,0,c.width,c.height);return c}
-$('#b-card').onclick=async()=>{if(!R||R.hT==null)return;const b=$('#b-card');b.disabled=true;const keep=S.cur;try{
- const peak=R.to!=null&&R.ld!=null?Math.round((R.to+R.ld)/2):S.cur,img=await frameImage(peak);
+$('#b-card').onclick=async()=>{if(!R||(R.hT==null&&!(R.lift&&R.lift.best)))return;const b=$('#b-card');b.disabled=true;const keep=S.cur;try{
+ const peak=R.lift&&R.lift.best?(R.lift.best.ki??R.lift.best.b):R.to!=null&&R.ld!=null?Math.round((R.to+R.ld)/2):S.cur,img=await frameImage(peak);
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const band='#c63f28';
  x.fillStyle='#000';x.fillRect(0,0,W,H);const gr=x.createRadialGradient(W*.85,0,10,W*.85,0,900);gr.addColorStop(0,'#e5b84b30');gr.addColorStop(1,'#0000');x.fillStyle=gr;x.fillRect(0,0,W,H);x.fillStyle='#fff';x.font='700 46px '+FF;x.fillText('Biomeccanica pliometrica',48,92);
  const a=athCur(),age=athAge();x.font='600 30px '+FF;x.fillText([a&&a.name,age!=null?age+' anni':'',a&&a.sport].filter(Boolean).join(' · ')||'',48,134);
  const iw=460,ih=Math.min(1080,iw*img.height/img.width);x.save();x.beginPath();x.roundRect(48,190,iw,ih,36);x.clip();x.drawImage(img,48,190,iw,ih);x.restore();
- const M=R.M,get=k=>{const q=M.find(y=>y.key===k);return q&&q.v!=null&&isFinite(q.v)?q:null};const typN={cmj:'Countermovement jump',sj:'Squat jump',dj:'Drop jump',hop:'Salti ripetuti',long:'Salto in lungo'}[S.set.type];
+ const M=R.M,get=k=>{const q=M.find(y=>y.key===k);return q&&q.v!=null&&isFinite(q.v)?q:null};const typN={cmj:'Countermovement jump',sj:'Squat jump',dj:'Drop jump',hop:'Salti ripetuti',long:'Salto in lungo',...LIFTN}[S.set.type];
  let y=230;const X=550;x.fillStyle='#98989f';x.font='600 30px '+FF;x.fillText(typN+' · '+new Date(S.vdate||Date.now()).toLocaleDateString('it-IT'),X,y);y+=30;
- const big=(lab,q,d,u)=>{if(!q)return;y+=70;x.fillStyle='#98989f';x.font='500 28px '+FF;x.fillText(lab,X,y);y+=66;x.fillStyle='#f5f5f7';x.font='700 76px '+FF;const t=fmt(q.v,d);x.fillText(t,X,y);const tw=x.measureText(t).width;x.font='600 34px '+FF;x.fillStyle='#98989f';x.fillText(u,X+tw+10,y)};
- big('Altezza',S.set.type==='long'?get('long'):get('hT'),1,'cm');big('Tempo di volo',get('tf'),0,'ms');big(get('rsi')?'RSI':'RSI modificato',get('rsi')||get('rsimod'),2,'m/s');const pm=get('pmed');if(pm)big('Potenza media',{v:pm.v/R.m},1,'W/kg');
+ const big=(lab,q,d,u)=>{if(!q)return;y+=70;x.fillStyle='#98989f';x.font='500 28px '+FF;x.fillText(lab,X,y);y+=66;x.fillStyle='#f5f5f7';x.font='700 76px '+FF;const t=typeof q.v==='string'?q.v:fmt(q.v,d);x.fillText(t,X,y);const tw=x.measureText(t).width;x.font='600 34px '+FF;x.fillStyle='#98989f';x.fillText(u,X+tw+10,y)};
+
+ if(R.lift){const B=R.lift.best;if(S.set.type==='squat'&&B.dIdx!=null)big('Profondità',{v:SQS[B.dIdx]+(B.kflex!=null?' · '+fmt(B.kflex,0)+'°':'')},0,'');big('Velocità media di risalita',get('vmean'),2,'m/s');big('Velocità di picco',get('vpeak'),2,'m/s');if(get('pmean'))big('Potenza media',get('pmean'),0,'W');else big('Ripetizioni',get('reps'),0,'')}else{big('Altezza',S.set.type==='long'?get('long'):get('hT'),1,'cm');big('Tempo di volo',get('tf'),0,'ms');big(get('rsi')?'RSI':'RSI modificato',get('rsi')||get('rsimod'),2,'m/s');const pm=get('pmed');if(pm)big('Potenza media',{v:pm.v/R.m},1,'W/kg')}
  const O=analysis(),bad=O.filter(o=>!o.ok),good=O.filter(o=>o.ok);let yy=Math.max(y+60,190+ih+60);x.fillStyle='#f5f5f7';x.font='700 40px '+FF;
  if(bad.length){x.fillText('Da migliorare',48,yy);yy+=12;x.font='500 30px '+FF;for(const o of bad.slice(0,4)){yy+=44;x.fillStyle='#ff9f0a';x.fillRect(48,yy-24,10,28);x.fillStyle='#f5f5f7';x.fillText(o.t,72,yy)}yy+=50}
  if(good.length&&yy<H-120){x.font='700 40px '+FF;x.fillText('Fatto bene',48,yy);yy+=12;x.font='500 30px '+FF;for(const o of good.slice(0,Math.max(1,Math.floor((H-80-yy)/44)))){yy+=44;x.fillStyle='#1d9a4b';x.fillRect(48,yy-24,10,28);x.fillStyle='#f5f5f7';x.fillText(o.t,72,yy)}}
@@ -1026,20 +1119,20 @@ $('#b-vidx').onclick=async()=>{if(!R||detecting)return;const b=$('#b-vidx');if(b
  if(typeof MediaRecorder==='undefined'){toast('Questo browser non può creare video');return}
  const mime=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));if(!mime){toast('Questo browser non può creare video');return}
  stopPlay();const keep=S.cur;b._run=1;b._stop=0;b.textContent='Interrompi';
- const a0=Math.max(0,(R.on??R.to??0)-Math.round(.4*R.fps)),a1=Math.min(S.N-1,(R.ld??S.N-1)+Math.round(.8*R.fps));
+ let a0=Math.max(0,(R.on??R.to??0)-Math.round(.4*R.fps)),a1=Math.min(S.N-1,(R.ld??S.N-1)+Math.round(.8*R.fps));if(R.lift&&R.lift.reps.length){const rp=R.lift.reps;a0=Math.max(0,(rp[0].s??rp[0].bA??rp[0].b)-Math.round(.4*R.fps));a1=Math.min(S.N-1,rp[rp.length-1].e+Math.round(.6*R.fps))}
  const first=await frameImage(a0),c=document.createElement('canvas');c.width=first.width-first.width%2;c.height=first.height-first.height%2;const x=c.getContext('2d');
  const st=c.captureStream(0),tr=st.getVideoTracks()[0],rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:6e6}),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.start();
- const outFps=30,ph=i=>i<(R.to??1e9)?'spinta':i<(R.ld??1e9)?'volo':'atterraggio';
+ const outFps=30,ph=i=>R.lift?(liftPhase(i)||'—'):i<(R.to??1e9)?'spinta':i<(R.ld??1e9)?'volo':'atterraggio';
  try{for(let i=a0;i<=a1&&!b._stop;i++){const t0=performance.now();const im=await frameImage(i);x.drawImage(im,0,0,c.width,c.height);
    const fs=Math.round(c.width/22);x.fillStyle='#000a';x.fillRect(0,c.height-fs*2.2,c.width,fs*2.2);x.fillStyle='#fff';x.font=`600 ${fs}px ${FF}`;
-   const kn=mean([R.AN.knee.l[i],R.AN.knee.r[i]]);x.fillText(`${fmt((i-a0)/R.fps,2)} s · ${ph(i)}${kn!=null&&S.set.view!=='front'?' · ginocchio '+fmt(kn,0)+'°':''}`,fs*.6,c.height-fs*.75);
+   const kn=mean([R.AN.knee.l[i],R.AN.knee.r[i]]);x.fillText(`${fmt((i-a0)/R.fps,2)} s · ${ph(i)}${kn!=null&&!FRONT()?' · ginocchio '+fmt(kn,0)+'°':''}`,fs*.6,c.height-fs*.75);
    tr.requestFrame?tr.requestFrame():st.requestFrame&&st.requestFrame();prog((i-a0+1)/(a1-a0+1));const el=performance.now()-t0;if(el<1000/outFps)await new Promise(r=>setTimeout(r,1000/outFps-el))}
   rec.stop();await new Promise(r=>rec.onstop=r);if(!b._stop)saveBlob(new Blob(chunks,{type:mime.split(';')[0]}),'video_'+fbase()+(mime.includes('mp4')?'.mp4':'.webm'))}
  catch(e){try{rec.stop()}catch(_){}toast('Non riesco a creare il video')}finally{b._run=0;b.textContent='Salva video con scheletro';prog(null);goto(keep)}};
 function renderQual(){const q=S.qual;if(!q||!q.length||S.demo){$('#qual').innerHTML='';return}$('#qual').innerHTML=`<details${q.some(o=>o.w)?' open':''}><summary>Qualità del video: ${q.some(o=>o.w)?q.filter(o=>o.w).length+' avvisi':'buona'}</summary><ul>${q.map(o=>`<li class="${o.w?'no':''}"><b>${esc(o.t)}</b> ${esc(o.d)}</li>`).join('')}</ul></details>`}
 /* ---------- technique analysis ---------- */
-function analysis(){if(!R||R.to==null)return [];const O=[];const add=(ok,t,d,fix)=>O.push({ok,t,d,fix});
- const {AN,to,ld,lo,on,dt,typ}=R,fr=S.set.view==='front',arms=S.set.arms!=='hips';
+function analysis(){if(R&&R.lift)return liftAnalysis();if(!R||R.to==null)return [];const O=[];const add=(ok,t,d,fix)=>O.push({ok,t,d,fix});
+ const {AN,to,ld,lo,on,dt,typ}=R,fr=FRONT(),arms=S.set.arms!=='hips';
  const mk=(a,i)=>i==null?null:mean([a.l[i],a.r[i]]);
  const rngMax=(a,i0,i1)=>{const v=[];for(let i=Math.max(0,i0);i<=Math.min(a.length-1,i1);i++)if(a[i]!=null)v.push(a[i]);return v.length?Math.max(...v):null};
  const rngMin=(a,i0,i1)=>{const v=[];for(let i=Math.max(0,i0);i<=Math.min(a.length-1,i1);i++)if(a[i]!=null)v.push(a[i]);return v.length?Math.min(...v):null};
@@ -1084,20 +1177,20 @@ function analysis(){if(!R||R.to==null)return [];const O=[];const add=(ok,t,d,fix
 const RING={h:['#ff375f','#ff6482'],tf:['#30d158','#7cf08f'],rsi:['#e5b84b','#f6d77c'],pw:['#bf5af2','#e0a3ff']};
 function gaugeSVG(v,max,d,unit,label,kind){const f=v==null?0:clamp(v/max,0,1),r=56,C=2*Math.PI*r,[c1,c2]=RING[kind],id='g'+Math.random().toString(36).slice(2,7);
  return `<div class="gauge"><svg viewBox="0 0 140 140" role="img" aria-label="${esc(label)}: ${v==null?'non disponibile':fmt(v,d)+' '+esc(unit)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient></defs><circle cx="70" cy="70" r="${r}" fill="none" stroke="${c1}" stroke-opacity=".2" stroke-width="16"/>${f>0?`<circle class="arc" cx="70" cy="70" r="${r}" fill="none" stroke="url(#${id})" stroke-width="16" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 70 70)" style="--c:${C.toFixed(1)}"/>`:''}<text class="gv" x="70" y="74" text-anchor="middle" font-size="30" fill="#f5f5f7">${v==null?'—':fmt(v,d)}</text><text x="70" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="#98989f">${esc(unit)}</text></svg><div class="gl">${esc(label)}</div></div>`}
-function renderGauges(){if(!R||R.to==null){$('#gauges').innerHTML='';return}const M=R.M||[],get=k=>{const x=M.find(y=>y.key===k);return x&&x.v!=null&&isFinite(x.v)?x.v:null};const lg=S.set.type==='long';
+function renderGauges(){if(R&&R.lift){liftGauges();return}if(!R||R.to==null){$('#gauges').innerHTML='';return}const M=R.M||[],get=k=>{const x=M.find(y=>y.key===k);return x&&x.v!=null&&isFinite(x.v)?x.v:null};const lg=S.set.type==='long';
  const h=lg?get('long'):get('hT'),tf=get('tf'),rsi=get('rsi'),rm=get('rsimod'),ps=get('psay');
  $('#gauges').innerHTML=gaugeSVG(h,lg?300:80,lg?0:1,'cm',lg?'Lunghezza':'Altezza del salto','h')+gaugeSVG(tf,1000,0,'ms','Tempo di volo','tf')+(rsi!=null?gaugeSVG(rsi,3,2,'m/s','RSI','rsi'):gaugeSVG(rm,1.5,2,'m/s','RSI modificato','rsi'))+gaugeSVG(ps!=null&&R.m?ps/R.m:null,90,1,'W/kg','Potenza di picco','pw')}
 function renderTech(){const O=analysis();if(!O.length){$('#tech').innerHTML='';return}const bad=O.filter(o=>!o.ok),good=O.filter(o=>o.ok);
  const a=athCur(),age=athAge();const who=[a&&a.name,age!=null?age+' anni':'',a&&a.sport,a&&a.role].filter(Boolean).map(esc).join(' · ');
- $('#tech').innerHTML=`<h3>Analisi del salto${who?' – '+who:''}</h3><p class="hint" style="margin:0">${bad.length?`${bad.length} ${bad.length>1?'cose':'cosa'} da migliorare, ${good.length} ${good.length===1?'fatta':'fatte'} bene. Ricavate dal video in 2D: usale come indicazione, non come diagnosi.`:'Nessun errore evidente nel video. Ricavata dal video in 2D: usala come indicazione, non come diagnosi.'}</p><ul>${bad.map(o=>`<li class="no"><b>${esc(o.t)}</b><p>${esc(o.d)}</p><p class="fix"><strong>Come migliorare:</strong> ${esc(o.fix)}</p></li>`).join('')}${good.map(o=>`<li><b>${esc(o.t)}</b><p>${esc(o.d)}</p></li>`).join('')}</ul>`}
-function angTable(){if(!R)return '';const ev=[['Inizio',R.on],['Punto basso',R.lo],['Stacco',R.to],['Atterraggio',R.ld]].filter(e=>e[1]!=null);
+ $('#tech').innerHTML=`<h3>${R&&R.lift?'Analisi dell\u2019esercizio':'Analisi del salto'}${who?' – '+who:''}</h3><p class="hint" style="margin:0">${bad.length?`${bad.length} ${bad.length>1?'cose':'cosa'} da migliorare, ${good.length} ${good.length===1?'fatta':'fatte'} bene. Ricavate dal video in 2D: usale come indicazione, non come diagnosi.`:'Nessun errore evidente nel video. Ricavata dal video in 2D: usala come indicazione, non come diagnosi.'}</p><ul>${bad.map(o=>`<li class="no"><b>${esc(o.t)}</b><p>${esc(o.d)}</p><p class="fix"><strong>Come migliorare:</strong> ${esc(o.fix)}</p></li>`).join('')}${good.map(o=>`<li><b>${esc(o.t)}</b><p>${esc(o.d)}</p></li>`).join('')}</ul>`}
+function angTable(){if(!R)return '';const LB=R.lift&&R.lift.best;const ev=(LB?[['Inizio discesa',LB.s],['Punto più basso',LB.ki??LB.b],['Fine risalita',LB.e]]:[['Inizio',R.on],['Punto basso',R.lo],['Stacco',R.to],['Atterraggio',R.ld]]).filter(e=>e[1]!=null);
  const s0=R.on??R.cs??(R.to!=null?Math.max(0,R.to-Math.round(1.2*R.fps)):0),s1=R.ld!=null?Math.min(S.N-1,R.ld+Math.round(.6*R.fps)):S.N-1;
  const rows=[];for(const [j,n] of JOINTS){for(const s of j==='trunk'?['l']:['l','r']){const a=R.AN[j][s];if(!a.some(v=>v!=null))continue;const w=rng(a,s0,s1).filter(v=>v!=null);if(!w.length)continue;const mn=Math.min(...w),mx=Math.max(...w);
   let pv=null;if(R.lo!=null&&R.to!=null&&R.to>R.lo){const v=rng(R.AV[j][s],R.lo,R.to).filter(x=>x!=null);if(v.length)pv=j==='ankle'||j==='shoulder'?Math.max(...v):-Math.min(...v)}
   rows.push(`<tr><td>${esc(n.replace(/ \(.*/,''))}${j==='trunk'?'':' '+(s==='l'?'sx':'dx')}</td>${ev.map(e=>`<td class="n">${fmt(a[e[1]],0)}</td>`).join('')}<td class="n">${fmt(mn,0)}–${fmt(mx,0)}</td><td class="n">${fmt(mx-mn,0)}</td><td class="n">${fmt(pv,0)}</td></tr>`)}}
  if(!rows.length)return '';
  return `<div class="wide"><h3>Angoli articolari (°)</h3><p class="hint" style="margin:0 0 8px">Ginocchio, anca, gomito: flessione (0° = esteso). Spalla: angolo tronco-braccio. Caviglia: angolo interno gamba-piede. Velocità angolare di picco in spinta, in estensione (°/s).</p><div class="scroll"><table><thead><tr><th>Articolazione</th>${ev.map(e=>`<th style="text-align:right">${e[0]}</th>`).join('')}<th style="text-align:right">Min–max</th><th style="text-align:right">Escursione</th><th style="text-align:right">Vel. picco °/s</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`}
-function repsTable(){if(!R||!R.reps||!R.reps.length||(R.reps.length<2&&S.set.type!=='hop'&&S.set.type!=='dj'))return '';
+function repsTable(){if(R&&R.lift)return liftRepsTable();if(!R||!R.reps||!R.reps.length||(R.reps.length<2&&S.set.type!=='hop'&&S.set.type!=='dj'))return '';
  return `<div class="wide"><h3>Salti rilevati</h3><div class="scroll"><table><thead><tr><th>#</th><th style="text-align:right">Stacco (fot.)</th><th style="text-align:right">Contatto ms</th><th style="text-align:right">Volo ms</th><th style="text-align:right">Altezza cm</th><th style="text-align:right">RSI</th><th style="text-align:right">Rigidità Dalleau kN/m</th><th style="text-align:right">Rigidità vert. kN/m</th></tr></thead><tbody>${R.reps.map((x,i)=>`<tr><td>${i+1}</td><td class="n"><a href="#" data-go="${x.to}">${x.to}</a></td><td class="n">${fmt(x.tc!=null?x.tc*1000:null,0)}</td><td class="n">${fmt(x.tf*1000,0)}</td><td class="n">${fmt(x.h*100,1)}</td><td class="n">${fmt(x.rsi,2)}</td><td class="n">${fmt(x.kd,1)}</td><td class="n">${fmt(x.kv,1)}</td></tr>`).join('')}</tbody></table></div></div>`}
 function segTable(){if(!R||!R.sc)return '';const segs=[['Testa – spalle','HD','sm'],['Tronco (spalle – anche)','sm','hm'],['Braccio','s','e'],['Avambraccio','e','w'],['Coscia','h','k'],['Gamba','k','a'],['Piede (caviglia – punta)','a','t']];
  const rows=segs.map(([n,a,b])=>{const vals={l:[],r:[]};for(let i=0;i<S.N;i++){const P=k=>{if(k==='sm')return mid(pt('ls',i),pt('rs',i));if(k==='hm')return mid(pt('lh',i),pt('rh',i));return null};
@@ -1150,8 +1243,9 @@ function niceStep(r){if(!(r>0))return 1;const p=10**Math.floor(Math.log10(r)),n=
 let chartT=0;
 function drawCharts(light){if(light){clearTimeout(chartT);chartT=setTimeout(()=>drawCharts(),30);return}
  const com=css('--com'),acc=css('--acc'),ink=css('--ink');
- chart('#c-com',[{n:'baricentro',c:com,d:R?R.comY.map(v=>v==null?null:v):[]}],'m');
- chart('#c-vel',[{n:'verticale',c:acc,d:R?R.vy:[]},{n:'orizz.',c:'#c98a14',d:R&&S.set.type==='long'?R.vx:[]}],'m/s',0);
+ const LL=R&&R.lift;$('#c-com').previousElementSibling.textContent=LL?'Altezza del bilanciere e del baricentro':'Altezza del baricentro';$('#c-vel').previousElementSibling.textContent=LL?'Velocità verticale del bilanciere':'Velocità verticale del baricentro';
+ chart('#c-com',[{n:'baricentro',c:com,d:R?R.comY.map(v=>v==null?null:v):[]},...(LL&&LL.bym?[{n:'bilanciere',c:'#e5b84b',d:LL.bym}]:[])],'m');
+ chart('#c-vel',LL?[{n:'bilanciere',c:'#e5b84b',d:LL.bv||[]}]:[{n:'verticale',c:acc,d:R?R.vy:[]},{n:'orizz.',c:'#c98a14',d:R&&S.set.type==='long'?R.vx:[]}],'m/s',0);
  chart('#c-for',[{n:'forza',c:css('--R'),d:R?R.Fz.map(f=>f==null?null:f/(R.m*g)):[]}],'× peso',1);
  chart('#c-ang',JOINTS.filter(([k])=>angOn[k]).map(([k,n,c])=>({n:n.replace(/ \(.*/,''),c,d:R?R.AN[k][k==='trunk'?'l':angSide]:[]})),'°')}
 for(const id of ['#c-com','#c-vel','#c-for','#c-ang'])$(id).addEventListener('click',e=>{const c=CH[id];if(!c||c.i0==null)return;const r=$(id).getBoundingClientRect();const f=c.i0+(e.clientX-r.left-c.pl)/(c.w-c.pl-c.pr)*(c.i1-c.i0);goto(f)});
@@ -1168,7 +1262,7 @@ $('#b-csvd').onclick=async()=>{if(!R){toast('Nessun dato');return}const t=csv();
 $('#b-sum').onclick=()=>{if(!R){toast('Nessun dato');return}copy(summary(),'Riepilogo')};
 
 /* ---------- demo data ---------- */
-function demo(){
+function demo(kind,depth){const SQ=kind==='squat';
  stopPlay();vid.hidden=true;vid.removeAttribute('src');vid.load();
  const fps=120,T=2.4,N=Math.round(T*fps),sc=400,W=720,H=1280,gx=300,gy=1200;
  const Ls={sh:.43,th:.44,tr:.52,hd:.23,ua:.30,fa:.27,ft:.15},aH=.08,toeH=.02,Lleg=(Ls.sh+Ls.th)*.995,H0=aH+Lleg;
@@ -1185,17 +1279,18 @@ function demo(){
   const gm=50*clamp((H0-Hh)/.3,0,1)**1.3*Math.PI/180;const sh=[hip[0]+Ls.tr*Math.sin(gm),hip[1]+Ls.tr*Math.cos(gm)];const head=[sh[0]+Ls.hd*Math.sin(gm*.6),sh[1]+Ls.hd*Math.cos(gm*.6)];
   const toe=[xt,toeH];return {hip,knee,ank,toe,sh,head,t}};
  const F=[];let toPose=null;
- for(let i=0;i<N;i++){const t=i/fps;let p,dy=0;
-  if(t<=tTO){p=pose(herm(K1,t),t);if(i===Math.floor(tTO*fps))toPose=p}
+ const NN=SQ?Math.round(5.4*fps):N,sqH=t=>{const c=(t-.4)%1.6;if(t<.4||t>=.4+3*1.6)return H0;const u=c<.9?(1-Math.cos(Math.PI*c/.9))/2:c<1.0?1:c<1.5?(1+Math.cos(Math.PI*(c-1.0)/.5))/2:0;return H0-(depth||.42)*u};
+ for(let i=0;i<NN;i++){const t=i/fps;let p,dy=0;
+  if(SQ)p=pose(sqH(t),t);else if(t<=tTO){p=pose(herm(K1,t),t);if(i===Math.floor(tTO*fps))toPose=p}
   else if(t<tLD){if(!toPose)toPose=pose(herm(K1,tTO),tTO);const tau=t-tTO;dy=v0*tau-g*tau*tau/2+(H0+.068)-toPose.hip[1];p=toPose}
   else p=pose(herm(K2,t),t);
-  const phi=(t>tTO&&t<tLD?160:lin(ARM,t))*Math.PI/180;
+  const phi=SQ?Math.PI*.82:(t>tTO&&t<tLD?160:lin(ARM,t))*Math.PI/180;
   const f={};const nz=()=>(Math.random()-.5)*1.6;const px=(q,ox=0,oy=0)=>[gx+(q[0]+ox)*sc+nz(),gy-(q[1]+dy+oy)*sc+nz(),'a'];
   for(const s of 'lr'){const o=s==='r'?.018:0,ph=phi+(s==='r'?.1:0);const el=[p.sh[0]+Ls.ua*Math.sin(ph),p.sh[1]-Ls.ua*Math.cos(ph)],ph2=ph+.35,wr=[el[0]+Ls.fa*Math.sin(ph2),el[1]-Ls.fa*Math.cos(ph2)];
    f[s+'s']=px(p.sh,o);f[s+'e']=px(el,o);f[s+'w']=px(wr,o);f[s+'h']=px(p.hip,o);f[s+'k']=px(p.knee,o);f[s+'a']=px(p.ank,o);f[s+'t']=px(p.toe,o)}
-  f.h=px(p.head);F.push(f)}
- S.demo=true;S.Q=[];S.qual=null;S.name='esempio';S.size=0;S.W=W;S.H=H;S.N=N;S.fileFps=fps;S.F=F;S.ev={};undo=[];updUndo();
- S.set={...S.set,type:'cmj',view:'sag',fps,fc:10};S.calib={p1:[gx-200,gy+50],p2:[gx+200,gy+50],len:1,scale:sc,how:'ref'};S.active='h';
+  f.h=px(p.head);if(SQ)f.bb=px(p.sh,-.03,-.03);F.push(f)}
+ S.demo=true;S.Q=[];S.qual=null;S.name='esempio';S.size=0;S.W=W;S.H=H;S.N=NN;S.fileFps=fps;S.F=F;S.ev={};undo=[];updUndo();
+ S.set={...S.set,type:SQ?'squat':'cmj',load:SQ?100:S.set.load,view:'sag',fps,fc:10};S.calib={p1:[gx-200,gy+50],p2:[gx+200,gy+50],len:1,scale:sc,how:'ref'};S.active='h';
  layoutStage();setupFrames();showSet();goto(Math.round(.75*fps));compute();
  status('Dati di esempio: countermovement jump sintetico a 120 fps, già annotato e calibrato. Sposta i punti o cambia i parametri per vedere come cambiano i risultati.')}
 window.__demo=demo;
@@ -1234,15 +1329,15 @@ function togglePanel(){work.classList.toggle('wide');buzz();setTimeout(()=>{draw
 $('#b-pan').onclick=togglePanel;
 /* finestre */
 function mOpen(m){m.hidden=false;m.classList.remove('out')}
-function mClose(m){if(m.hidden)return;if(RM.matches){m.hidden=true;return}m.classList.add('out');setTimeout(()=>{m.hidden=true;m.classList.remove('out')},200)}
+function mClose(m){if(m.hidden)return;if(m.id==='m-cam')camCancel();if(RM.matches){m.hidden=true;return}m.classList.add('out');setTimeout(()=>{m.hidden=true;m.classList.remove('out')},200)}
 for(const m of document.querySelectorAll('.mdl'))m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))mClose(m)});
 /* barra comandi */
 const evGo=k=>()=>{const v=S.ev[k]??(R&&R.ev[k]);if(v!=null)goto(v);else toast('Evento non trovato')};
-const CMDS=()=>{const L=[['Carica un video','⇪','',()=>$('#file').click()],['Scorciatoie da tastiera','⌨','?',()=>mOpen($('#m-keys'))],[(work.classList.contains('wide')?'Mostra':'Nascondi')+' il pannello comandi','▥','P',togglePanel]];
+const CMDS=()=>{const L=[['Pagina iniziale','⌂','',homeOpen],['Carica un video','⇪','',()=>$('#file').click()],['Registra con la fotocamera','●','',camOpen],['Scorciatoie da tastiera','⌨','?',()=>mOpen($('#m-keys'))],[(work.classList.contains('wide')?'Mostra':'Nascondi')+' il pannello comandi','▥','P',togglePanel]];
  if(S.N){L.push([playing?'Pausa':'Play','▶','Spazio',()=>playing?stopPlay():startPlay()],['Rileva i punti in automatico','◎','',()=>$('#b-det').click()],['Annulla l\'ultima azione','↶','Ctrl Z',doUndo],
   ['Vai allo stacco','⤒','S',evGo('takeoff')],['Vai al punto più basso','⤓','B',evGo('low')],['Vai all\'atterraggio','⤓','L',evGo('landing')],['Vai all\'inizio del movimento','⇤','',evGo('onset')],
   [(FX.trail?'Spegni':'Accendi')+' la scia del movimento','≋','T',()=>fxSet('trail',!FX.trail)],[(FX.vec?'Spegni':'Accendi')+' la freccia della velocità','➚','V',()=>fxSet('vec',!FX.vec)],
-  ['Prossimo fotogramma da controllare','⚑','',nextQ]);
+  ['Prossimo fotogramma da controllare','⚑','',nextQ]);if(isLift())L.push(['Segui il bilanciere','◎','',trackBar],['Usa il disco come misura (45 cm)','⌀','',plateCal]);
   if(!$('#shr').hidden)L.push(['Condividi la scheda risultati','⇪','',()=>$('#b-card').click()],['Salva il video con lo scheletro','▣','',()=>$('#b-vidx').click()]);
   L.push(['Salva i dati in CSV','⤓','',()=>$('#b-csvd').click()])}
  [['prova','Scheda Atleta'],['punti','Scheda Punti'],['eventi','Scheda Eventi'],['tar','Scheda Misura'],['hist','Scheda Storico']].forEach(([t,n],i)=>L.push([n,'▤',String(i+1),()=>{window.__tab(t);document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'nearest'})}]));
@@ -1280,6 +1375,204 @@ document.addEventListener('keydown',e=>{const inF=e.target.matches('input,select
  let out='';const skip=()=>{B.classList.add('gone');setTimeout(()=>B.hidden=true,520)};addEventListener('pointerdown',skip,{once:true});addEventListener('keydown',skip,{once:true});
  for(let i=0;i<L.length;i++){if(B.hidden||B.classList.contains('gone'))return;out+=L[i];T.innerHTML=out;P.style.width=((i+1)/L.length*100)+'%';await new Promise(r=>setTimeout(r,i?140:420))}
  await new Promise(r=>setTimeout(r,450));skip()})();
+/* ================= esercizi con bilanciere ================= */
+function liftCompute(c){const {N,dt,P,PF,sc,ground,AN,leg,typ}=c;const load=+S.set.load||0;
+ const nbb=c.flt.bb[0].filter(v=>v!=null).length,useBB=nbb>=Math.max(5,0.3*N);
+ const proxy=i=>typ==='squat'?mid(PF('ls',i),PF('rs',i)):mid(PF('lw',i),PF('rw',i));
+ const bar=new Array(N).fill(null);for(let i=0;i<N;i++)bar[i]=useBB?P('bb',i):proxy(i);
+ const by=bar.map(q=>q?q[1]:null);
+ const bym=sc&&ground!=null?bar.map(q=>q?(ground-q[1])/sc:null):null,bxm=sc?bar.map(q=>q?q[0]/sc:null):null;
+ const bv=bym?deriv(bym,dt):null,ba=bv?deriv(bv,dt):null;
+ const out={reps:[],useBB,bar,bym,bv,ba,best:null,vloss:null};
+ const val=[];for(let i=0;i<N;i++)if(by[i]!=null)val.push(i);if(val.length<10)return out;
+ const amp0=sc?0.06*sc:(leg?0.07*leg:20);
+ // punti di inversione (alto/basso) con isteresi
+ const tp=[];let mode=0,hi=val[0],lo=val[0],cand=val[0];
+ for(const i of val){const v=by[i];
+  if(mode===0){if(v<by[hi])hi=i;if(v>by[lo])lo=i;if(by[lo]-by[hi]>amp0){if(hi<lo){tp.push({i:hi,t:'top'});mode=1;cand=lo}else{tp.push({i:lo,t:'bot'});mode=-1;cand=hi}}continue}
+  if(mode===1){if(v>by[cand])cand=i;else if(by[cand]-v>amp0){tp.push({i:cand,t:'bot'});mode=-1;cand=i}}
+  else{if(v<by[cand])cand=i;else if(v-by[cand]>amp0){tp.push({i:cand,t:'top'});mode=1;cand=i}}}
+ if(mode===1)tp.push({i:cand,t:'bot'});else if(mode===-1)tp.push({i:cand,t:'top'});
+ const kn=i=>{const a=AN.knee.l[i],b=AN.knee.r[i];return a!=null&&b!=null?(a+b)/2:a??b};
+ const avg=(a,b)=>a!=null&&b!=null?(a+b)/2:a??b;
+ const fr=FRONT();
+ // lunghezza verticale della coscia in piedi (per la stima frontale)
+ const thV=[];for(const t of tp)if(t.t==='top')for(const s of 'lr'){const h=P(s+'h',t.i),k=P(s+'k',t.i);if(h&&k)thV.push(k[1]-h[1])}const L0=median(thV);
+ for(let n=0;n<tp.length-1;n++){if(tp[n].t!=='bot'||tp[n+1].t!=='top')continue;
+  const b=tp[n].i,E=tp[n+1].i,A=by[b]-by[E];if(!(A>amp0))continue;
+  let e=E;for(let i=b;i<=E;i++)if(by[i]!=null&&by[i]<=by[E]+0.03*A){e=i;break}
+  let b2=b;for(let i=b;i<e;i++)if(by[i]!=null&&by[i]>=by[b]-0.03*A)b2=i;
+  let s=null,bA=b;const pv=tp[n-1];
+  if(pv&&pv.t==='top'){const T=pv.i;s=T;for(let i=T;i<=b;i++)if(by[i]!=null&&by[i]<=by[T]+0.03*A)s=i;for(let i=s;i<=b;i++)if(by[i]!=null&&by[i]>=by[b]-0.03*A){bA=i;break}}
+  const r={s,bA,b:b2,e,amp:sc?A/sc:null,tcon:(e-b2)*dt,tecc:s!=null?(bA-s)*dt:null,pause:Math.max(0,b2-bA)*dt};
+  if(r.amp!=null&&r.tcon>0){r.vmean=r.amp/r.tcon;
+   if(bv){let vp=null;for(let i=b2;i<=e;i++)if(bv[i]!=null&&(vp==null||bv[i]>vp))vp=bv[i];r.vpeak=vp;
+    let pe=e;for(let i=b2+2;i<=e;i++)if(ba[i]!=null&&ba[i]<-g&&bv[i]>0.05){pe=i;break}r.mpv=pe>b2&&bym[pe]!=null&&bym[b2]!=null?(bym[pe]-bym[b2])/((pe-b2)*dt):r.vmean;
+    if(load>0){let sp=0,sf=0,nn=0,pp=0;for(let i=b2;i<=e;i++)if(bv[i]!=null&&ba[i]!=null){const F=load*(g+ba[i]),W=F*bv[i];sp+=W;sf+=F;nn++;if(W>pp)pp=W}if(nn){r.pmean=sp/nn;r.fmean=sf/nn;r.ppeak=pp}}}}
+  // posizione più bassa: massima flessione del ginocchio
+  let ki=b2,km=null;for(let i=bA;i<=b2;i++){const v=kn(i);if(v!=null&&(km==null||v>km)){km=v;ki=i}}r.ki=ki;
+  const th=[];let below=false;for(const sd_ of 'lr'){const h=P(sd_+'h',ki),k=P(sd_+'k',ki);if(h&&k){th.push(Math.atan2(k[1]-h[1],Math.abs(k[0]-h[0])||1e-6)*180/Math.PI);if(h[1]>k[1])below=true}}
+  r.thigh=th.length?mean(th):null;
+  if(!fr){r.kflex=km;r.hipflex=avg(AN.hip.l[ki],AN.hip.r[ki]);r.trunk=AN.trunk.l[ki];r.ankle=avg(AN.ankle.l[ki],AN.ankle.r[ki])}
+  else if(L0){const lb=[];for(const sd_ of 'lr'){const h=P(sd_+'h',ki),k=P(sd_+'k',ki);if(h&&k)lb.push(k[1]-h[1])}if(lb.length)r.thv=Math.acos(clamp(mean(lb)/L0,-1,1))*180/Math.PI}
+  if(typ==='squat'){if(!fr&&r.kflex!=null)r.dIdx=(r.kflex>=115||(r.thigh!=null&&r.thigh<-2))?4:r.kflex>=75?3:r.kflex>=45?2:r.kflex>=15?1:0;
+   else if(r.thv!=null)r.dIdx=below||r.thv>=80?4:r.thv>=50?3:r.thv>=28?2:r.thv>=12?1:0}
+  // frontale / da dietro
+  const Q=k=>P(k,ki);
+  if(fr){const lk=Q('lk'),rk=Q('rk'),la=Q('la'),ra=Q('ra'),lh=Q('lh'),rh=Q('rh');
+   if(lk&&rk&&la&&ra&&Math.abs(la[0]-ra[0])>2)r.valg=Math.abs(lk[0]-rk[0])/Math.abs(la[0]-ra[0]);
+   if(lh&&rh&&la&&ra&&sc)r.shift=((lh[0]+rh[0])/2-(la[0]+ra[0])/2)/sc*100;
+   if(lh&&rh){let t=Math.atan2(rh[1]-lh[1],rh[0]-lh[0])*180/Math.PI;if(t>90)t-=180;if(t<-90)t+=180;r.tilt=Math.abs(t)}
+   const lw=Q('lw'),rw=Q('rw');if(lw&&rw&&sc)r.wdiff=Math.abs(lw[1]-rw[1])/sc*100}
+  // traiettoria del bilanciere e centro del piede (laterale)
+  if(!fr&&bxm&&useBB){let mn=1e9,mx=-1e9;for(let i=b2;i<=e;i++)if(bxm[i]!=null){mn=Math.min(mn,bxm[i]);mx=Math.max(mx,bxm[i])}if(mx>mn)r.path=(mx-mn)*100;
+   const fx=['la','ra','lt','rt'].map(k=>P(k,ki)).filter(Boolean);if(fx.length&&bar[ki])r.mfdev=Math.abs(bar[ki][0]-fx.reduce((a,q)=>a+q[0],0)/fx.length)/sc*100}
+  if(typ==='dead'&&!fr){const q=b2+Math.max(1,Math.round(0.3*(e-b2)));const hm=i=>mid(PF('lh',i),PF('rh',i)),sm=i=>mid(PF('ls',i),PF('rs',i));const h0=hm(b2),h1=hm(q),s0=sm(b2),s1=sm(q);if(h0&&h1&&s0&&s1){const dh=h0[1]-h1[1],ds=s0[1]-s1[1];if(dh>2)r.hipsh=dh/Math.max(ds,1)}
+   const hf=avg(AN.hip.l[e],AN.hip.r[e]),kf=avg(AN.knee.l[e],AN.knee.r[e]);if(hf!=null&&kf!=null)r.lock=Math.max(hf,kf)}
+  out.reps.push(r)}
+ const R2=out.reps;if(R2.length){const V=R2.filter(r=>r.vmean!=null);out.best=V.length?V.reduce((a,b)=>b.vmean>a.vmean?b:a):R2[0];
+  if(V.length>=2){const mx=Math.max(...V.map(r=>r.vmean)),last=V[V.length-1].vmean;out.vloss=(mx-last)/mx*100;out.vset=mean(V.map(r=>r.vmean))}}
+ return out}
+function pct1RM(v){const t=S.set.type,B=R.lift.best;if(v==null)return null;let p=null;
+ if(t==='squat'&&B.dIdx===4)p=-5.961*v*v-50.71*v+117.0;else if(t==='bench')p=8.4326*v*v-73.501*v+112.33;
+ return p!=null&&p>=30&&p<=100?p:null}
+function liftMetrics(r){const out=[];const M=(grp,lab,v,u,d,note,key)=>{if(v!=null&&isFinite(v))out.push({grp,lab,v,u,d,note,key})};
+ const L=r.lift,B=L.best,typ=r.typ,load=+S.set.load||0;
+ out.push({grp:'Esercizio',lab:'Ripetizioni',v:L.reps.length,u:'',d:0,note:L.reps.length?'':'Rileva i punti o segui il bilanciere',key:'reps'});if(!B)return out;
+ if(typ==='squat'){M('Profondità e angoli','Flessione del ginocchio in basso',B.kflex,'°',0,'0° = gamba tesa · 90° = angolo retto','kflex');M('Profondità e angoli','Inclinazione della coscia',B.thigh,'°',0,'0° = parallela al pavimento · sotto zero = anca sotto il ginocchio','thigh');M('Profondità e angoli','Coscia dalla verticale (stima)',B.thv,'°',0,'Ripresa frontale o da dietro: stima meno precisa','thv')}
+ M('Profondità e angoli','Flessione dell\u2019anca in basso',B.hipflex,'°',0,'','hipflex');M('Profondità e angoli','Inclinazione del busto in basso',B.trunk,'°',0,'Dalla verticale','trunk');M('Profondità e angoli','Angolo della caviglia in basso',B.ankle,'°',0,'Tra gamba e piede','ankle');
+ M('Bilanciere','Velocità media di risalita',B.vmean,'m/s',2,'Spostamento ÷ tempo di risalita','vmean');M('Bilanciere','Velocità media propulsiva',B.mpv,'m/s',2,'Finché il bilanciere non frena più della gravità','mpv');M('Bilanciere','Velocità di picco',B.vpeak,'m/s',2,'','vpeak');M('Bilanciere','Escursione del bilanciere',B.amp!=null?B.amp*100:null,'cm',1,'Dal punto più basso al più alto','amp');
+ M('Bilanciere','Spostamento orizzontale in risalita',B.path,'cm',1,'Quanto si sposta avanti o indietro','path');M('Bilanciere','Distanza dal centro del piede',B.mfdev,'cm',1,'Nel punto più basso','mfdev');
+ M('Tempi','Discesa',B.tecc!=null?B.tecc*1000:null,'ms',0,'','tecc');M('Tempi','Pausa in basso',B.pause*1000,'ms',0,'','pause');M('Tempi','Risalita',B.tcon*1000,'ms',0,'','tcon');
+ if(load){M('Forza e potenza','Forza media sul bilanciere',B.fmean,'N',0,'Carico × (g + accelerazione)','fmean');M('Forza e potenza','Potenza media',B.pmean,'W',0,'Forza × velocità in risalita','pmean');M('Forza e potenza','Potenza di picco',B.ppeak,'W',0,'','ppeak');
+  const p=pct1RM(B.mpv);if(p!=null){M('Forza e potenza','Carico rispetto al massimale (stima)',p,'%',0,typ==='bench'?'González-Badillo e Sánchez-Medina 2010':'Sánchez-Medina e coll. 2017, squat completo','pct1rm');M('Forza e potenza','Massimale stimato (1RM)',load/(p/100),'kg',1,'Stima dalla velocità: indicativa','e1rm')}}
+ if(L.reps.length>=2){M('Ripetizioni','Velocità media della serie',L.vset,'m/s',2,'','vset');M('Ripetizioni','Calo di velocità',L.vloss,'%',1,'Dalla ripetizione più veloce all\u2019ultima','vloss')}
+ M('Simmetria e allineamento','Ginocchia / caviglie in basso',B.valg!=null?B.valg*100:null,'%',0,'Sotto 85% le ginocchia vanno verso l\u2019interno','valg');M('Simmetria e allineamento','Spostamento laterale del bacino',B.shift!=null?Math.abs(B.shift):null,'cm',1,'Rispetto al centro dei piedi','shift');M('Simmetria e allineamento','Inclinazione del bacino',B.tilt,'°',1,'','tilt');M('Simmetria e allineamento','Differenza di altezza dei polsi',B.wdiff,'cm',1,'Bilanciere storto se oltre 3 cm','wdiff');
+ if(typ==='dead'){M('Stacco','Salita anche / spalle in partenza',B.hipsh,'×',2,'Sopra 1,6 le anche salgono prima','hipsh');M('Stacco','Piegamento rimasto in chiusura',B.lock,'°',0,'Anca o ginocchio, il maggiore','lock')}
+ return out}
+function liftPhase(i){const L=R&&R.lift;if(!L)return '';for(let n=0;n<L.reps.length;n++){const r=L.reps[n],a=r.s??r.b;if(i>=a&&i<=r.e)return `Ripetizione ${n+1} · ${i<r.bA?'Discesa':i<r.b?'Pausa':'Risalita'}`}return ''}
+function renderLift(){const L=R.lift,M=R.M,get=k=>{const x=M.find(y=>y.key===k);return x&&x.v!=null&&isFinite(x.v)?x:null},ok=get;const B=L.best,typ=S.set.type;
+ let t;if(!B)t=`${LIFTN[typ]}: rileva i punti o tocca il bilanciere`;else{const v=get('vmean');t=`${LIFTN[typ]}${typ==='squat'&&B.dIdx!=null?': '+SQS[B.dIdx]:''}${typ==='squat'&&B.kflex!=null?' · ginocchio '+fmt(B.kflex,0)+'°':''}${v?' · '+fmt(v.v,2)+' m/s':''}${L.reps.length>1?' · '+L.reps.length+' ripetizioni':''}`}
+ $('#r-title').textContent=t;
+ const tips=[];if(!L.useBB)tips.push(`<b>Bilanciere non segnato.</b> Per misurarlo apri la scheda Punti, scegli «Bilanciere» e tocca il centro del disco: l\u2019app lo segue da sola. Per ora uso ${typ==='squat'?'le spalle':'i polsi'}.`);
+ if(!R.sc)tips.push('<b>Manca la misura in metri.</b> Nella scheda Misura premi «Usa il disco del bilanciere (45 cm)».');if(!(+S.set.load))tips.push('<b>Scrivi il carico</b> (scheda Atleta, «Carico sul bilanciere») per avere forza, potenza e massimale stimato.');
+ $('#r-warn').innerHTML=tips.length?`<div class="warnbox">${tips.map(x=>`<p>${x}</p>`).join('')}</div>`:'';
+ $('#r-sub').textContent=`${fmt(R.fps,2)} fps reali${R.sc?' · scala '+fmt(R.sc,1)+' px/m':''}${+S.set.load?' · carico '+fmt(+S.set.load,1)+' kg':''} · bilanciere ${L.useBB?'seguito nel video':'stimato da '+(typ==='squat'?'spalle':'polsi')} · vista ${S.set.view==='back'?'da dietro':S.set.view==='front'?'frontale':'laterale'}`;
+ const T=[...(typ==='squat'?[['kflex','Ginocchio in basso','flessione',0]]:[]),['vmean','Velocità di risalita','media',1],['vpeak','Velocità di picco','',0],['amp','Escursione','bilanciere',0],['tcon','Risalita','',0],['tecc','Discesa','',0],['pmean','Potenza media','',0],['e1rm','Massimale stimato','1RM',0],['reps','Ripetizioni','',0],['vloss','Calo di velocità','',0]];
+ $('#figs').innerHTML=T.filter(([k,,,key])=>key||ok(k)).map(([k,lab,sub,key])=>{const x=ok(k);return `<div class="fig${key?' key':''}"><span>${lab}</span><b>${x?fmt(x.v,x.d):'—'}<small>${x?esc(x.u):''}</small></b><em>${esc(x&&x.note?x.note:sub||(x?'':'dato mancante'))}</em></div>`}).join('');
+ const groups=[...new Set(M.map(x=>x.grp))];
+ let html=groups.map(gname=>`<div><h3>${esc(gname)}</h3><table><tbody>${M.filter(x=>x.grp===gname).map(x=>`<tr><td>${esc(x.lab)}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="n">${fmt(x.v,x.d)}</td><td class="u">${esc(x.u)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+ html+=angTable()+repsTable()+segTable();$('#tables').innerHTML=html;
+ renderGauges();renderTech();renderQual();renderNorm();
+ $('#shr').hidden=!B&&!S.recBlob||/claudeusercontent|claude\.ai/.test(location.host)&&!(DK&&DK.fs);$('#b-card').hidden=$('#b-vidx').hidden=!B;$('#b-vrec').hidden=!(S.recBlob&&S.recName===S.name);histUpsert()}
+function liftGauges(){const L=R.lift;if(!L.best){$('#gauges').innerHTML='';return}const M=R.M,v=k=>{const x=M.find(y=>y.key===k);return x&&x.v!=null&&isFinite(x.v)?x.v:null};const sq=S.set.type==='squat';
+ $('#gauges').innerHTML=(sq&&v('kflex')!=null?gaugeSVG(v('kflex'),140,0,'°','Ginocchio in basso','h'):gaugeSVG(v('amp'),80,0,'cm','Escursione','h'))+gaugeSVG(v('vmean'),1.5,2,'m/s','Velocità di risalita','tf')+gaugeSVG(v('vpeak'),2.5,2,'m/s','Velocità di picco','rsi')+(v('pmean')!=null?gaugeSVG(v('pmean'),2000,0,'W','Potenza media','pw'):gaugeSVG(v('reps'),10,0,'','Ripetizioni','pw'))}
+function liftNorm(){const L=R.lift,B=L.best;if(!B)return '';let o='';
+ if(S.set.type==='squat'&&B.dIdx!=null){const tg=+S.set.sqt||0,all=L.reps.map(r=>r.dIdx??0),mn=Math.min(...all);
+  o+=`<div class="dr"><div class="lb">Profondità raggiunta: <b>${SQC[B.dIdx]}</b>${B.kflex!=null?' · ginocchio '+fmt(B.kflex,0)+'°':''}</div><div class="drs">${[1,2,3,4].map(i=>`<i class="${i===B.dIdx?'on ':''}${i===tg?'tg':''}">${SQS[i]}</i>`).join('')}</div>`;
+  if(L.reps.length>1)o+=`<div class="drr">${L.reps.map((r,n)=>`<span>Rip. ${n+1}: ${SQS[r.dIdx??0]}</span>`).join('')}</div>`;
+  if(tg)o+=`<p class="tgok ${mn>=tg?'ok':'no'}">${mn>=tg?'✓ Obiettivo '+SQS[tg]+' raggiunto'+(L.reps.length>1?' in tutte le ripetizioni':''):'✗ Obiettivo '+SQS[tg]+' non raggiunto'+(L.reps.length>1?' in '+all.filter(x=>x<tg).length+' ripetizioni su '+all.length:'')}</p>`;
+  o+=`<small>Riferimenti (flessione del ginocchio): 1/8 ≈ 30°, 1/4 ≈ 60°, 1/2 ≈ 90°, completo oltre 115° o con l\u2019anca sotto il ginocchio.${FRONT()?' Da davanti o da dietro la profondità è stimata: per gli angoli precisi del ginocchio riprendi di lato.':''}</small></div>`}
+ const v=B.mpv??B.vmean;if(v!=null){const Z=[[0,'Forza massima'],[0.5,'Forza-velocità'],[0.75,'Potenza'],[1.0,'Velocità-forza'],[1.3,'Velocità']];let k=0;Z.forEach((z,i)=>{if(v>=z[0])k=i});
+  o+=`<div class="nb"><div class="lb">Velocità del bilanciere: <b>${fmt(v,2)} m/s</b> → zona <b>${Z[k][1]}</b></div><div class="nbar">${Z.map((z,i)=>`<i style="--c:${['#ff453a','#ff9f0a','#ffd60a','#30d158','#e5b84b'][i]}" class="${i===k?'on':''}">${i===k?z[1]:''}</i>`).join('')}</div><small>Zone indicative dell\u2019allenamento basato sulla velocità (velocità media propulsiva): sotto 0,5 m/s forza massima, sopra 1,3 m/s velocità.</small></div>`}
+ return o}
+function liftRepsTable(){const L=R.lift;if(!L.reps.length)return '';const sq=S.set.type==='squat',ld=+S.set.load;
+ return `<div><h3>Ripetizioni</h3><div class="scroll"><table><thead><tr><th>#</th>${sq?'<th>Profondità</th><th style="text-align:right">Ginocchio</th>':''}<th style="text-align:right">Escursione</th><th style="text-align:right">Risalita</th><th style="text-align:right">V media</th><th style="text-align:right">V picco</th>${ld?'<th style="text-align:right">Potenza</th>':''}</tr></thead><tbody>${L.reps.map((r,i)=>`<tr${r===L.best?' class="best"':''}><td>${i+1}</td>${sq?`<td>${SQS[r.dIdx??0]}</td><td class="n">${fmt(r.kflex??r.thv,0)}°</td>`:''}<td class="n">${fmt(r.amp!=null?r.amp*100:null,1)} cm</td><td class="n">${fmt(r.tcon,2)} s</td><td class="n">${fmt(r.vmean,2)} m/s</td><td class="n">${fmt(r.vpeak,2)} m/s</td>${ld?`<td class="n">${fmt(r.pmean,0)} W</td>`:''}</tr>`).join('')}</tbody></table></div></div>`}
+function liftAnalysis(){const L=R.lift,B=L.best,O=[],add=(ok,t,d,fix)=>O.push({ok,t,d,fix});if(!B)return O;const typ=S.set.type,fr=FRONT(),cm=v=>fmt(v,1)+' cm';
+ if(typ==='squat'){const tg=+S.set.sqt||0;if(tg){const sh=L.reps.filter(r=>(r.dIdx??0)<tg);if(sh.length)add(0,'Profondità non raggiunta',`Volevi un ${SQS[tg]} squat ma ${L.reps.length>1?sh.length+' ripetizioni su '+L.reps.length+' si fermano':'ti fermi'} a ${SQS[Math.min(...sh.map(r=>r.dIdx??0))]}.`,'Scendi fino alla profondità scelta: metti un riferimento (una panca o un elastico) alla giusta altezza e controlla la discesa.');else add(1,'Profondità giusta',`Arrivi alla profondità che volevi (${SQS[tg]}).`)}
+  if(!fr&&B.trunk!=null){if(B.trunk>50)add(0,'Busto molto inclinato',`In basso il busto è inclinato di ${fmt(B.trunk,0)}° dalla verticale.`,'Tieni il petto alto e lo sguardo avanti; lavora sulla mobilità delle caviglie e sulla forza della schiena.');else add(1,'Busto ben controllato',`In basso il busto è inclinato di ${fmt(B.trunk,0)}° dalla verticale.`)}}
+ if(typ==='dead'&&!fr){if(B.hipsh!=null){if(B.hipsh>1.6)add(0,'Le anche salgono prima delle spalle',`Nella prima parte della salita le anche salgono ${fmt(B.hipsh,1)} volte più delle spalle.`,'Spingi il pavimento con le gambe e tieni il petto alto: anche e spalle devono salire insieme.');else add(1,'Anche e spalle salgono insieme','La partenza è coordinata.')}
+  if(B.lock!=null){if(B.lock>15)add(0,'Chiusura incompleta',`In alto anca o ginocchio restano piegati di ${fmt(B.lock,0)}°.`,'Finisci il movimento stringendo i glutei, ben dritto, senza piegarti indietro.');else add(1,'Chiusura completa','In alto sei ben disteso.')}}
+ if(!fr&&L.useBB&&B.path!=null&&typ!=='bench'){const lim=typ==='dead'?5:6;if(B.path>lim)add(0,'Il bilanciere non sale dritto',`In risalita si sposta avanti o indietro di ${cm(B.path)}.`,typ==='dead'?'Tieni il bilanciere attaccato alle gambe per tutta la salita.':'Tieni il peso al centro del piede e sali in linea retta.');else add(1,'Traiettoria del bilanciere dritta',`In orizzontale si sposta solo di ${cm(B.path)}.`)}
+ if(!fr&&L.useBB&&B.mfdev!=null&&(typ==='squat'||typ==='dead')&&B.mfdev>8)add(0,'Bilanciere lontano dal centro del piede',`In basso è a ${cm(B.mfdev)} dal centro del piede (la linea tratteggiata).`,'Il bilanciere deve stare sopra il centro del piede: è la posizione più forte ed equilibrata.');
+ if(fr){if(B.valg!=null&&(typ==='squat'||typ==='dead')){if(B.valg<0.85)add(0,'Ginocchia che vanno verso l\u2019interno',`In basso la distanza tra le ginocchia è il ${fmt(B.valg*100,0)}% di quella tra le caviglie.`,'Spingi le ginocchia in fuori, nella direzione delle punte dei piedi; rinforza i glutei (mini-band, passi laterali).');else add(1,'Ginocchia in linea con i piedi','In basso non cedono verso l\u2019interno.')}
+  if(B.shift!=null){const bk=S.set.view==='back',side=B.shift>0?(bk?'destra':'sinistra'):(bk?'sinistra':'destra');if(Math.abs(B.shift)>4)add(0,'Peso spostato da un lato',`In basso il bacino è spostato di ${cm(Math.abs(B.shift))} verso ${side} rispetto ai piedi.`,'Distribuisci il peso in modo uguale sui due piedi; controlla differenze di mobilità o di forza tra le gambe.');else add(1,'Peso centrato','Il bacino resta in mezzo ai piedi.')}
+  if(B.tilt!=null&&B.tilt>6)add(0,'Bacino inclinato',`In basso il bacino è inclinato di ${fmt(B.tilt,0)}°.`,'Controlla che le due gambe lavorino allo stesso modo; un lato potrebbe essere più rigido o più debole.');
+  if(typ==='bench'&&B.wdiff!=null){if(B.wdiff>3)add(0,'Bilanciere storto',`In basso un lato è più basso di ${cm(B.wdiff)}.`,'Spingi in modo uguale con le due braccia; usa un carico più leggero finché il bilanciere resta dritto.');else add(1,'Bilanciere dritto','I due lati scendono e salgono insieme.')}}
+ if(L.reps.length>=2){if(L.vloss!=null){if(L.vloss>25)add(0,'Calo di velocità forte',`Dalla ripetizione più veloce all\u2019ultima la velocità cala del ${fmt(L.vloss,0)}%.`,'Per allenare forza e potenza fermati quando la velocità cala del 10–20%: altre ripetizioni lente aumentano la fatica senza renderti più veloce.');else add(1,'Velocità costante nella serie',`Il calo di velocità è del ${fmt(L.vloss,0)}%.`)}
+  const am=L.reps.map(r=>r.amp).filter(v=>v!=null);if(am.length>=2){const cv=sd(am)/mean(am)*100;if(cv>12)add(0,'Escursione diversa tra le ripetizioni',`L\u2019ampiezza del movimento cambia del ${fmt(cv,0)}% tra una ripetizione e l\u2019altra.`,'Arriva sempre alla stessa profondità: le ripetizioni saranno confrontabili e più sicure.')}}
+ return O}
+function liftHist(){if(S.demo||!R.lift.best)return;const M=R.M,v=k=>{const x=M.find(y=>y.key===k);return x&&x.v!=null&&isFinite(x.v)?+x.v.toFixed(3):null};
+ const rec={k:keyLS(),ath:S.set.ath||athId,date:S.vdate||Date.now(),name:S.name,type:S.set.type,vmean:v('vmean'),vpeak:v('vpeak'),load:+S.set.load||null,reps:v('reps'),kflex:v('kflex'),dIdx:R.lift.best.dIdx??null,e1rm:v('e1rm'),pmean:v('pmean'),mass:+S.set.mass,todo:analysis().filter(o=>!o.ok).length};
+ const i=HIST.findIndex(x=>x.k===rec.k);if(i>=0)HIST[i]=rec;else HIST.push(rec);histSave();renderHist()}
+function liftHistCard(T,df){if(!T.length)return '';const t=T[0].type,V=T.filter(x=>x.vmean!=null),last=T[T.length-1],best=V.length?V.reduce((p,c)=>c.vmean>p.vmean?c:p):null,e=T.filter(x=>x.e1rm!=null),be=e.length?Math.max(...e.map(x=>x.e1rm)):null;
+ return `<div class="hcard"><h4>${LIFTN[t]}</h4><div class="hrow"><div><span>Ultima</span><b>${fmt(last.vmean,2)} m/s</b><em>${last.load?fmt(last.load,1)+' kg · ':''}${df(last.date)}</em></div>${best?`<div><span>Più veloce</span><b>${fmt(best.vmean,2)} m/s</b><em>${best.load?fmt(best.load,1)+' kg · ':''}${df(best.date)}</em></div>`:''}${be?`<div><span>Massimale stimato</span><b>${fmt(be,0)} kg</b></div>`:''}${t==='squat'&&last.dIdx!=null?`<div><span>Profondità</span><b>${SQS[last.dIdx]}</b></div>`:''}</div>${V.length>1?sparkSVG(V.map(x=>x.vmean),[df(V[0].date),df(V[V.length-1].date)]):''}</div>`}
+/* ---- inseguimento del bilanciere (correlazione normalizzata) ---- */
+let tracking=false;
+function maybeTrack(){if(tracking||detecting||!isLift())return;const n=S.F.filter(f=>f&&f.bb).length;if(n<=2)trackBar()}
+async function trackBar(){if(tracking){tracking=false;return}if(detecting){S.trkQ=true;toast('Seguirò il bilanciere appena finisce il rilevamento dei punti');return}if(!S.N||S.demo){if(S.demo)toast('Non disponibile con i dati di esempio');return}
+ let i0=S.F[S.cur]&&S.F[S.cur].bb?S.cur:S.F.findIndex(f=>f&&f.bb&&f.bb[2]==='m');
+ if(i0<0){toast('Prima tocca il bilanciere (il centro del disco)');window.__tab('punti');S.active='bb';renderPts();draw();return}
+ tracking=true;stopPlay();const keep=S.cur,btn=$('#b-track');btn.textContent='Interrompi';snap();
+ try{const k=Math.min(1,640/Math.max(S.W,S.H)),w=Math.max(8,Math.round(S.W*k)),h=Math.max(8,Math.round(S.H*k));const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});
+  const gray=()=>{cx.drawImage(vid,0,0,w,h);const d=cx.getImageData(0,0,w,h).data,G=new Float32Array(w*h);for(let i=0,j=0;i<G.length;i++,j+=4)G[i]=d[j]*.299+d[j+1]*.587+d[j+2]*.114;return G};
+  const r=Math.max(7,Math.min(22,Math.round(0.032*Math.max(w,h)))),sr=Math.max(r,Math.round(0.07*Math.max(w,h)));
+  const offs=[];for(let dy=-r;dy<=r;dy+=2)for(let dx=-r;dx<=r;dx+=2)offs.push(dy*w+dx);
+  const tpl=(G,x,y)=>{const t=new Float32Array(offs.length);let m=0;const c=y*w+x;for(let i=0;i<offs.length;i++){t[i]=G[c+offs[i]]||0;m+=t[i]}m/=offs.length;let v=0;for(let i=0;i<t.length;i++){t[i]-=m;v+=t[i]*t[i]}return {t,n:Math.sqrt(v)||1}};
+  const ncc=(G,T,x,y)=>{const c=y*w+x;let s=0,sx=0,ss=0;const n=offs.length;for(let i=0;i<n;i++){const v=G[c+offs[i]];s+=v*T.t[i];sx+=v;ss+=v*v}const vv=Math.sqrt(Math.max(1e-6,ss-sx*sx/n));return s/(vv*T.n)};
+  const inb=(x,y)=>x>=r&&y>=r&&x<w-r&&y<h-r;
+  const search=(G,T0,T1,px,py)=>{let best=-2,bx=px,by=py;const sc_=(x,y)=>.6*ncc(G,T0,x,y)+.4*ncc(G,T1,x,y);
+   for(let y=py-sr;y<=py+sr;y+=2)for(let x=px-sr;x<=px+sr;x+=2){if(!inb(x,y))continue;const v=sc_(x,y);if(v>best){best=v;bx=x;by=y}}
+   const cx0=bx,cy0=by;for(let y=cy0-2;y<=cy0+2;y++)for(let x=cx0-2;x<=cx0+2;x++){if(!inb(x,y))continue;const v=sc_(x,y);if(v>best){best=v;bx=x;by=y}}
+   let fx=bx,fy=by;if(inb(bx-1,by)&&inb(bx+1,by)){const a=sc_(bx-1,by),c=sc_(bx+1,by),d=a-2*best+c;if(d<0)fx=bx+.5*(a-c)/d}if(inb(bx,by-1)&&inb(bx,by+1)){const a=sc_(bx,by-1),c=sc_(bx,by+1),d=a-2*best+c;if(d<0)fy=by+.5*(a-c)/d}
+   return {x:bx,y:by,fx,fy,s:best}};
+  await seekAwait(i0);let G=gray();const p0=S.F[i0].bb;const X0=clamp(Math.round(p0[0]*k),r,w-r-1),Y0=clamp(Math.round(p0[1]*k),r,h-r-1);const T0=tpl(G,X0,Y0);
+  let done=0,lost=0;const tot=S.N-1;
+  for(const dir of [1,-1]){let T1=T0,px=X0,py=Y0,vx=0,vy=0;
+   for(let i=i0+dir;i>=0&&i<S.N&&tracking;i+=dir){await seekAwait(i);G=gray();const fr=S.F[i]||(S.F[i]={});
+    if(fr.bb&&fr.bb[2]==='m'){const nx=clamp(Math.round(fr.bb[0]*k),r,w-r-1),ny=clamp(Math.round(fr.bb[1]*k),r,h-r-1);vx=nx-px;vy=ny-py;px=nx;py=ny;T1=tpl(G,px,py);done++;continue}
+    const m=search(G,T0,T1,clamp(Math.round(px+vx),r,w-r-1),clamp(Math.round(py+vy),r,h-r-1));
+    if(m.s<0.45){lost++;break}
+    fr.bb=[m.fx/k,m.fy/k,'t'];vx=m.x-px;vy=m.y-py;px=m.x;py=m.y;if(m.s>0.7)T1=tpl(G,px,py);
+    done++;if(done%4===0){prog(done/tot);status(`Seguo il bilanciere… fotogramma ${i} di ${S.N-1}`)}}}
+  changed();compute();toast(lost?'Bilanciere seguito: in un tratto l\u2019ho perso, correggilo e premi di nuovo «Segui il bilanciere»':'Bilanciere seguito in tutto il video');status(`Bilanciere seguito su ${S.F.filter(f=>f&&f.bb).length} fotogrammi. Se in qualche punto è sbagliato, trascinalo e premi di nuovo «Segui il bilanciere».`)}
+ catch(e){toast('Non riesco a seguire il bilanciere in questo video')}
+ finally{tracking=false;btn.textContent='Segui il bilanciere';prog(null);goto(keep)}}
+$('#b-track').onclick=trackBar;window.__track=trackBar;
+function plateCal(){if(!S.N){toast('Carica prima un video');return}$('#c-len').value=0.45;$('#c-len').dispatchEvent(new Event('change'));window.__tab('tar');if(S.mode!=='calib')$('#b-cal').click();toast('Tocca il bordo alto e poi il bordo basso del disco')}
+$('#b-plate').onclick=plateCal;
+/* ---- modalità: balzi o esercizi ---- */
+function modeUI(){const L=isLift();document.body.classList.toggle('m-lift',L);document.body.classList.toggle('t-squat',S.set.type==='squat');
+ const sel=$('#s-type');if(sel.dataset.m!==String(L)){sel.innerHTML=(L?LIFTS.map(k=>[k,LIFTN[k]]):JUMPS).map(([v,n])=>`<option value="${v}">${n}</option>`).join('');sel.dataset.m=String(L)}
+ sel.value=S.set.type;sel.parentNode.firstChild.textContent=L?'Esercizio':'Tipo di salto';
+ $('#mode-l').textContent=L?LIFTN[S.set.type]:'Balzi';
+ $('#e-h').textContent=L?'Trascina qui il video dell\u2019esercizio':'Trascina qui il video del salto';
+ $('#e-p').textContent=L?'Di lato per la profondità e gli angoli del ginocchio, da dietro per ginocchia e spostamenti. Camera ferma, atleta e bilanciere interi nell\u2019inquadratura.':'Countermovement jump, squat jump, drop jump, salti ripetuti o salto in lungo. Ripresa laterale, camera ferma, atleta intero nell\u2019inquadratura.';
+ if(!L&&S.active==='bb'){S.active='h'}}
+function homeOpen(){const H=$('#home');$('#hg-main').hidden=false;$('#hg-lift').hidden=true;$('#h-back').hidden=true;$('#h-sub').textContent='Cosa vuoi analizzare oggi?';H.classList.remove('out');H.hidden=false;stopPlay()}
+function homeClose(){const H=$('#home');if(H.hidden)return;if(RM.matches){H.hidden=true;return}H.classList.add('out');setTimeout(()=>{H.hidden=true;H.classList.remove('out')},380)}
+function goMode(m,ex){let t;if(m==='lift')t=ex||'squat';else{let jt='cmj';try{jt=localStorage.getItem('biopl:jt')||'cmj'}catch(e){}t=isLift(S.set.type)?jt:S.set.type}
+ if(t!==S.set.type){if(S.N)snap();S.set.type=t}defSet.type=t;try{localStorage.setItem('biopl:home',t)}catch(e){}
+ showSet();save();if(S.N)compute();else renderAll();homeClose()}
+$('#home').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;buzz();
+ if(b.dataset.go==='jump')goMode('jump');else if(b.dataset.go==='lift'){$('#home').scrollTop=0;$('#hg-main').hidden=true;$('#hg-lift').hidden=false;$('#h-back').hidden=false;$('#h-sub').textContent='Quale esercizio?'}
+ else if(b.dataset.ex)goMode('lift',b.dataset.ex);else if(b.id==='h-back'){$('#hg-main').hidden=false;$('#hg-lift').hidden=true;$('#h-back').hidden=true;$('#h-sub').textContent='Cosa vuoi analizzare oggi?'}});
+$('#b-home').onclick=homeOpen;window.__go=goMode;
+if(!navigator.webdriver||new URLSearchParams(location.search).has('home')){let lm=null;try{lm=localStorage.getItem('biopl:home')}catch(e){}homeOpen()}
+/* ---- fotocamera ---- */
+let camS=null,camRec=null,camChunks=[],camFace='environment',camT0=0,camTi=null,camCdT=null;
+async function camOpen(){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){toast('Questo browser non può usare la fotocamera');return}if(typeof MediaRecorder==='undefined'){toast('Questo browser non può registrare video');return}
+ homeClose();mOpen($('#m-cam'));await camStart()}
+async function camStart(){camStopStream();$('#cam-info').textContent='Avvio della fotocamera…';
+ try{camS=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:camFace},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:120}}});
+  const v=$('#cam-v');v.srcObject=camS;await v.play().catch(()=>{});const st=camS.getVideoTracks()[0].getSettings();S.camFps=st.frameRate?Math.round(st.frameRate):null;$('#cam-info').textContent=`${st.width||'?'}×${st.height||'?'} · ${S.camFps||'?'} fps`}
+ catch(e){toast(e&&e.name==='NotAllowedError'?'Permesso per la fotocamera negato: abilitalo nelle impostazioni del browser':'Fotocamera non disponibile');mClose($('#m-cam'))}}
+function camStopStream(){if(camS){camS.getTracks().forEach(t=>t.stop());camS=null}const v=$('#cam-v');if(v)v.srcObject=null}
+function camCancel(){clearInterval(camTi);clearTimeout(camCdT);$('#cam-cd').textContent='';if(camRec&&camRec.state!=='inactive'){camRec.onstop=null;try{camRec.stop()}catch(e){}}camRec=null;$('#cam-rec').classList.remove('on');$('#cam-t').classList.remove('on');$('#cam-t').textContent='00:00';camStopStream()}
+function camBegin(){const mime=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';camChunks=[];
+ try{camRec=new MediaRecorder(camS,mime?{mimeType:mime,videoBitsPerSecond:12e6}:{})}catch(e){camRec=new MediaRecorder(camS)}
+ camRec.ondataavailable=e=>{if(e.data&&e.data.size)camChunks.push(e.data)};
+ camRec.onstop=()=>{const type=(camRec.mimeType||mime||'video/webm').split(';')[0],blob=new Blob(camChunks,{type}),d=new Date(),pad=n=>String(n).padStart(2,'0');
+  const name=`registrazione_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.${type.includes('mp4')?'mp4':'webm'}`;
+  S.recBlob=blob;S.recName=name;const fps=S.camFps;camRec=null;mClose($('#m-cam'));S.camFps=fps;if(blob.size<1000){toast('Registrazione vuota');return}loadFile(new File([blob],name,{type,lastModified:Date.now()}))};
+ camRec.start(250);camT0=performance.now();$('#cam-rec').classList.add('on');$('#cam-t').classList.add('on');buzz();
+ camTi=setInterval(()=>{const t=(performance.now()-camT0)/1000;$('#cam-t').textContent=`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`},250)}
+$('#cam-rec').onclick=()=>{if(!camS)return;if(camRec&&camRec.state==='recording'){clearInterval(camTi);camRec.stop();$('#cam-rec').classList.remove('on');return}if(camCdT)return;
+ if(!$('#cam-timer').checked){camBegin();return}let n=3;const cd=$('#cam-cd');const step=()=>{if(n===0){cd.textContent='';camCdT=null;camBegin();return}cd.textContent=n;cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');buzz();n--;camCdT=setTimeout(step,1000)};step()};
+$('#cam-x').onclick=()=>mClose($('#m-cam'));$('#cam-flip').onclick=()=>{if(camRec)return;camFace=camFace==='environment'?'user':'environment';camStart()};
+$('#b-cam').onclick=camOpen;$('#b-cam2').onclick=camOpen;
+$('#b-vrec').onclick=()=>{if(S.recBlob)saveBlob(S.recBlob,S.recName)};
+
 }
 </script>
 </body>
